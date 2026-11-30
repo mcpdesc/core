@@ -4,9 +4,11 @@ Releases are maintainer-controlled. Creating or pushing a tag and publishing to
 npm each require an explicit decision; validation alone does not authorize a
 release.
 
-Use the `release-assessment` repository skill to determine package scope before
-selecting versions. After explicit approval, use the `package-release` skill and
-the guarded `release:check` and `release:tag` scripts below.
+Use the `release-assessment` repository skill to determine core and validator
+release scope before selecting versions. After explicit approval, use the
+`package-release` skill and the guarded `release:check` and `release:tag`
+scripts below. Compare has a separate workflow described below; the skills and
+release scripts do not yet support it.
 
 ## Prerequisites
 
@@ -18,7 +20,8 @@ the guarded `release:check` and `release:tag` scripts below.
 - Confirm that `origin` points to `https://github.com/mcpdesc/core` or an
   equivalent SSH URL for that repository.
 - Confirm that the package version is unused on npm and matches its intended Git
-  tag: `v<version>` for core or `validator-v<version>` for validator.
+  tag: `v<version>` for core, `validator-v<version>` for validator, or
+  `compare-v<version>` for compare.
 - Record user-visible package behavior and content changes in
   `packages/core/CHANGELOG.md` or `packages/validator/CHANGELOG.md`. Record
   repository structure, maintainer workflow, development script, and release
@@ -56,13 +59,14 @@ and review pass.
 
 ## Configure npm publishing
 
-The `publish.yml` and `publish-validator.yml` workflows run on GitHub-hosted
-infrastructure and request OIDC identity tokens. Configure each npm package's
-trusted publisher for organization `mcpdesc`, repository `core`, allowed action
-`npm publish`, and its corresponding workflow filename.
+The publishing workflows run on GitHub-hosted infrastructure and request OIDC
+identity tokens. Configure each npm package's trusted publisher for organization
+`mcpdesc`, repository `core`, allowed action `npm publish`, and its
+corresponding workflow filename.
 
 - `@mcpdesc/core`: `publish.yml`;
-- `@mcpdesc/validator`: `publish-validator.yml`.
+- `@mcpdesc/validator`: `publish-validator.yml`;
+- `@mcpdesc/compare`: `publish-compare.yml`.
 
 Trusted publishing automatically generates provenance for a public package in a
 public repository. After verifying it works, disallow token-based publishing in
@@ -71,7 +75,31 @@ the npm package settings.
 Core `0.1.0` was published manually to bootstrap that package. Validator
 versions through `0.6.0` were published from the specification repository;
 `0.7.0` is the first release maintained here. Do not configure an npm token or
-`NPM_TOKEN` repository secret for either package.
+`NPM_TOKEN` repository secret for these workflows.
+
+Compare is not yet on npm. Before its first trusted publication, a maintainer
+must establish the package in the npm organization using npm's supported
+first-package process and configure its trusted publisher. npm staging can
+create a public placeholder for a new package. Agree the bootstrap method and
+verify the intended release version remains unused before pushing its tag; do
+not republish an already published version. New trusted publisher configurations
+expire unless their first successful publication occurs within two days.
+
+## Compare releases
+
+Compare is not handled by `release:assess`, `release:check`, `release:plan`,
+`release:run`, or `release:tag`. After maintainer approval, prepare the chosen
+version in its manifest, lockfile, public `engineVersion`, and changelog; keep
+the exact core dependency published and available. Run `npm run check`,
+`npm run test:browser --workspace @mcpdesc/compare`, and
+`npm pack --workspace @mcpdesc/compare --dry-run`, then review the tarball and
+the documented parity limits. Merge the reviewed preparation and confirm
+required CI passed on the current `origin/main` commit. Once npm trusted
+publishing is configured and the version is unused, create and push a signed
+`compare-v<version>` tag on that commit. The workflow sends prereleases such as
+`compare-v0.1.0-rc.1` to `next` and stable versions such as `compare-v0.1.0` to
+`latest`. Verify the workflow, npm integrity, signatures and provenance, perform
+a clean installation, and create the corresponding GitHub release.
 
 ## Release
 

@@ -20,6 +20,7 @@ Policy.
 | Check that a document is valid and get errors and warnings with document paths | [`@mcpdesc/validator`](packages/validator/README.md)            |
 | Parse or write JSON/YAML, project, select, merge, migrate or convert documents | [`@mcpdesc/core`](packages/core/README.md)                      |
 | Both                                                                           | `@mcpdesc/core`; it depends on and validates with the validator |
+| Compare two descriptions and optionally classify changes                       | [`@mcpdesc/compare`](packages/compare/README.md) (unreleased)   |
 
 ```bash
 npm install @mcpdesc/validator   # validation only

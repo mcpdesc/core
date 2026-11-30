@@ -26,14 +26,29 @@ jobs:
       - run: npm run check
 
   validate:
-    needs: validate-runtime
+    needs: [validate-runtime, compare-browser]
     if: always()
     runs-on: ubuntu-latest
     steps:
-      - name: Require runtime matrix to pass
+      - name: Require runtime and compare browser checks to pass
         env:
           VALIDATE_RUNTIME_RESULT: ${{ needs.validate-runtime.result }}
-        run: test "$VALIDATE_RUNTIME_RESULT" = "success"
+          COMPARE_BROWSER_RESULT: ${{ needs.compare-browser.result }}
+        run: |
+          test "$VALIDATE_RUNTIME_RESULT" = "success"
+          test "$COMPARE_BROWSER_RESULT" = "success"
+
+  compare-browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx playwright-core install --with-deps chromium
+      - run: npm run test:browser --workspace @mcpdesc/compare
 
   validator-node-20:
     runs-on: ubuntu-latest
