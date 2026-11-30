@@ -4,6 +4,20 @@ This roadmap sequences expected work; it is not a compatibility promise.
 Normative MCP Description semantics remain owned by the specification
 repository.
 
+## Description comparison
+
+- [x] Add an independent `@mcpdesc/compare` workspace with an offline browser
+      and Node API, effective-view selection, and built-in rules.
+- [x] Review browser bundle cost and parity limits, and add npm publishing
+      automation for compare.
+- [x] Detect nested tool input-schema changes and record the CLI extraction and
+      subsequent compare changes for provenance and possible backporting.
+- [ ] Decide whether and how to classify input-schema changes using a reviewed
+      compatibility policy; structural changes remain explicitly unclassified.
+- [ ] Establish npm trusted publishing, test CLI parity across representative
+      changes and rules, and review package contents before the first release.
+- [ ] Adopt the released package in `mcpcontract` and the Observatoire.
+
 ## 1. Establish the package
 
 - [x] Land the initial repository baseline and enable required CI checks.

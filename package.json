@@ -21,7 +21,7 @@
     "release:plan": "node scripts/release.mjs plan",
     "release:run": "node scripts/release.mjs run",
     "release:tag": "node scripts/release.mjs tag",
-    "test": "node --test scripts/check-yaml-style.test.mjs && vitest run packages/core/test && npm test --workspace @mcpdesc/validator",
+    "test": "node --test scripts/*.test.mjs && vitest run packages/core/test && npm test --workspace @mcpdesc/validator && npm test --workspace @mcpdesc/compare",
     "typecheck": "tsc --build --pretty false"
   },
   "devDependencies": {

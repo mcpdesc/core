@@ -1,0 +1,53 @@
+name: Publish compare
+
+'on':
+  push:
+    tags:
+      - 'compare-v*'
+
+permissions:
+  checks: read
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Verify release version
+        run: |
+          package_version=$(node --input-type=module --eval "import packageMetadata from './packages/compare/package.json' with { type: 'json' }; console.log(packageMetadata.version)")
+          test "$GITHUB_REF_NAME" = "compare-v$package_version"
+          test "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)"
+      - name: Verify required checks
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          commit=$(git rev-parse HEAD)
+          for required in validate validator-node-20; do
+            count=$(gh api "repos/${GITHUB_REPOSITORY}/commits/$commit/check-runs" \
+              --jq "[.check_runs[] | select(.name == \"$required\" and .conclusion == \"success\")] | length")
+            test "$count" -gt 0
+          done
+      - run: npm ci
+      - run: npm test --workspace @mcpdesc/compare
+      - name: Verify published dependency and engine version
+        run: |
+          core_version=$(node --input-type=module --eval "import packageMetadata from './packages/compare/package.json' with { type: 'json' }; console.log(packageMetadata.dependencies['@mcpdesc/core'])")
+          test "$(npm view "@mcpdesc/core@$core_version" version)" = "$core_version"
+          node --input-type=module --eval "import packageMetadata from './packages/compare/package.json' with { type: 'json' }; import { engineVersion } from './packages/compare/dist/index.js'; if (engineVersion !== packageMetadata.version) process.exit(1)"
+      - run: npm pack --workspace @mcpdesc/compare --dry-run
+      - name: Publish compare
+        run: |
+          version="${GITHUB_REF_NAME#compare-v}"
+          if [[ "$version" == *-* ]]; then
+            npm publish --workspace @mcpdesc/compare --access public --tag next --provenance
+          else
+            npm publish --workspace @mcpdesc/compare --access public --tag latest --provenance
+          fi

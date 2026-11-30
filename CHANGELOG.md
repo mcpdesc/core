@@ -8,6 +8,14 @@ scripts, and release infrastructure.
 >
 > - [`@mcpdesc/core`](packages/core/CHANGELOG.md)
 > - [`@mcpdesc/validator`](packages/validator/CHANGELOG.md)
+> - [`@mcpdesc/compare`](packages/compare/CHANGELOG.md)
+
+## Unreleased
+
+- Added the independently versioned `@mcpdesc/compare` workspace and integrated
+  its Node tests into the repository verification command.
+- Added a guarded compare publishing workflow, release-routing tests, and a
+  required Chromium worker check for compare.
 
 ## 2026-11-16
 

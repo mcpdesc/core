@@ -24,8 +24,8 @@
   recorded explicitly.
 - For core validation, import `@mcpdesc/validator/standalone` or `/browser`
   where strict CSP is required.
-- For releases, use `v<version>` for core and `validator-v<version>` for
-  validator.
+- For releases, use `v<version>` for core, `validator-v<version>` for validator,
+  and `compare-v<version>` for compare.
 - Before editing, read the nearest `AGENTS.md`; validator-specific rules live in
   `packages/validator/AGENTS.md`.
 
