@@ -70,8 +70,9 @@ npm run test:examples --workspace @mcpdesc/core -- --as-draft path/to/examples/v
 ```
 
 It validates every JSON/YAML document with the runtime and standalone validators
-and checks Effective Protocol Views. `--as-draft` also tests an in-memory copy
-with only `mcpdesc` and `$schema` changed to 0.9 Draft 1, including native
+and checks Effective Protocol Views using the configured format defaults,
+including stable `0.9.0`. `--as-draft` also tests an in-memory copy with only
+`mcpdesc` and `$schema` changed to deprecated `0.9.0-rc.3`, including native
 projection of every declaration; it is a compatibility rehearsal, not a
 migration. Routine CI does not depend on external example repositories.
 

@@ -10,10 +10,11 @@ and serialization changes.
 
 ### Added
 
-- Adopted stable MCP Description `0.9.0` across projection, merge, declaration
-  selection, component reference resolution, native projection, and conversion.
-  Export its selector identity, schema URI, and provenance; retain `0.9.0-rc.3`
-  as a deprecated selector for reproducibility.
+- Adopted stable MCP Description selector `0.9.0` across projection, merge,
+  declaration selection, component reference resolution, native projection, and
+  0.8.0-to-0.9.0 conversion. Export its selector identity, canonical schema URI,
+  and provenance. The stable validator selector is now the frozen default; RC.3
+  remains supported but deprecated.
 - Added native MCP value projection and 0.8.0-to-0.9.0 conversion with explicit
   fixes, blocker diagnostics, and RFC 6902 patches. Conversion and native
   projection are separate operations.
@@ -25,11 +26,12 @@ and serialization changes.
 
 ### Changed
 
-- **Breaking:** unpinned `0.9.0` operations and conversion now use stable
-  selector `0.9.0`. Validation outcomes and diagnostics can differ from earlier
-  0.9 drafts or RCs; pin `0.9.0-rc.3` only to reproduce RC.3 behavior.
-  Conversion emits the final canonical `$schema` identity.
-- YAML parsing now recognizes JSON null, boolean, and number spellings, treating
+- **Breaking:** default unpinned 0.9.0 operations and conversion to stable
+  selector `0.9.0`; callers requiring RC.3 behavior can pin the now-deprecated
+  `0.9.0-rc.3` selector. Validation outcomes and diagnostics can differ from
+  earlier 0.9 drafts or RCs; conversion emits the final canonical `$schema`
+  identity.
+- YAML parsing recognizes JSON null, boolean, and number spellings, treating
   other untagged plain scalars as strings. Non-finite values and unresolved tags
   are rejected. `serializeMcpDescription` now preserves object-key order by
   default instead of sorting; use `keyOrder: 'sorted'` for the previous

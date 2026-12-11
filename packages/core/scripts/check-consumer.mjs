@@ -20,20 +20,32 @@ const tsc = path.join(
 );
 const consumerRoot = mkdtempSync(path.join(tmpdir(), 'mcpdesc-core-consumer-'));
 
+function parsePackResult(output, packageName) {
+  const result = JSON.parse(output);
+  const pack = Array.isArray(result) ? result[0] : result[packageName];
+  if (!pack || typeof pack.filename !== 'string') {
+    throw new Error(`Unexpected npm pack JSON output for ${packageName}`);
+  }
+  return pack;
+}
+
 try {
   const packOutput = execFileSync(
     npm,
     ['pack', '--json', '--ignore-scripts', '--pack-destination', consumerRoot],
     { cwd: packageRoot, encoding: 'utf8' },
   );
-  const [pack] = JSON.parse(packOutput);
+  const pack = parsePackResult(packOutput, '@mcpdesc/core');
   const tarball = path.join(consumerRoot, pack.filename);
   const validatorPackOutput = execFileSync(
     npm,
     ['pack', '--json', '--ignore-scripts', '--pack-destination', consumerRoot],
     { cwd: validatorRoot, encoding: 'utf8' },
   );
-  const [validatorPack] = JSON.parse(validatorPackOutput);
+  const validatorPack = parsePackResult(
+    validatorPackOutput,
+    '@mcpdesc/validator',
+  );
   const validatorTarball = path.join(consumerRoot, validatorPack.filename);
 
   writeFileSync(

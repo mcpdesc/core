@@ -130,18 +130,19 @@ for (const filename of files) {
   test(`${relativePath}: authored validation and Effective Protocol Views`, () => {
     assert.equal(parsed.ok, true, JSON.stringify(parsed.diagnostics));
     const document = parsed.value;
-    const original = structuredClone(document);
-    const selector = document.mcpdesc === '0.9.0' ? '0.9.0-rc.3' : undefined;
-    const validation = validate(document, selector);
+    const original = JSON.stringify(document);
+    const validation = validate(document);
     assert.equal(
       validation.valid,
       true,
       diagnosticSummary(validation.diagnostics),
     );
+    if (document.mcpdesc === '0.9.0') {
+      assert.equal(validation.selector, '0.9.0');
+    }
     totals.authored += 1;
     for (const protocolVersion of document.protocolVersions) {
       const view = projectEffectiveProtocolView(document, {
-        selector,
         protocolVersion,
       });
       assert.equal(view.ok, true, diagnosticSummary(view.diagnostics));
@@ -151,13 +152,17 @@ for (const filename of files) {
         true,
       );
     }
-    assert.deepEqual(document, original, 'Authored document was mutated');
+    assert.equal(
+      JSON.stringify(document),
+      original,
+      'Authored document was mutated',
+    );
   });
 
   if (!asDraft) continue;
-  test(`${relativePath}: Draft 1 identity-only rehearsal and native projection`, (context) => {
+  test(`${relativePath}: RC.3 identity-only rehearsal and native projection`, (context) => {
     assert.equal(parsed.ok, true, JSON.stringify(parsed.diagnostics));
-    const original = structuredClone(parsed.value);
+    const original = JSON.stringify(parsed.value);
     const document = structuredClone(parsed.value);
     document.mcpdesc = '0.9.0';
     document.$schema = V0_9_RC_3_SCHEMA_URI;
@@ -240,8 +245,8 @@ for (const filename of files) {
       candidate,
       'Draft projection mutated its source',
     );
-    assert.deepEqual(
-      parsed.value,
+    assert.equal(
+      JSON.stringify(parsed.value),
       original,
       'Draft rehearsal mutated the authored document',
     );

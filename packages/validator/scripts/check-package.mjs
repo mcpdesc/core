@@ -16,7 +16,13 @@ const output = execFileSync(
   ['pack', '--dry-run', '--json', '--ignore-scripts'],
   { cwd: packageRoot, encoding: 'utf8' }
 );
-const [pack] = JSON.parse(output);
+const packResults = JSON.parse(output);
+const pack = Array.isArray(packResults)
+  ? packResults[0]
+  : packResults[packageJson.name];
+if (!pack || !Array.isArray(pack.files)) {
+  throw new Error(`Unexpected npm pack JSON output for ${packageJson.name}`);
+}
 const actual = pack.files.map((file) => file.path).sort();
 if (actual.some((filename) => filename.startsWith('test/snapshots/'))) {
   throw new Error('Frozen test snapshots must not ship in the package tarball');

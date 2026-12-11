@@ -16,6 +16,11 @@ scripts, and release infrastructure.
   its Node tests into the repository verification command.
 - Added a guarded compare publishing workflow, release-routing tests, and a
   required Chromium worker check for compare.
+- Updated package-content checks and isolated-consumer smoke tests to accept
+  both npm array and object JSON output formats.
+- Updated authored-example smoke tests to use configured format defaults,
+  including stable `0.9.0`, fixed parsed-document immutability checks, and
+  clarified the optional RC.3 rehearsal.
 
 ## 2026-11-16
 
@@ -199,7 +204,7 @@ scripts, and release infrastructure.
 ### Changed
 
 - Rewrote the root README as a user entry point with package selection, a quick
-  start, key concepts, compatibility, and an `mcpdesc: 0.8` badge, separating
+  start, key concepts, compatibility, and a stable `0.9.0` badge, separating
   contributor and maintainer links.
 - Moved development checks to `CONTRIBUTING.md` and the validator snapshot
   lifecycle to the validator maintainer guide.

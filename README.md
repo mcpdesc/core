@@ -1,7 +1,7 @@
 # MCP Description tooling
 
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
-[![mcpdesc](https://img.shields.io/badge/mcpdesc-0.9-blue.svg)](https://mcpdesc.org)
+[![mcpdesc: 0.9](https://img.shields.io/badge/mcpdesc-0.9-blue.svg)](https://mcpdesc.org)
 [![@mcpdesc/core](https://img.shields.io/npm/v/@mcpdesc/core.svg?label=%40mcpdesc%2Fcore)](https://www.npmjs.com/package/@mcpdesc/core)
 [![@mcpdesc/validator](https://img.shields.io/npm/v/@mcpdesc/validator.svg?label=%40mcpdesc%2Fvalidator)](https://www.npmjs.com/package/@mcpdesc/validator)
 
@@ -9,9 +9,9 @@ JavaScript and TypeScript libraries for working with
 [MCP Description](https://mcpdesc.org) documents: machine-readable descriptions
 of an MCP server's tools, resources, prompts, transports, and capabilities.
 
-Tested for MCP Description v0.8 and stable v0.9.0. Both libraries run offline in
-Node.js and in browser bundles, including pages with a strict Content Security
-Policy.
+Tested for stable MCP Description v0.9.0 and v0.8. All three libraries run
+offline in Node.js and in browser bundles, including pages with a strict Content
+Security Policy.
 
 ## Which package do I need?
 
@@ -38,7 +38,7 @@ import { projectEffectiveProtocolView } from '@mcpdesc/core';
 import { validateMcpDescription } from '@mcpdesc/validator';
 
 const parsed = parseMcpDescriptionSource(`
-mcpdesc: 0.8.0
+mcpdesc: 0.9.0
 info:
   name: weather
   version: 1.0.0
@@ -85,10 +85,11 @@ The deprecated `0.9.0-rc.3` selector remains available for exact pins. See the
 
 ## Compatibility
 
-| Package                       | Supported selectors                                                                                                                                                        | Runtime     |
-| ----------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
-| `@mcpdesc/validator` `0.14.0` | `0.8.0-rev.20261021` (default for `0.8.0`), `0.8.0` (deprecated), `0.9.0` (default for `0.9.0`), and `0.9.0-rc.3` (deprecated)                                             | Node.js 20+ |
-| `@mcpdesc/core` `0.13.0`      | Same selectors; rule-level results, source-aware diagnostics, native projection, conversion, serialization ordering policies, and normalized YAML; pins validator `0.14.0` | Node.js 22+ |
+| Package                         | Supported selectors                                                                                                                                                        | Runtime     |
+| ------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
+| `@mcpdesc/validator` `0.14.0`   | `0.8.0-rev.20261021` (default for `0.8.0`), `0.8.0` (deprecated), `0.9.0` (default for `0.9.0`), and `0.9.0-rc.3` (deprecated)                                             | Node.js 20+ |
+| `@mcpdesc/core` `0.13.0`        | Same selectors; rule-level results, source-aware diagnostics, native projection, conversion, serialization ordering policies, and normalized YAML; pins validator `0.14.0` | Node.js 22+ |
+| `@mcpdesc/compare` (unreleased) | `0.9.0` and `0.8.0-rev.20261021`; pins core `0.13.0`                                                                                                                       | Node.js 22+ |
 
 Older drafts and release candidates remain available from earlier package
 releases. npm versions are below `1.0.0`: a minor release may contain breaking
@@ -107,12 +108,14 @@ Recognized same-format `$schema` identities follow the configured default; use
   [changelog](packages/validator/CHANGELOG.md)
 - [`@mcpdesc/core` README](packages/core/README.md) and
   [changelog](packages/core/CHANGELOG.md)
+- [`@mcpdesc/compare` README](packages/compare/README.md) and
+  [changelog](packages/compare/CHANGELOG.md)
 - [Validator terminology](docs/validator-terminology.md)
 - [MCP Description specification](https://github.com/mcpdesc/mcpdesc-specification)
 
 ## Contributing and maintaining
 
-This repository hosts both packages as npm workspaces:
+This repository hosts all three packages as npm workspaces:
 
 ```bash
 npm install
