@@ -11,9 +11,14 @@ import {
   resolveMcpDescriptionComponentReferences,
   V0_9_SPECIFICATION,
   V0_9_RC_3_SPECIFICATION,
+  V0_9_1_DRAFT_1_SPECIFICATION,
 } from '../src/index.js';
 
-for (const selector of [V0_9_SPECIFICATION, V0_9_RC_3_SPECIFICATION]) {
+for (const selector of [
+  V0_9_SPECIFICATION,
+  V0_9_RC_3_SPECIFICATION,
+  V0_9_1_DRAFT_1_SPECIFICATION,
+]) {
   const fixtureRoot = fileURLToPath(
     new URL(
       `../../validator/test/snapshots/${selector}/view-fixtures/`,
@@ -29,6 +34,7 @@ for (const selector of [V0_9_SPECIFICATION, V0_9_RC_3_SPECIFICATION]) {
       'conflicting-unscoped-metadata',
     ],
     'req-merge-inputs': ['schema-validation', 'merge-input-required'],
+    'req-merge-primitive-presence': ['conflicting-primitive-list-presence'],
     'req-tags-merge': ['conflicting-unscoped-metadata'],
     'req-view-projection': [
       'projection-version-not-declared',
@@ -124,20 +130,28 @@ for (const selector of [V0_9_SPECIFICATION, V0_9_RC_3_SPECIFICATION]) {
         ).toBe(true);
 
         if (testCase.operation === 'merge') {
-          const revisions = new Set(
-            inputs.flatMap((document) => document.protocolVersions as string[]),
+          const canAssertExactRoundTrip = !(
+            selector === V0_9_1_DRAFT_1_SPECIFICATION &&
+            filename === 'merge-empty-primitive-attributes.json'
           );
-          for (const revision of revisions) {
-            for (const input of inputs) {
-              if (!(input.protocolVersions as string[]).includes(revision))
-                continue;
-              expect(
-                areMcpDescriptionDocumentsSemanticallyEquivalent(
-                  resolvedView(result.value, revision),
-                  resolvedView(input, revision),
-                ),
-                `${filename} failed the ${revision} merge round trip`,
-              ).toBe(true);
+          if (canAssertExactRoundTrip) {
+            const revisions = new Set(
+              inputs.flatMap(
+                (document) => document.protocolVersions as string[],
+              ),
+            );
+            for (const revision of revisions) {
+              for (const input of inputs) {
+                if (!(input.protocolVersions as string[]).includes(revision))
+                  continue;
+                expect(
+                  areMcpDescriptionDocumentsSemanticallyEquivalent(
+                    resolvedView(result.value, revision),
+                    resolvedView(input, revision),
+                  ),
+                  `${filename} failed the ${revision} merge round trip`,
+                ).toBe(true);
+              }
             }
           }
         }

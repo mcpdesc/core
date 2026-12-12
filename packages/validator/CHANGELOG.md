@@ -6,6 +6,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this package follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 Dates for published releases are the UTC publication dates recorded by npm.
 
+## [Unreleased]
+
+## [0.15.0-rc.1] - 2026-12-12
+
+### Added
+
+- Imported the immutable `0.9.1-draft.1` snapshot from the exact
+	`v0.9.1-draft.1` specification tag, including its schema, semantic runtime,
+	validation-result schema, and frozen conformance, projection, and view/merge
+	fixtures. The draft is explicit-pin only; no format default changes.
+
 ## [0.14.0] - 2026-11-16
 
 Upgrading from `0.13.x`? Stable `0.9.0` is now the default for `0.9.0`

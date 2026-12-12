@@ -24,9 +24,11 @@ import type {
 } from './model.js';
 import {
   selectCoreSpecification,
+  V0_9_1_DRAFT_1_SPECIFICATION,
   V0_9_SPECIFICATION,
   V0_9_RC_3_SPECIFICATION,
   type CoreSelectorOptions,
+  type SupportedCoreSpecification,
 } from './snapshot.js';
 import { resolveMcpDescriptionComponentReferences } from './components.js';
 import { orderNativeValue } from './document-ordering.js';
@@ -34,6 +36,13 @@ import { orderNativeValue } from './document-ordering.js';
 const scopedCollections = [
   'transports',
   'capabilities',
+  'tools',
+  'resources',
+  'resourceTemplates',
+  'prompts',
+] as const;
+
+const primitiveCollections = [
   'tools',
   'resources',
   'resourceTemplates',
@@ -206,6 +215,7 @@ function projectDeclaration(
   declaration: ProtocolScopedDeclaration,
   parentScope: readonly string[],
   protocolVersion: SupportedProtocolVersion,
+  specification: SupportedCoreSpecification,
 ): ProtocolScopedDeclaration {
   const declarationScope = effectiveScope(declaration, parentScope);
   const projected = withoutScope(declaration);
@@ -226,6 +236,11 @@ function projectDeclaration(
 
     if (projectedElicitations.length > 0) {
       projected.elicitations = projectedElicitations;
+    } else if (
+      specification === V0_9_1_DRAFT_1_SPECIFICATION &&
+      elicitations.length === 0
+    ) {
+      projected.elicitations = [];
     } else {
       delete projected.elicitations;
     }
@@ -237,6 +252,7 @@ function projectDeclaration(
 function projectDocument(
   document: McpDescriptionDocument,
   protocolVersion: SupportedProtocolVersion,
+  specification: SupportedCoreSpecification,
 ): McpDescriptionDocument {
   const result = structuredClone(document);
   result.protocolVersions = [protocolVersion];
@@ -260,11 +276,18 @@ function projectDocument(
           declaration,
           document.protocolVersions,
           protocolVersion,
+          specification,
         ),
       );
 
     if (projected.length > 0) {
       result[collection] = projected;
+    } else if (
+      specification === V0_9_1_DRAFT_1_SPECIFICATION &&
+      (primitiveCollections as readonly string[]).includes(collection) &&
+      Object.hasOwn(document, collection)
+    ) {
+      result[collection] = [];
     } else {
       delete result[collection];
     }
@@ -377,7 +400,8 @@ export function projectEffectiveProtocolView(
         ...sourceDiagnostics,
         operationDiagnostic(
           specification === V0_9_SPECIFICATION ||
-            specification === V0_9_RC_3_SPECIFICATION
+            specification === V0_9_RC_3_SPECIFICATION ||
+            specification === V0_9_1_DRAFT_1_SPECIFICATION
             ? 'projection-protocol-version-not-declared'
             : 'projection-version-not-declared',
           `MCP protocol revision ${JSON.stringify(options.protocolVersion)} is absent from root protocolVersions`,
@@ -388,10 +412,11 @@ export function projectEffectiveProtocolView(
     };
   }
 
-  const value = projectDocument(source, options.protocolVersion);
+  const value = projectDocument(source, options.protocolVersion, specification);
   if (
     specification === V0_9_SPECIFICATION ||
-    specification === V0_9_RC_3_SPECIFICATION
+    specification === V0_9_RC_3_SPECIFICATION ||
+    specification === V0_9_1_DRAFT_1_SPECIFICATION
   ) {
     pruneUnusedComponents(value);
   }
@@ -425,7 +450,9 @@ const nativeKinds = {
 export type McpNativeKind = keyof typeof nativeKinds;
 
 export interface ProjectMcpNativeValueOptions extends CoreSelectorOptions<
-  typeof V0_9_SPECIFICATION | typeof V0_9_RC_3_SPECIFICATION
+  | typeof V0_9_SPECIFICATION
+  | typeof V0_9_RC_3_SPECIFICATION
+  | typeof V0_9_1_DRAFT_1_SPECIFICATION
 > {
   readonly protocolVersion: SupportedProtocolVersion;
   readonly kind: McpNativeKind;
@@ -502,7 +529,8 @@ export function projectMcpNativeValue(
   }
   if (
     selection.specification !== V0_9_SPECIFICATION &&
-    selection.specification !== V0_9_RC_3_SPECIFICATION
+    selection.specification !== V0_9_RC_3_SPECIFICATION &&
+    selection.specification !== V0_9_1_DRAFT_1_SPECIFICATION
   ) {
     return {
       ok: false,
@@ -556,7 +584,25 @@ export function projectMcpNativeValue(
     selector,
   });
   if (!resolved.ok) return resolved;
+  const diagnostics = uniqueDiagnostics(view.diagnostics, resolved.diagnostics);
   const { collection, identity } = nativeKinds[options.kind];
+  if (
+    selector === V0_9_1_DRAFT_1_SPECIFICATION &&
+    options.identifier === undefined &&
+    !Object.hasOwn(resolved.value, collection)
+  ) {
+    return {
+      ok: false,
+      diagnostics: [
+        ...diagnostics,
+        failure(
+          'projection-list-undeclared',
+          `The ${collection} list is not declared in the MCP Description document`,
+          [collection],
+        ),
+      ],
+    };
+  }
   const declarations = (resolved.value[collection] ?? []) as JsonObject[];
   const selected = declarations
     .map((declaration, index) => ({ declaration, index }))
@@ -565,7 +611,6 @@ export function projectMcpNativeValue(
         options.identifier === undefined ||
         declaration[identity] === options.identifier,
     );
-  const diagnostics = uniqueDiagnostics(view.diagnostics, resolved.diagnostics);
   if (options.identifier !== undefined && selected.length === 0) {
     return {
       ok: false,
@@ -602,8 +647,13 @@ export function projectMcpNativeValue(
     };
   }
   const projectedDocument = { ...resolved.value };
-  if (values.length > 0) projectedDocument[collection] = values;
-  else delete projectedDocument[collection];
+  if (
+    values.length > 0 ||
+    (selector === V0_9_1_DRAFT_1_SPECIFICATION &&
+      Object.hasOwn(resolved.value, collection))
+  ) {
+    projectedDocument[collection] = values;
+  } else delete projectedDocument[collection];
   const resultValidation = validateMcpDescription(projectedDocument, {
     selector,
   });

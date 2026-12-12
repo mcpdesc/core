@@ -12,6 +12,8 @@ repository.
       automation for compare.
 - [x] Detect nested tool input-schema changes and record the CLI extraction and
       subsequent compare changes for provenance and possible backporting.
+- [x] Adopt explicit `0.9.1-draft.1` comparison using the prepared core
+      candidate, preserving unknown versus known primitive-list states.
 - [ ] Decide whether and how to classify input-schema changes using a reviewed
       compatibility policy; structural changes remain explicitly unclassified.
 - [ ] Establish npm trusted publishing, test CLI parity across representative
@@ -156,6 +158,13 @@ repository.
 - [x] Import the tagged stable `0.9.0` snapshot, freeze it as the validator and
       core default, adopt it across supported core operations, and retain RC.3
       as deprecated for explicit reproducibility.
+- [x] Add branch-only experimental support for tagged `0.9.1-draft.1` across
+      validator and applicable core operations, preserving its list-presence
+      semantics without changing defaults or adding conversion support.
+- [x] Prepare validator `0.15.0-rc.1` followed by core `0.14.0-rc.1` for `next`,
+      with core pinned to the exact validator candidate.
+- [ ] Publish validator `0.15.0-rc.1` then core `0.14.0-rc.1` after the reviewed
+      release preparation is merged and required CI passes.
 - [x] Prepare validator `0.14.0` followed by core `0.13.0`, with core pinned to
       the exact validator version.
 - [ ] Publish validator `0.14.0` then core `0.13.0` on `latest` after reviewed

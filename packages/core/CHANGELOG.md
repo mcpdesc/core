@@ -2,6 +2,18 @@
 
 All notable changes to `@mcpdesc/core` are documented in this file.
 
+## [Unreleased]
+
+## [0.14.0-rc.1] - 2026-12-12
+
+### Added
+
+- Added explicit-pin support for MCP Description `0.9.1-draft.1` across
+  projection, merge, declaration selection, component-reference resolution, and
+  native MCP projection. Draft list presence is preserved, and unrepresentable
+  merge states fail. No default, migration, or conversion support is added.
+- Pinned `@mcpdesc/validator` to `0.15.0-rc.1`.
+
 ## [0.13.0] - 2026-11-16
 
 Upgrading from `0.12.x`? See the README's

@@ -352,9 +352,11 @@ const document = fixed(
 export function orderDocumentValue(value: JsonValue): JsonValue {
   if (
     !isObject(value) ||
-    (value.mcpdesc !== '0.8.0' && value.mcpdesc !== '0.9.0')
+    (value.mcpdesc !== '0.8.0' &&
+      value.mcpdesc !== '0.9.0' &&
+      value.mcpdesc !== '0.9.1')
   ) {
     return value;
   }
-  return document(value, value.mcpdesc === '0.9.0');
+  return document(value, value.mcpdesc !== '0.8.0');
 }

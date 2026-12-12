@@ -7,7 +7,9 @@
 
 Read, write, and transform [MCP Description](https://mcpdesc.org) documents.
 Supported selectors are `0.8.0-rev.20261021`, `0.8.0`, and stable `0.9.0`.
-`0.9.0-rc.3` remains available as a deprecated selector for reproducibility.
+`0.9.0-rc.3` remains available as a deprecated selector for reproducibility. The
+prepared `0.14.0-rc.1` candidate adds explicit-pin support for `0.9.1-draft.1`
+and targets the `next` channel; it is not yet published.
 
 `@mcpdesc/core` provides pure functions to:
 
@@ -30,6 +32,9 @@ pages.
 ```bash
 npm install @mcpdesc/core
 ```
+
+After publication, install the draft-support candidate explicitly with
+`npm install @mcpdesc/core@0.14.0-rc.1`.
 
 `@mcpdesc/validator` is installed as a dependency.
 
@@ -87,7 +92,9 @@ A selector names one exact set of validation rules. Normally you omit the
 `selector` option: each operation uses the validator's default selector for the
 document's `mcpdesc` format version, currently `0.8.0-rev.20261021` for `0.8.0`
 documents and stable `0.9.0` for `0.9.0` documents. The 0.9.0 default is frozen;
-pin `0.9.0-rc.3` only when reproducing RC.3 results.
+pin `0.9.0-rc.3` only when reproducing RC.3 results. Format `0.9.1` has no
+configured default; use `selector: '0.9.1-draft.1'` for this branch's draft
+support.
 
 Pass `selector` to pin exact rules, for example in CI that must produce
 identical results across upgrades:
@@ -102,21 +109,22 @@ projectEffectiveProtocolView(document, {
 The older `specification` option remains a deprecated alias for `selector`.
 Passing both with different values fails with `conflicting-selector-options`.
 
-| Operation                          | `0.8.0-rev.20261021` (default) | `0.8.0` (deprecated) | `0.9.0` (default) | `0.9.0-rc.3` (deprecated) |
-| ---------------------------------- | ------------------------------ | -------------------- | ----------------- | ------------------------- |
-| Effective Protocol View projection | Supported                      | Supported            | Supported         | Supported                 |
-| Effective Protocol View merge      | Supported                      | Supported            | Supported         | Supported                 |
-| Declaration selection              | Supported                      | Supported            | Supported         | Supported                 |
-| Component reference resolution     | Supported                      | Supported            | Supported         | Supported                 |
-| Migration from 0.7.0               | Supported                      | Supported            | Not supported     | Not supported             |
-| Native MCP value projection        | Not supported                  | Not supported        | Supported         | Supported                 |
-| Conversion from 0.8.0              | Not supported                  | Not supported        | Supported         | Supported                 |
+| Operation                          | `0.8.0-rev.20261021` (default) | `0.8.0` (deprecated) | `0.9.0` (default) | `0.9.0-rc.3` (deprecated) | `0.9.1-draft.1` (experimental pin) |
+| ---------------------------------- | ------------------------------ | -------------------- | ----------------- | ------------------------- | ---------------------------------- |
+| Effective Protocol View projection | Supported                      | Supported            | Supported         | Supported                 | Supported                          |
+| Effective Protocol View merge      | Supported                      | Supported            | Supported         | Supported                 | Supported                          |
+| Declaration selection              | Supported                      | Supported            | Supported         | Supported                 | Supported                          |
+| Component reference resolution     | Supported                      | Supported            | Supported         | Supported                 | Supported                          |
+| Migration from 0.7.0               | Supported                      | Supported            | Not supported     | Not supported             | Not supported                      |
+| Native MCP value projection        | Not supported                  | Not supported        | Supported         | Supported                 | Supported                          |
+| Conversion from 0.8.0              | Not supported                  | Not supported        | Supported         | Supported                 | Not supported                      |
 
 The original `0.8.0` and `0.9.0-rc.3` selectors remain supported but deprecated
 and are listed in `deprecatedCoreSpecifications`. Retired selectors are not
 supported by current packages; use their historical package releases to
 reproduce earlier behavior. Unpinned 0.9.0 documents use the stable `0.9.0`
-selector.
+selector. Draft `0.9.1` documents require the exact `0.9.1-draft.1` selector;
+the draft is not a default and has no conversion or migration operation.
 
 Unsupported selectors fail with an `unsupported-specification` diagnostic. A
 document whose selector cannot be determined, such as an unknown `mcpdesc`

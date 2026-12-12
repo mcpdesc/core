@@ -34,7 +34,7 @@
     "test:browser": "npm run build && node scripts/check-browser.mjs"
   },
   "dependencies": {
-    "@mcpdesc/core": "0.13.0"
+    "@mcpdesc/core": "0.14.0-rc.1"
   },
   "devDependencies": {
     "playwright-core": "^1.65.1"

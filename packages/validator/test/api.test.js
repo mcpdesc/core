@@ -42,6 +42,7 @@ test('exports the active validator API', () => {
   assert.equal(typeof resolveMcpDescriptionComponentReferences, 'function');
   assert.deepEqual(supportedSpecifications, expectedSupportedSpecifications);
   assert.deepEqual(supportedSpecifications, [
+    '0.9.1-draft.1',
     '0.9.0',
     '0.9.0-rc.3',
     '0.8.0',

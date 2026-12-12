@@ -58,6 +58,15 @@ const target = structuredClone(document);
 target.components.schemas.Input.properties.user.properties.age.minimum = 18;
 target.tools.push({ name: 'browser-test', inputSchema: { type: 'object' } });
 const input = { from: { document }, to: { document: target } };
+const draft = {
+  mcpdesc: '0.9.1',
+  info: { name: 'browser-draft', version: '1.0.0' },
+  protocolVersions: ['2025-11-25'],
+};
+const draftInput = {
+  from: { document: draft, selector: '0.9.1-draft.1' },
+  to: { document: { ...draft, tools: [] }, selector: '0.9.1-draft.1' },
+};
 const result = await compareDescriptions(input);
 assert.equal(result.ok, true, JSON.stringify(result.diagnostics));
 const analysis = classifyChanges({ diff: result.diff });
@@ -99,6 +108,40 @@ try {
     input,
   );
   assert.deepEqual(actual, { result, analysis, blocked: true });
+  const draftResult = await compareDescriptions(draftInput);
+  assert.equal(draftResult.ok, true, JSON.stringify(draftResult.diagnostics));
+  assert.ok(
+    draftResult.diff.changes.some(
+      ({ changeType }) => changeType === 'primitive-list-presence-changed',
+    ),
+  );
+  const draftActual = await page.evaluate(
+    (data) =>
+      new Promise((resolve, reject) => {
+        const worker = new Worker('/worker.js', { type: 'module' });
+        const timer = setTimeout(() => {
+          worker.terminate();
+          reject(new Error('Worker timed out'));
+        }, 15_000);
+        worker.onmessage = (event) => {
+          clearTimeout(timer);
+          worker.terminate();
+          resolve(event.data);
+        };
+        worker.onerror = (error) => {
+          clearTimeout(timer);
+          worker.terminate();
+          reject(new Error(error.message));
+        };
+        worker.postMessage(data);
+      }),
+    draftInput,
+  );
+  assert.deepEqual(draftActual, {
+    result: draftResult,
+    analysis: classifyChanges({ diff: draftResult.diff }),
+    blocked: true,
+  });
   assert.equal(probeCount, 0);
   console.log(
     `Chromium worker matches Node under strict CSP (${worker.byteLength} bytes minified; ${gzipSync(worker).byteLength} gzipped).`,

@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+- Pinned core `0.14.0-rc.1` and added explicit `0.9.1-draft.1` selection. No
+  default for format `0.9.1` is introduced.
+- For comparisons involving the draft, distinguish unknown primitive lists from
+  known lists without inferring individual additions or removals. Report
+  unclassified `primitive-list-presence-changed` records; compare capabilities
+  only when explicitly present on both effective inputs.
+
 ## 0.1.0 (2026-11-30)
 
 ### CLI extraction and adaptations

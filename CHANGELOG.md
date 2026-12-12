@@ -12,6 +12,12 @@ scripts, and release infrastructure.
 
 ## Unreleased
 
+- Added branch-only experimental validator snapshot `0.9.1-draft.1` and explicit
+  core selector support without changing format defaults or published package
+  versions.
+- Prepared `@mcpdesc/validator@0.15.0-rc.1` followed by
+  `@mcpdesc/core@0.14.0-rc.1` for the `next` channel; updated the unreleased
+  compare workspace to pin the candidate core and support the draft selector.
 - Added the independently versioned `@mcpdesc/compare` workspace and integrated
   its Node tests into the repository verification command.
 - Added a guarded compare publishing workflow, release-routing tests, and a
