@@ -20,7 +20,7 @@ export const supportedSelectors = [
   V0_9_1_RC_1_SPECIFICATION,
 ] as const;
 export const supportedProtocolVersions = v0_9_1Rc1Snapshot.protocolVersions;
-export const engineVersion = '0.1.0-rc.2';
+export const engineVersion = '0.2.0-rc.2';
 
 export type ComparisonSelector = (typeof supportedSelectors)[number];
 export type ProtocolVersion =

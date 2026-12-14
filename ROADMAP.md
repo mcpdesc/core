@@ -165,7 +165,7 @@ repository.
       preserving source root-list presence and validating against RC.1 by
       default without claiming to establish list completeness.
 - [x] Prepare validator `0.15.0-rc.2`, core `0.14.0-rc.2`, and compare
-      `0.1.0-rc.2` for `next`, with exact dependency pins.
+      `0.2.0-rc.2` for `next`, with exact dependency pins.
 - [ ] Publish validator, then core, then compare after the reviewed release
       preparation is merged and required CI passes.
 - [x] Prepare validator `0.14.0` followed by core `0.13.0`, with core pinned to

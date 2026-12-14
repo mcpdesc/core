@@ -16,7 +16,7 @@ scripts, and release infrastructure.
   configured default for format `0.9.1`, and retired the branch-only draft.1
   selector from current package support.
 - Prepared `@mcpdesc/validator@0.15.0-rc.2`, `@mcpdesc/core@0.14.0-rc.2`, and
-  `@mcpdesc/compare@0.1.0-rc.2` for the `next` channel, with exact dependency
+  `@mcpdesc/compare@0.2.0-rc.2` for the `next` channel, with exact dependency
   pins and RC.1 as the 0.9.1 default.
 - Added the independently versioned `@mcpdesc/compare` workspace and integrated
   its Node tests into the repository verification command.

@@ -92,7 +92,7 @@ details.
 | -------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
 | `@mcpdesc/validator` `0.15.0-rc.2` (prepared for `next`) | Published: `0.8.0-rev.20261021` (default for `0.8.0`), `0.8.0` (deprecated), `0.9.0` (default for `0.9.0`), and `0.9.0-rc.3` (deprecated). Candidate: `0.9.1-rc.1` (default for `0.9.1`)      | Node.js 20+ |
 | `@mcpdesc/core` `0.14.0-rc.2` (prepared for `next`)      | Published selectors above, plus candidate `0.9.1-rc.1` for projection, merge, selection, component resolution, native projection, and 0.9.0-to-0.9.1 conversion; pins validator `0.15.0-rc.2` | Node.js 22+ |
-| `@mcpdesc/compare` `0.1.0-rc.2` (prepared for `next`)    | `0.9.0`, `0.8.0-rev.20261021`, and candidate `0.9.1-rc.1` (default for `0.9.1`); pins core `0.14.0-rc.2`                                                                                      | Node.js 22+ |
+| `@mcpdesc/compare` `0.2.0-rc.2` (prepared for `next`)    | `0.9.0`, `0.8.0-rev.20261021`, and candidate `0.9.1-rc.1` (default for `0.9.1`); pins core `0.14.0-rc.2`                                                                                      | Node.js 22+ |
 
 The requested RC versions are prepared but not yet published. Older drafts and
 release candidates remain available from earlier package releases. npm versions
