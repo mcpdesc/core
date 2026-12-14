@@ -1,3 +1,5 @@
+// Verify compare worker parity under strict CSP, blocked network access,
+// and RC.1 list-presence behavior.
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createServer } from 'node:http';
@@ -58,6 +60,15 @@ const target = structuredClone(document);
 target.components.schemas.Input.properties.user.properties.age.minimum = 18;
 target.tools.push({ name: 'browser-test', inputSchema: { type: 'object' } });
 const input = { from: { document }, to: { document: target } };
+const rc1 = {
+  mcpdesc: '0.9.1',
+  info: { name: 'browser-rc1', version: '1.0.0' },
+  protocolVersions: ['2025-11-25'],
+};
+const rc1Input = {
+  from: { document: rc1 },
+  to: { document: { ...rc1, tools: [] } },
+};
 const result = await compareDescriptions(input);
 assert.equal(result.ok, true, JSON.stringify(result.diagnostics));
 const analysis = classifyChanges({ diff: result.diff });
@@ -99,6 +110,40 @@ try {
     input,
   );
   assert.deepEqual(actual, { result, analysis, blocked: true });
+  const rc1Result = await compareDescriptions(rc1Input);
+  assert.equal(rc1Result.ok, true, JSON.stringify(rc1Result.diagnostics));
+  assert.ok(
+    rc1Result.diff.changes.some(
+      ({ changeType }) => changeType === 'primitive-list-presence-changed',
+    ),
+  );
+  const rc1Actual = await page.evaluate(
+    (data) =>
+      new Promise((resolve, reject) => {
+        const worker = new Worker('/worker.js', { type: 'module' });
+        const timer = setTimeout(() => {
+          worker.terminate();
+          reject(new Error('Worker timed out'));
+        }, 15_000);
+        worker.onmessage = (event) => {
+          clearTimeout(timer);
+          worker.terminate();
+          resolve(event.data);
+        };
+        worker.onerror = (error) => {
+          clearTimeout(timer);
+          worker.terminate();
+          reject(new Error(error.message));
+        };
+        worker.postMessage(data);
+      }),
+    rc1Input,
+  );
+  assert.deepEqual(rc1Actual, {
+    result: rc1Result,
+    analysis: classifyChanges({ diff: rc1Result.diff }),
+    blocked: true,
+  });
   assert.equal(probeCount, 0);
   console.log(
     `Chromium worker matches Node under strict CSP (${worker.byteLength} bytes minified; ${gzipSync(worker).byteLength} gzipped).`,

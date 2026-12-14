@@ -500,7 +500,7 @@ function parse(source: string, format: 'json' | 'yaml'): JsonValue {
 }
 
 describe('document ordering field sequences', () => {
-  for (const version of ['0.8.0', '0.9.0']) {
+  for (const version of ['0.8.0', '0.9.0', '0.9.1']) {
     for (const format of ['json', 'yaml'] as const) {
       for (const testCase of cases) {
         it(`${version} ${format}: ${testCase.definition || 'root'}`, () => {
@@ -576,7 +576,7 @@ describe('document ordering schema inventory', () => {
         let pointer = testCase.definition
           ? `/$defs/${testCase.definition}`
           : '';
-        if (conditionalAlternative && selector.startsWith('0.9.0')) {
+        if (conditionalAlternative && selector.startsWith('0.9.')) {
           pointer =
             conditionalAlternative[1] === 'resourceContents'
               ? `/$defs/resourceContents/allOf/0/${
@@ -601,7 +601,7 @@ describe('document ordering schema inventory', () => {
         );
         covered.add(pointer);
       }
-      if (selector.startsWith('0.9.0')) {
+      if (selector.startsWith('0.9.')) {
         covered.add('/$defs/elicitationDeclaration/allOf/0');
       }
       const opaque = [
@@ -622,7 +622,7 @@ describe('document ordering schema inventory', () => {
         const node = value as Record<string, unknown>;
         if (node.properties && !covered.has(pointer)) {
           const conditionalRoot =
-            selector.startsWith('0.9.0') &&
+            selector.startsWith('0.9.') &&
             Array.isArray(node.allOf) &&
             node.allOf.some(
               (branch) =>
@@ -630,7 +630,7 @@ describe('document ordering schema inventory', () => {
                 typeof branch === 'object' &&
                 Object.hasOwn(branch, 'if'),
             );
-          const elicitationBranch = selector.startsWith('0.9.0')
+          const elicitationBranch = selector.startsWith('0.9.')
             ? /^\/\$defs\/elicitationDeclaration\/allOf\/[12]\/then$/
             : /^\/\$defs\/elicitationDeclaration\/oneOf\/[01]$/;
           if (conditionalRoot) {

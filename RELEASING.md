@@ -77,13 +77,10 @@ versions through `0.6.0` were published from the specification repository;
 `0.7.0` is the first release maintained here. Do not configure an npm token or
 `NPM_TOKEN` repository secret for these workflows.
 
-Compare is not yet on npm. Before its first trusted publication, a maintainer
-must establish the package in the npm organization using npm's supported
-first-package process and configure its trusted publisher. npm staging can
-create a public placeholder for a new package. Agree the bootstrap method and
-verify the intended release version remains unused before pushing its tag; do
-not republish an already published version. New trusted publisher configurations
-expire unless their first successful publication occurs within two days.
+Compare `0.1.0` is published on npm. Verify its trusted publisher and the
+intended release version before pushing a new tag; do not republish an already
+published version. New trusted publisher configurations expire unless their
+first successful publication occurs within two days.
 
 ## Compare releases
 

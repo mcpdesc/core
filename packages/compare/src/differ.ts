@@ -125,23 +125,23 @@ export interface Dump {
       [key: string]: any;
     };
   };
-  tools: Array<{
+  tools?: Array<{
     name: string;
     description?: string;
     inputSchema: any;
   }>;
-  prompts: Array<{
+  prompts?: Array<{
     name: string;
     description?: string;
     arguments?: any[];
   }>;
-  resources: Array<{
+  resources?: Array<{
     name: string;
     uri: string;
     description?: string;
     mimeType?: string;
   }>;
-  resourceTemplates: Array<{
+  resourceTemplates?: Array<{
     name: string;
     uriTemplate: string;
     description?: string;
@@ -190,6 +190,7 @@ export class Differ {
     toDump: Dump,
     fromFile: string,
     toFile: string,
+    compareCapabilities = true,
   ): Promise<DiffResult> {
     const changes: Change[] = [];
 
@@ -256,33 +257,52 @@ export class Differ {
     changes.push(...corsChanges);
 
     // Compare server capabilities
-    const capabilityChanges = this.compareServerCapabilities(
-      fromDump.serverInfo,
-      toDump.serverInfo,
+    if (compareCapabilities) {
+      const capabilityChanges = this.compareServerCapabilities(
+        fromDump.serverInfo,
+        toDump.serverInfo,
+      );
+      changes.push(...capabilityChanges);
+    }
+
+    const compareCollection = <Item>(
+      category: 'tools' | 'prompts' | 'resources' | 'resourceTemplates',
+      from: Item[] | undefined,
+      to: Item[] | undefined,
+      compare: (from: Item[], to: Item[]) => Change[],
+    ) => {
+      if (from && to) {
+        changes.push(...compare(from, to));
+      } else if (Boolean(from) !== Boolean(to)) {
+        changes.push({
+          id: '',
+          category,
+          changeType: 'primitive-list-presence-changed',
+          path: category,
+          description: `Known ${category} list presence changed`,
+          from: Boolean(from),
+          to: Boolean(to),
+        });
+      }
+    };
+    compareCollection('tools', fromDump.tools, toDump.tools, (from, to) =>
+      this.compareTools(from, to),
     );
-    changes.push(...capabilityChanges);
-
-    // Compare tools
-    const toolChanges = this.compareTools(fromDump.tools, toDump.tools);
-    changes.push(...toolChanges);
-
-    // Compare prompts
-    const promptChanges = this.comparePrompts(fromDump.prompts, toDump.prompts);
-    changes.push(...promptChanges);
-
-    // Compare resources
-    const resourceChanges = this.compareResources(
+    compareCollection('prompts', fromDump.prompts, toDump.prompts, (from, to) =>
+      this.comparePrompts(from, to),
+    );
+    compareCollection(
+      'resources',
       fromDump.resources,
       toDump.resources,
+      (from, to) => this.compareResources(from, to),
     );
-    changes.push(...resourceChanges);
-
-    // Compare resource templates
-    const resourceTemplateChanges = this.compareResourceTemplates(
+    compareCollection(
+      'resourceTemplates',
       fromDump.resourceTemplates,
       toDump.resourceTemplates,
+      (from, to) => this.compareResourceTemplates(from, to),
     );
-    changes.push(...resourceTemplateChanges);
 
     // Calculate statistics
     const statistics = this.calculateStatistics(changes);

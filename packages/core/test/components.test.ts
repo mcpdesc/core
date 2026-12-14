@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest';
 import {
   projectEffectiveProtocolView,
   resolveMcpDescriptionComponentReferences,
+  V0_9_1_RC_1_SPECIFICATION,
   type JsonObject,
 } from '../src/index.js';
 
@@ -12,6 +13,15 @@ const reusableComponents = JSON.parse(
   readFileSync(
     new URL(
       '../../validator/test/snapshots/0.8.0/fixtures/expected-valid/reusable-components.json',
+      import.meta.url,
+    ),
+    'utf8',
+  ),
+) as JsonObject;
+const rc1ReusableComponents = JSON.parse(
+  readFileSync(
+    new URL(
+      '../../validator/test/snapshots/0.9.1-rc.1/fixtures/expected-valid/reusable-components.json',
       import.meta.url,
     ),
     'utf8',
@@ -37,6 +47,24 @@ function expectDiagnostic(
 }
 
 describe('resolveMcpDescriptionComponentReferences', () => {
+  it('resolves RC.1 component references with terminal provenance', () => {
+    const result = resolveMcpDescriptionComponentReferences(
+      rc1ReusableComponents,
+      { selector: V0_9_1_RC_1_SPECIFICATION },
+    );
+
+    expect(result.ok).toBe(true);
+    if (!result.ok) return;
+    expect((result.value.tools as JsonObject[])[0].inputSchema).toEqual(
+      ((rc1ReusableComponents.components as JsonObject).schemas as JsonObject)
+        .Input,
+    );
+    expect(result.provenance).toContainEqual({
+      referencePath: ['tools', 0, 'inputSchema'],
+      targetPath: ['components', 'schemas', 'Input'],
+    });
+  });
+
   it('resolves stable 0.8 references with terminal provenance', () => {
     const document = reusableComponents;
     const result = resolveMcpDescriptionComponentReferences(document, {

@@ -8,7 +8,10 @@ import {
   V0_9_SPECIFICATION,
   V0_9_RC_3_SCHEMA_URI,
   V0_9_RC_3_SPECIFICATION,
+  V0_9_1_RC_1_SCHEMA_URI,
+  V0_9_1_RC_1_SPECIFICATION,
   deprecatedCoreSpecifications,
+  convertMcpDescriptionVersion,
   mergeEffectiveProtocolViews,
   migrateMcpDescription07To08,
   projectEffectiveProtocolView,
@@ -25,7 +28,8 @@ type SelectorSensitiveOperation =
   | 'nativeProjection'
   | 'projection'
   | 'selection'
-  | 'conversionFrom08';
+  | 'conversionFrom08'
+  | 'conversionFrom09To091';
 type SupportDisposition = 'supported' | 'unsupported: operation does not apply';
 
 const supportBySpecification = {
@@ -37,6 +41,7 @@ const supportBySpecification = {
     projection: 'supported',
     selection: 'supported',
     conversionFrom08: 'unsupported: operation does not apply',
+    conversionFrom09To091: 'unsupported: operation does not apply',
   },
   '0.8.0-rev.20261021': {
     componentResolution: 'supported',
@@ -46,6 +51,7 @@ const supportBySpecification = {
     projection: 'supported',
     selection: 'supported',
     conversionFrom08: 'unsupported: operation does not apply',
+    conversionFrom09To091: 'unsupported: operation does not apply',
   },
   '0.9.0': {
     componentResolution: 'supported',
@@ -55,6 +61,7 @@ const supportBySpecification = {
     projection: 'supported',
     selection: 'supported',
     conversionFrom08: 'supported',
+    conversionFrom09To091: 'unsupported: operation does not apply',
   },
   '0.9.0-rc.3': {
     componentResolution: 'supported',
@@ -64,6 +71,17 @@ const supportBySpecification = {
     projection: 'supported',
     selection: 'supported',
     conversionFrom08: 'supported',
+    conversionFrom09To091: 'unsupported: operation does not apply',
+  },
+  '0.9.1-rc.1': {
+    componentResolution: 'supported',
+    merge: 'supported',
+    migrationFrom07: 'unsupported: operation does not apply',
+    nativeProjection: 'supported',
+    projection: 'supported',
+    selection: 'supported',
+    conversionFrom08: 'unsupported: operation does not apply',
+    conversionFrom09To091: 'supported',
   },
 } as const satisfies Record<
   SupportedCoreSpecification,
@@ -75,6 +93,7 @@ const schemaBySpecification = {
   '0.8.0-rev.20261021': V0_8_SCHEMA_URI,
   '0.9.0': V0_9_SCHEMA_URI,
   '0.9.0-rc.3': V0_9_RC_3_SCHEMA_URI,
+  '0.9.1-rc.1': V0_9_1_RC_1_SCHEMA_URI,
 } as const satisfies Record<SupportedCoreSpecification, string>;
 
 const specifications = Object.keys(
@@ -96,9 +115,10 @@ function documentFor(specification: SupportedCoreSpecification) {
   const isV09 =
     specification === V0_9_SPECIFICATION ||
     specification === V0_9_RC_3_SPECIFICATION;
+  const isV091 = specification === V0_9_1_RC_1_SPECIFICATION;
   return {
     $schema: schemaBySpecification[specification],
-    mcpdesc: isV09 ? '0.9.0' : '0.8.0',
+    mcpdesc: isV091 ? '0.9.1' : isV09 ? '0.9.0' : '0.8.0',
     info: { name: 'support-matrix', version: '1.0.0' },
     protocolVersions: ['2025-11-25'],
     transports: [{ type: 'stdio', command: 'server' }],
@@ -118,6 +138,7 @@ describe('selector-sensitive operation support', () => {
       V0_8_REV_20261021_SPECIFICATION,
       V0_9_SPECIFICATION,
       V0_9_RC_3_SPECIFICATION,
+      V0_9_1_RC_1_SPECIFICATION,
     ]);
     expect(deprecatedCoreSpecifications).toEqual([
       V0_8_SPECIFICATION,
@@ -167,12 +188,28 @@ describe('selector-sensitive operation support', () => {
         expect(
           projectMcpNativeValue(document, {
             selector: specification as
-              typeof V0_9_SPECIFICATION | typeof V0_9_RC_3_SPECIFICATION,
+              | typeof V0_9_SPECIFICATION
+              | typeof V0_9_RC_3_SPECIFICATION
+              | typeof V0_9_1_RC_1_SPECIFICATION,
             protocolVersion: '2025-11-25',
             kind: 'tool',
             identifier: 'search',
           }).ok,
         ).toBe(true);
+      }
+
+      if (support.conversionFrom09To091 === 'supported') {
+        const conversion = convertMcpDescriptionVersion(
+          documentFor(V0_9_SPECIFICATION),
+          {
+            from: '0.9.0',
+            to: '0.9.1',
+            selector: V0_9_1_RC_1_SPECIFICATION,
+          },
+        );
+        expect(conversion.ok, JSON.stringify(conversion.diagnostics)).toBe(
+          true,
+        );
       }
 
       expect(Object.keys(supportBySpecification[specification])).toEqual([
@@ -183,6 +220,7 @@ describe('selector-sensitive operation support', () => {
         'projection',
         'selection',
         'conversionFrom08',
+        'conversionFrom09To091',
       ]);
     });
   }
@@ -223,6 +261,18 @@ describe('selector-sensitive operation support', () => {
     ).toEqual(
       projectEffectiveProtocolView(documentFor(V0_9_RC_3_SPECIFICATION), {
         selector: V0_9_RC_3_SPECIFICATION,
+        protocolVersion: '2025-11-25',
+      }),
+    );
+
+    const rc1Result = projectEffectiveProtocolView(
+      documentFor(V0_9_1_RC_1_SPECIFICATION),
+      { protocolVersion: '2025-11-25' },
+    );
+    expect(rc1Result.ok).toBe(true);
+    expect(rc1Result).toEqual(
+      projectEffectiveProtocolView(documentFor(V0_9_1_RC_1_SPECIFICATION), {
+        selector: V0_9_1_RC_1_SPECIFICATION,
         protocolVersion: '2025-11-25',
       }),
     );

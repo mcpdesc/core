@@ -11,9 +11,14 @@ import {
   resolveMcpDescriptionComponentReferences,
   V0_9_SPECIFICATION,
   V0_9_RC_3_SPECIFICATION,
+  V0_9_1_RC_1_SPECIFICATION,
 } from '../src/index.js';
 
-for (const selector of [V0_9_SPECIFICATION, V0_9_RC_3_SPECIFICATION]) {
+for (const selector of [
+  V0_9_SPECIFICATION,
+  V0_9_RC_3_SPECIFICATION,
+  V0_9_1_RC_1_SPECIFICATION,
+]) {
   const fixtureRoot = fileURLToPath(
     new URL(
       `../../validator/test/snapshots/${selector}/view-fixtures/`,
@@ -29,6 +34,7 @@ for (const selector of [V0_9_SPECIFICATION, V0_9_RC_3_SPECIFICATION]) {
       'conflicting-unscoped-metadata',
     ],
     'req-merge-inputs': ['schema-validation', 'merge-input-required'],
+    'req-merge-primitive-presence': ['conflicting-primitive-list-presence'],
     'req-tags-merge': ['conflicting-unscoped-metadata'],
     'req-view-projection': [
       'projection-version-not-declared',

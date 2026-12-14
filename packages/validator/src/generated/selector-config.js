@@ -1,11 +1,13 @@
-import * as snapshot1 from "../snapshots/0.9.0/index.js";
-import * as snapshot2 from "../snapshots/0.9.0-rc.3/index.js";
-import * as snapshot3 from "../snapshots/0.8.0/index.js";
-import * as snapshot4 from "../snapshots/0.8.0-rev.20261021/index.js";
-import { resolveComponentReferences as resolveComponentReferences1 } from "../snapshots/0.9.0/semantic.js";
-import { resolveComponentReferences as resolveComponentReferences2 } from "../snapshots/0.9.0-rc.3/semantic.js";
-import { resolveComponentReferences as resolveComponentReferences3 } from "../snapshots/0.8.0/semantic.js";
-import { resolveComponentReferences as resolveComponentReferences4 } from "../snapshots/0.8.0-rev.20261021/semantic.js";
+import * as snapshot1 from "../snapshots/0.9.1-rc.1/index.js";
+import * as snapshot2 from "../snapshots/0.9.0/index.js";
+import * as snapshot3 from "../snapshots/0.9.0-rc.3/index.js";
+import * as snapshot4 from "../snapshots/0.8.0/index.js";
+import * as snapshot5 from "../snapshots/0.8.0-rev.20261021/index.js";
+import { resolveComponentReferences as resolveComponentReferences1 } from "../snapshots/0.9.1-rc.1/semantic.js";
+import { resolveComponentReferences as resolveComponentReferences2 } from "../snapshots/0.9.0/semantic.js";
+import { resolveComponentReferences as resolveComponentReferences3 } from "../snapshots/0.9.0-rc.3/semantic.js";
+import { resolveComponentReferences as resolveComponentReferences4 } from "../snapshots/0.8.0/semantic.js";
+import { resolveComponentReferences as resolveComponentReferences5 } from "../snapshots/0.8.0-rev.20261021/semantic.js";
 
 function deepFreeze(value) {
   if (value !== null && typeof value === 'object' && !Object.isFrozen(value)) {
@@ -25,9 +27,27 @@ export const validatorConfiguration = deepFreeze({
     "0.9.0": {
       "defaultSelector": "0.9.0",
       "schemaPins": false
+    },
+    "0.9.1": {
+      "defaultSelector": "0.9.1-rc.1",
+      "schemaPins": false
     }
   },
   "selectors": {
+    "0.9.1-draft.1": {
+      "formatVersion": "0.9.1",
+      "lifecycle": "retired",
+      "specificationTag": "v0.9.1-draft.1",
+      "schemaUri": "https://mcpdesc.org/schema/mcp-description/0.9.1-draft.1.json",
+      "schemaSha256": "a64e7a5cab13ed695a93bc397b0ace07c6455979b876f4970be8695ac9ef8194"
+    },
+    "0.9.1-rc.1": {
+      "formatVersion": "0.9.1",
+      "lifecycle": "active",
+      "specificationTag": "v0.9.1-rc.1",
+      "schemaUri": "https://mcpdesc.org/schema/mcp-description/0.9.1-rc.1.json",
+      "schemaSha256": "c468052961c3385aa17b7013066b86422ca0452288c5fa1e984b0cecfb6fa981"
+    },
     "0.9.0": {
       "formatVersion": "0.9.0",
       "lifecycle": "active",
@@ -158,15 +178,17 @@ export const validatorConfiguration = deepFreeze({
 });
 
 export const snapshotImplementations = Object.freeze({
-  "0.9.0": snapshot1,
-  "0.9.0-rc.3": snapshot2,
-  "0.8.0": snapshot3,
-  "0.8.0-rev.20261021": snapshot4,
+  "0.9.1-rc.1": snapshot1,
+  "0.9.0": snapshot2,
+  "0.9.0-rc.3": snapshot3,
+  "0.8.0": snapshot4,
+  "0.8.0-rev.20261021": snapshot5,
 });
 
 export const componentResolvers = Object.freeze({
-  "0.9.0": resolveComponentReferences1,
-  "0.9.0-rc.3": resolveComponentReferences2,
-  "0.8.0": resolveComponentReferences3,
-  "0.8.0-rev.20261021": resolveComponentReferences4,
+  "0.9.1-rc.1": resolveComponentReferences1,
+  "0.9.0": resolveComponentReferences2,
+  "0.9.0-rc.3": resolveComponentReferences3,
+  "0.8.0": resolveComponentReferences4,
+  "0.8.0-rev.20261021": resolveComponentReferences5,
 });

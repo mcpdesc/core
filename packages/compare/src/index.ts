@@ -2,10 +2,9 @@ import {
   projectEffectiveProtocolView,
   resolveMcpDescriptionComponentReferences,
   V0_8_REV_20261021_SPECIFICATION,
-  V0_8_SCHEMA_URI,
-  V0_9_SCHEMA_URI,
   V0_9_SPECIFICATION,
-  v0_9Snapshot,
+  V0_9_1_RC_1_SPECIFICATION,
+  v0_9_1Rc1Snapshot,
   type CoreDiagnostic,
   type JsonValue,
   type McpDescriptionDocument,
@@ -18,9 +17,10 @@ import { RulesEngine, type AnalysisResult } from './rules-engine.js';
 export const supportedSelectors = [
   V0_8_REV_20261021_SPECIFICATION,
   V0_9_SPECIFICATION,
+  V0_9_1_RC_1_SPECIFICATION,
 ] as const;
-export const supportedProtocolVersions = v0_9Snapshot.protocolVersions;
-export const engineVersion = '0.1.0';
+export const supportedProtocolVersions = v0_9_1Rc1Snapshot.protocolVersions;
+export const engineVersion = '0.2.0-rc.2';
 
 export type ComparisonSelector = (typeof supportedSelectors)[number];
 export type ProtocolVersion =
@@ -93,18 +93,24 @@ function prepare(input: ComparisonInput, side: 'from' | 'to') {
     );
   }
   const source = document as Record<string, unknown>;
-  const selector =
-    input.selector ??
-    (source.mcpdesc === '0.8.0'
-      ? supportedSelectors[0]
-      : supportedSelectors[1]);
-  if (source.mcpdesc !== '0.8.0' && source.mcpdesc !== '0.9.0') {
+  if (
+    source.mcpdesc !== '0.8.0' &&
+    source.mcpdesc !== '0.9.0' &&
+    source.mcpdesc !== '0.9.1'
+  ) {
     return failure(
       'unsupported-format',
-      'Expected MCP Description format 0.8.0 or 0.9.0',
+      'Expected MCP Description format 0.8.0, 0.9.0, or 0.9.1',
       ['mcpdesc'],
     );
   }
+  const selector =
+    input.selector ??
+    (source.mcpdesc === '0.8.0'
+      ? V0_8_REV_20261021_SPECIFICATION
+      : source.mcpdesc === '0.9.0'
+        ? V0_9_SPECIFICATION
+        : V0_9_1_RC_1_SPECIFICATION);
   if (!supportedSelectors.includes(selector)) {
     return failure(
       'unsupported-selector',
@@ -113,26 +119,15 @@ function prepare(input: ComparisonInput, side: 'from' | 'to') {
     );
   }
   if (
-    (source.mcpdesc === '0.8.0') !==
-    (selector === V0_8_REV_20261021_SPECIFICATION)
+    (source.mcpdesc === '0.8.0' &&
+      selector !== V0_8_REV_20261021_SPECIFICATION) ||
+    (source.mcpdesc === '0.9.0' && selector !== V0_9_SPECIFICATION) ||
+    (source.mcpdesc === '0.9.1' && selector !== V0_9_1_RC_1_SPECIFICATION)
   ) {
     return failure(
       'selector-format-mismatch',
       'The selector must match the input document format',
       ['mcpdesc'],
-    );
-  }
-  const schemaUri =
-    source.mcpdesc === '0.8.0' ? V0_8_SCHEMA_URI : V0_9_SCHEMA_URI;
-  if (
-    input.selector === undefined &&
-    source.$schema !== undefined &&
-    source.$schema !== schemaUri
-  ) {
-    return failure(
-      'unsupported-schema-selector',
-      'The schema identity does not identify a supported selector',
-      ['$schema'],
     );
   }
   const versions = source.protocolVersions;
@@ -188,13 +183,14 @@ function prepare(input: ComparisonInput, side: 'from' | 'to') {
     ok: true as const,
     diagnostics,
     selected,
-    dump: asDump(sortedJson(resolved.value), version),
+    document: sortedJson(resolved.value),
   };
 }
 
 function asDump(
   document: McpDescriptionDocument,
   protocolVersion: ProtocolVersion,
+  preserveListPresence: boolean,
 ): Dump {
   const { info, capabilities, instructions } = document;
   const declared = Array.isArray(capabilities) ? capabilities[0] : capabilities;
@@ -216,11 +212,14 @@ function asDump(
       capabilities: declared ? flags : inferred,
       ...(typeof instructions === 'string' ? { instructions } : {}),
     } as Dump['serverInfo'],
-    tools: (document.tools ?? []) as Dump['tools'],
-    prompts: (document.prompts ?? []) as Dump['prompts'],
-    resources: (document.resources ?? []) as Dump['resources'],
+    tools: (document.tools ??
+      (preserveListPresence ? undefined : [])) as Dump['tools'],
+    prompts: (document.prompts ??
+      (preserveListPresence ? undefined : [])) as Dump['prompts'],
+    resources: (document.resources ??
+      (preserveListPresence ? undefined : [])) as Dump['resources'],
     resourceTemplates: (document.resourceTemplates ??
-      []) as Dump['resourceTemplates'],
+      (preserveListPresence ? undefined : [])) as Dump['resourceTemplates'],
   };
 }
 
@@ -231,11 +230,26 @@ export async function compareDescriptions(
   const to = prepare(options.to, 'to');
   const diagnostics = [...from.diagnostics, ...to.diagnostics];
   if (!from.ok || !to.ok) return { ok: false, diagnostics };
+  const preserveListPresence =
+    from.selected.selector === V0_9_1_RC_1_SPECIFICATION ||
+    to.selected.selector === V0_9_1_RC_1_SPECIFICATION;
+  const fromDump = asDump(
+    from.document,
+    from.selected.protocolVersion,
+    preserveListPresence,
+  );
+  const toDump = asDump(
+    to.document,
+    to.selected.protocolVersion,
+    preserveListPresence,
+  );
   const diff = await differ.compareDumps(
-    from.dump,
-    to.dump,
+    fromDump,
+    toDump,
     from.selected.label,
     to.selected.label,
+    !preserveListPresence ||
+      Boolean(from.document.capabilities && to.document.capabilities),
   );
   return {
     ok: true,

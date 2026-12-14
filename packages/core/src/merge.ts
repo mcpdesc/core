@@ -14,9 +14,11 @@ import type {
 } from './model.js';
 import {
   selectCoreSpecification,
+  V0_9_1_RC_1_SPECIFICATION,
   V0_9_SPECIFICATION,
   V0_9_RC_3_SPECIFICATION,
   type CoreSelectorOptions,
+  type SupportedCoreSpecification,
 } from './snapshot.js';
 
 const scopedCollections = [
@@ -34,6 +36,13 @@ const componentNamespaces = [
   'resourceExamples',
   'resourceTemplateExamples',
   'promptExamples',
+] as const;
+
+const primitiveCollections = [
+  'tools',
+  'resources',
+  'resourceTemplates',
+  'prompts',
 ] as const;
 
 type MutableObject = Record<string, unknown>;
@@ -105,10 +114,88 @@ function semanticCanonicalString(value: unknown): string {
   return canonicalString(normalized);
 }
 
+function mergeCanonicalString(
+  value: unknown,
+  specification: string,
+  declarationCollection?: string,
+): string {
+  if (specification !== V0_9_1_RC_1_SPECIFICATION || !isRecord(value)) {
+    return semanticCanonicalString(value);
+  }
+  const normalized = structuredClone(value) as MutableObject;
+  const normalizeEmptyCollection = (
+    target: MutableObject,
+    attribute: string,
+  ) => {
+    const attributeValue = target[attribute];
+    if (
+      (Array.isArray(attributeValue) && attributeValue.length === 0) ||
+      (isRecord(attributeValue) && Object.keys(attributeValue).length === 0)
+    ) {
+      delete target[attribute];
+    }
+  };
+  if (declarationCollection === 'transports' && normalized.type === 'stdio') {
+    normalizeEmptyCollection(normalized, 'args');
+  }
+  const commonAttributes = ['icons', 'tags', 'elicitations', 'examples'];
+  const attributesByCollection: Readonly<Record<string, readonly string[]>> = {
+    tools: [...commonAttributes, 'interactionExamples'],
+    resources: commonAttributes,
+    resourceTemplates: [...commonAttributes, 'completionExamples'],
+    prompts: [...commonAttributes, 'completionExamples', 'arguments'],
+  };
+  const normalizeDeclaration = (
+    declaration: MutableObject,
+    attributes: readonly string[],
+  ) => {
+    for (const attribute of attributes) {
+      normalizeEmptyCollection(declaration, attribute);
+    }
+  };
+  if (declarationCollection !== undefined) {
+    const attributes = attributesByCollection[declarationCollection] ?? [];
+    normalizeDeclaration(normalized, attributes);
+  } else {
+    if (isRecord(normalized.info)) {
+      normalizeEmptyCollection(normalized.info, 'icons');
+    }
+    if (Array.isArray(normalized.transports)) {
+      for (const transport of normalized.transports) {
+        if (isRecord(transport) && transport.type === 'stdio') {
+          normalizeEmptyCollection(transport, 'args');
+        }
+      }
+    }
+    for (const [collection, attributes] of Object.entries(
+      attributesByCollection,
+    )) {
+      const declarations = normalized[collection];
+      if (!Array.isArray(declarations)) continue;
+      for (const declaration of declarations) {
+        if (isRecord(declaration))
+          normalizeDeclaration(declaration, attributes);
+      }
+    }
+  }
+  return semanticCanonicalString(normalized);
+}
+
 export function areMcpDescriptionDocumentsSemanticallyEquivalent(
   left: unknown,
   right: unknown,
 ): boolean {
+  if (
+    isRecord(left) &&
+    left.mcpdesc === '0.9.1' &&
+    isRecord(right) &&
+    right.mcpdesc === '0.9.1'
+  ) {
+    return (
+      mergeCanonicalString(left, V0_9_1_RC_1_SPECIFICATION) ===
+      mergeCanonicalString(right, V0_9_1_RC_1_SPECIFICATION)
+    );
+  }
   return semanticCanonicalString(left) === semanticCanonicalString(right);
 }
 
@@ -123,6 +210,7 @@ function withoutScope(
 function projectUnchecked(
   document: McpDescriptionDocument,
   protocolVersion: SupportedProtocolVersion,
+  specification: SupportedCoreSpecification,
 ): McpDescriptionDocument {
   const result = structuredClone(document);
   result.protocolVersions = [protocolVersion];
@@ -146,8 +234,17 @@ function projectUnchecked(
       })
       .map(withoutScope);
 
-    if (projected.length > 0) result[collection] = projected;
-    else delete result[collection];
+    if (projected.length > 0) {
+      result[collection] = projected;
+    } else if (
+      specification === V0_9_1_RC_1_SPECIFICATION &&
+      (primitiveCollections as readonly string[]).includes(collection) &&
+      Object.hasOwn(document, collection)
+    ) {
+      result[collection] = [];
+    } else {
+      delete result[collection];
+    }
   }
 
   return result;
@@ -359,6 +456,7 @@ function mergeCollection(
   views: ReadonlyMap<SupportedProtocolVersion, McpDescriptionDocument>,
   collection: (typeof scopedCollections)[number],
   allVersions: readonly SupportedProtocolVersion[],
+  specification: SupportedCoreSpecification,
 ): ProtocolScopedDeclaration[] {
   const declarations = new Map<
     string,
@@ -376,7 +474,7 @@ function mergeCollection(
         continue;
       }
       const declaration = withoutScope(value as ProtocolScopedDeclaration);
-      const key = semanticCanonicalString(declaration);
+      const key = mergeCanonicalString(declaration, specification, collection);
       const existing = declarations.get(key) ?? { declaration, versions: [] };
       existing.versions.push(version);
       declarations.set(key, existing);
@@ -485,11 +583,12 @@ export function mergeEffectiveProtocolViews(
   const views = new Map<SupportedProtocolVersion, McpDescriptionDocument>();
   for (const source of sources) {
     for (const version of source.protocolVersions as SupportedProtocolVersion[]) {
-      const view = projectUnchecked(source, version);
+      const view = projectUnchecked(source, version, specification);
       const previous = views.get(version);
       if (
         previous &&
-        !areMcpDescriptionDocumentsSemanticallyEquivalent(previous, view)
+        mergeCanonicalString(previous, specification) !==
+          mergeCanonicalString(view, specification)
       ) {
         return {
           ok: false,
@@ -509,7 +608,8 @@ export function mergeEffectiveProtocolViews(
   const versions = [...views.keys()].sort();
   const mergeComponents =
     specification === V0_9_SPECIFICATION ||
-    specification === V0_9_RC_3_SPECIFICATION;
+    specification === V0_9_RC_3_SPECIFICATION ||
+    specification === V0_9_1_RC_1_SPECIFICATION;
   const firstView = views.values().next().value;
   if (firstView === undefined) {
     return {
@@ -522,13 +622,16 @@ export function mergeEffectiveProtocolViews(
       ],
     };
   }
-  const expectedUnscoped = semanticCanonicalString(
+  const expectedUnscoped = mergeCanonicalString(
     unscopedDocumentPart(firstView, mergeComponents),
+    specification,
   );
   for (const [version, view] of views) {
     if (
-      semanticCanonicalString(unscopedDocumentPart(view, mergeComponents)) !==
-      expectedUnscoped
+      mergeCanonicalString(
+        unscopedDocumentPart(view, mergeComponents),
+        specification,
+      ) !== expectedUnscoped
     ) {
       return {
         ok: false,
@@ -563,12 +666,47 @@ export function mergeEffectiveProtocolViews(
     mergedComponents = componentMerge.components;
   }
 
+  if (specification === V0_9_1_RC_1_SPECIFICATION) {
+    for (const collection of primitiveCollections) {
+      const assertions = [...collectionViews.values()].map((view) =>
+        Object.hasOwn(view, collection),
+      );
+      if (assertions.some((asserted) => asserted !== assertions[0])) {
+        return {
+          ok: false,
+          diagnostics: [
+            ...uniqueDiagnostics(sourceDiagnostics),
+            operationDiagnostic(
+              'conflicting-primitive-list-presence',
+              `Conflicting omitted and asserted ${collection} lists cannot be represented in one MCP Description document`,
+            ),
+          ],
+        };
+      }
+    }
+  }
+
   const value = unscopedDocumentPart(firstView, mergeComponents);
   value.protocolVersions = versions;
   if (mergedComponents) value.components = mergedComponents;
   for (const collection of scopedCollections) {
-    const merged = mergeCollection(collectionViews, collection, versions);
-    if (merged.length > 0) value[collection] = merged as JsonValue;
+    const merged = mergeCollection(
+      collectionViews,
+      collection,
+      versions,
+      specification,
+    );
+    if (merged.length > 0) {
+      value[collection] = merged as JsonValue;
+    } else if (
+      specification === V0_9_1_RC_1_SPECIFICATION &&
+      (primitiveCollections as readonly string[]).includes(collection) &&
+      [...collectionViews.values()].every((view) =>
+        Object.hasOwn(view, collection),
+      )
+    ) {
+      value[collection] = [];
+    }
   }
 
   const resultValidation = validateMcpDescription(value, {

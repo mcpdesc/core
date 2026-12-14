@@ -7,8 +7,23 @@ formats:
   '0.9.0':
     defaultSelector: '0.9.0'
     schemaPins: false
+  '0.9.1':
+    defaultSelector: '0.9.1-rc.1'
+    schemaPins: false
 
 selectors:
+  '0.9.1-draft.1':
+    formatVersion: '0.9.1'
+    lifecycle: retired
+    specificationTag: 'v0.9.1-draft.1'
+    schemaUri: 'https://mcpdesc.org/schema/mcp-description/0.9.1-draft.1.json'
+    schemaSha256: 'a64e7a5cab13ed695a93bc397b0ace07c6455979b876f4970be8695ac9ef8194'
+  '0.9.1-rc.1':
+    formatVersion: '0.9.1'
+    lifecycle: active
+    specificationTag: 'v0.9.1-rc.1'
+    schemaUri: 'https://mcpdesc.org/schema/mcp-description/0.9.1-rc.1.json'
+    schemaSha256: 'c468052961c3385aa17b7013066b86422ca0452288c5fa1e984b0cecfb6fa981'
   '0.9.0':
     formatVersion: '0.9.0'
     lifecycle: active

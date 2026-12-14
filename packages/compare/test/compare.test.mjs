@@ -1,7 +1,11 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { classifyChanges, compareDescriptions } from '@mcpdesc/compare';
+import {
+  classifyChanges,
+  compareDescriptions,
+  supportedSelectors,
+} from '@mcpdesc/compare';
 
 const fixture = JSON.parse(
   readFileSync(
@@ -15,6 +19,156 @@ const fixture = JSON.parse(
 
 const compare = (from, to) =>
   compareDescriptions({ from: { document: from }, to: { document: to } });
+
+test('defaults 0.9.1 to RC.1 and compares descriptions without schema pins', async () => {
+  const document = {
+    mcpdesc: '0.9.1',
+    info: { name: 'rc1-test', version: '1.0.0' },
+    protocolVersions: ['2025-11-25'],
+    tools: [],
+  };
+  const changed = structuredClone(document);
+  changed.tools.push({ name: 'added', inputSchema: { type: 'object' } });
+  const selector = '0.9.1-rc.1';
+  assert.ok(supportedSelectors.includes(selector));
+  const result = await compareDescriptions({
+    from: { document, selector },
+    to: { document: changed, selector },
+  });
+  assert.equal(result.ok, true, JSON.stringify(result.diagnostics));
+  assert.equal(result.from.selector, selector);
+  assert.ok(
+    result.diff.changes.some((change) => change.changeType === 'tool-added'),
+  );
+
+  const unpinned = await compare(document, document);
+  assert.equal(unpinned.ok, true, JSON.stringify(unpinned.diagnostics));
+  assert.equal(unpinned.from.selector, selector);
+  const mismatch = await compareDescriptions({
+    from: { document, selector: '0.9.0' },
+    to: { document, selector },
+  });
+  assert.equal(mismatch.ok, false);
+  assert.equal(mismatch.diagnostics[0].code, 'selector-format-mismatch');
+  const withSchema = {
+    ...document,
+    $schema: 'https://mcpdesc.org/schema/mcp-description/0.9.1-rc.1.json',
+  };
+  const schemaResult = await compare(withSchema, document);
+  assert.equal(schemaResult.ok, true, JSON.stringify(schemaResult.diagnostics));
+  const invalid = await compareDescriptions({
+    from: { document: { ...document, tools: 'invalid' }, selector },
+    to: { document, selector },
+  });
+  assert.equal(invalid.ok, false);
+  assert.ok(
+    invalid.diagnostics.some(
+      ({ side, severity }) => side === 'from' && severity === 'error',
+    ),
+  );
+});
+
+test('preserves unknown versus known primitive lists for RC.1 comparisons', async () => {
+  const document = {
+    mcpdesc: '0.9.1',
+    info: { name: 'rc1-test', version: '1.0.0' },
+    protocolVersions: ['2025-11-25'],
+  };
+  const known = {
+    ...document,
+    tools: [{ name: 'known', inputSchema: { type: 'object' } }],
+    prompts: [],
+    resources: [],
+    resourceTemplates: [],
+  };
+  const selector = '0.9.1-rc.1';
+  const compareRc1 = (from, to) =>
+    compareDescriptions({
+      from: { document: from, selector },
+      to: { document: to, selector },
+    });
+  const result = await compareRc1(document, known);
+  assert.equal(result.ok, true, JSON.stringify(result.diagnostics));
+  assert.deepEqual(
+    result.diff.changes
+      .filter(({ category }) => category !== 'serverInfo')
+      .map(({ changeType, path, from, to }) => ({
+        changeType,
+        path,
+        from,
+        to,
+      })),
+    ['tools', 'prompts', 'resources', 'resourceTemplates'].map((path) => ({
+      changeType: 'primitive-list-presence-changed',
+      path,
+      from: false,
+      to: true,
+    })),
+  );
+  assert.ok(
+    classifyChanges({ diff: result.diff }).changes.filter(
+      ({ status }) => status === 'no-rule',
+    ).length >= 4,
+  );
+  assert.ok(
+    !result.diff.changes.some(
+      ({ changeType }) => changeType === 'capability-added',
+    ),
+  );
+  assert.deepEqual(result.diff.metadata.new.capabilities, ['tools']);
+  const reverse = await compareRc1(known, document);
+  assert.ok(
+    reverse.diff.changes.some(
+      ({ changeType, from, to }) =>
+        changeType === 'primitive-list-presence-changed' &&
+        from === true &&
+        to === false,
+    ),
+  );
+  assert.deepEqual(result, await compareRc1(document, known));
+
+  const stable = { ...document, mcpdesc: '0.9.0' };
+  const crossFormat = await compareDescriptions({
+    from: { document: stable },
+    to: { document: known, selector },
+  });
+  assert.equal(crossFormat.ok, true, JSON.stringify(crossFormat.diagnostics));
+  assert.ok(
+    crossFormat.diff.changes.some(
+      ({ changeType, path }) =>
+        changeType === 'primitive-list-presence-changed' && path === 'tools',
+    ),
+  );
+  assert.ok(
+    !crossFormat.diff.changes.some(
+      ({ changeType }) =>
+        changeType === 'tool-added' || changeType === 'capability-added',
+    ),
+  );
+
+  const scoped = {
+    ...document,
+    protocolVersions: ['2025-11-25', '2026-07-28'],
+    tools: [
+      {
+        name: 'later',
+        inputSchema: { type: 'object' },
+        protocolVersions: ['2026-07-28'],
+      },
+    ],
+  };
+  const projected = await compareDescriptions({
+    from: { document, selector },
+    to: { document: scoped, selector, protocolVersion: '2025-11-25' },
+  });
+  assert.equal(projected.ok, true, JSON.stringify(projected.diagnostics));
+  assert.ok(
+    projected.diff.changes.some(
+      ({ changeType, path }) =>
+        changeType === 'primitive-list-presence-changed' && path === 'tools',
+    ),
+  );
+});
 
 test('resolves local references, ignores object order, and does not mutate inputs', async () => {
   const inline = structuredClone(fixture);

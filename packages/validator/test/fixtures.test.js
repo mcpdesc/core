@@ -15,6 +15,11 @@ const rc3ResultSchemaBytes = fs.readFileSync(
 );
 const rc3ResultSchema = JSON.parse(rc3ResultSchemaBytes.toString('utf8'));
 const validateRc3Result = new Ajv2020({ allErrors: true, strict: false }).compile(rc3ResultSchema);
+const rc1ResultSchemaBytes = fs.readFileSync(
+  new URL('./snapshots/0.9.0-rc.3/validation-result.schema.json', import.meta.url),
+);
+const rc1ResultSchema = JSON.parse(rc1ResultSchemaBytes.toString('utf8'));
+const validateRc1Result = new Ajv2020({ allErrors: true, strict: false }).compile(rc1ResultSchema);
 
 test('pins validation result format 1.4.0 with diagnostic details', () => {
   assert.equal(
@@ -24,6 +29,16 @@ test('pins validation result format 1.4.0 with diagnostic details', () => {
   assert.equal(rc3ResultSchema.$id, 'https://mcpdesc.org/schema/validation-result/1.4.0.json');
   assert.ok(rc3ResultSchema.$defs.detail);
   assert.ok(rc3ResultSchema.$defs['related-location']);
+});
+
+test('pins the exact validation result schema for 0.9.1-rc.1', () => {
+  assert.equal(
+    createHash('sha256').update(rc1ResultSchemaBytes).digest('hex'),
+    '1c0e841ac0e2b2da49fbe1cdd154209c1b93011d9d5b0ba4737fe53429a4b8b7',
+  );
+  assert.equal(rc1ResultSchema.$id, 'https://mcpdesc.org/schema/validation-result/1.4.0.json');
+  assert.ok(rc1ResultSchema.$defs.detail);
+  assert.ok(rc1ResultSchema.$defs['related-location']);
 });
 
 function fixtureFiles(fixtureRoot, group) {
@@ -85,7 +100,7 @@ for (const specification of supportedSpecifications) {
           ]) {
             if (diagnostic[optional] !== undefined) keys.push(optional);
           }
-          if (specification.startsWith('0.9.0') && diagnostic.rule !== undefined) {
+          if (specification.startsWith('0.9.') && diagnostic.rule !== undefined) {
             assert.match(diagnostic.rule, /^(?:mcp|mcpdesc|json-schema)\.[a-z0-9.-]+$/);
             keys.push('rule');
           }
@@ -97,6 +112,9 @@ for (const specification of supportedSpecifications) {
           for (const diagnostic of result.diagnostics) {
             if (diagnostic.code === 'schema-validation') assert.ok(diagnostic.detail);
           }
+        }
+        if (specification === '0.9.1-rc.1') {
+          assert.equal(validateRc1Result(result), true, JSON.stringify(validateRc1Result.errors));
         }
       });
     }
