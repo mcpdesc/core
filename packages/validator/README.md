@@ -7,8 +7,9 @@
 
 Validate [MCP Description](https://mcpdesc.org) documents. Tested for MCP
 Description v0.8 and stable v0.9.0. This branch prepares validator
-`0.15.0-rc.1` for the `next` channel, including experimental support for the
-tagged `0.9.1-draft.1` snapshot. The candidate is not yet published.
+`0.15.0-rc.2` for the `next` channel, including support for the tagged
+`0.9.1-rc.1` snapshot as the default for format `0.9.1`. The candidate is not
+yet published; `$schema` remains optional for 0.9.1 documents.
 
 The validator:
 
@@ -29,8 +30,8 @@ It validates description documents, not live MCP servers or protocol messages.
 npm install @mcpdesc/validator
 ```
 
-After publication, install the draft-support candidate explicitly with
-`npm install @mcpdesc/validator@0.15.0-rc.1`.
+After publication, install the package candidate explicitly with
+`npm install @mcpdesc/validator@0.15.0-rc.2`.
 
 Upgrading from 0.12.x? See the
 [0.13.0 migration guide](https://github.com/mcpdesc/core/blob/main/packages/validator/MIGRATING-0.13.md).
@@ -139,7 +140,7 @@ uses the default selector chosen for it.
 | `0.8.0`              | Deprecated, pin only     | Original 0.8.0 rules.                    |
 | `0.9.0`              | Default for `0.9.0`      | Stable MCP Description 0.9.0 rules.      |
 | `0.9.0-rc.3`         | Deprecated, pin only    | MCP Description 0.9 Release Candidate 3. |
-| `0.9.1-draft.1`      | RC candidate, pin only  | Tagged 0.9.1 community working draft 1.  |
+| `0.9.1-rc.1`         | Default for `0.9.1`     | Tagged MCP Description 0.9.1 RC.1 rules. |
 
 Pin a selector when results must stay identical across upgrades, for example in
 CI:
@@ -154,9 +155,8 @@ diagnostics. The deprecated RC.3 selector remains available for exact
 reproduction; earlier selectors are available from their historical package
 releases.
 
-Format `0.9.1` has no configured default. With the candidate, validate draft
-documents with `{ selector: '0.9.1-draft.1' }`; an unpinned document does not
-fall back to the stable `0.9.0` rules.
+`mcpdesc: "0.9.1"` defaults to RC.1, with or without `$schema`. Use an explicit
+`selector` only when a workflow needs to pin exact validation rules.
 
 ```js
 validateMcpDescription(document, { selector: '0.9.0-rc.3' });

@@ -16,8 +16,8 @@ repository.
       candidate, preserving unknown versus known primitive-list states.
 - [ ] Decide whether and how to classify input-schema changes using a reviewed
       compatibility policy; structural changes remain explicitly unclassified.
-- [ ] Establish npm trusted publishing, test CLI parity across representative
-      changes and rules, and review package contents before the first release.
+- [ ] Verify npm trusted publishing for the next compare release, test CLI
+      parity across representative changes and rules, and review its contents.
 - [ ] Adopt the released package in `mcpcontract` and the Observatoire.
 
 ## 1. Establish the package
@@ -158,13 +158,16 @@ repository.
 - [x] Import the tagged stable `0.9.0` snapshot, freeze it as the validator and
       core default, adopt it across supported core operations, and retain RC.3
       as deprecated for explicit reproducibility.
-- [x] Add branch-only experimental support for tagged `0.9.1-draft.1` across
-      validator and applicable core operations, preserving its list-presence
-      semantics without changing defaults or adding conversion support.
-- [x] Prepare validator `0.15.0-rc.1` followed by core `0.14.0-rc.1` for `next`,
-      with core pinned to the exact validator candidate.
-- [ ] Publish validator `0.15.0-rc.1` then core `0.14.0-rc.1` after the reviewed
-      release preparation is merged and required CI passes.
+- [x] Import tagged `0.9.1-rc.1` across validator, supported core operations,
+      and compare; make it the configured `0.9.1` default, preserve Proposal
+      0038 list-presence semantics, and retire the unneeded draft.1 selector.
+- [x] Implement the specification branch’s 0.9.0-to-0.9.1 conversion profile,
+      preserving source root-list presence and validating against RC.1 by
+      default without claiming to establish list completeness.
+- [x] Prepare validator `0.15.0-rc.2`, core `0.14.0-rc.2`, and compare
+      `0.1.0-rc.2` for `next`, with exact dependency pins.
+- [ ] Publish validator, then core, then compare after the reviewed release
+      preparation is merged and required CI passes.
 - [x] Prepare validator `0.14.0` followed by core `0.13.0`, with core pinned to
       the exact validator version.
 - [ ] Publish validator `0.14.0` then core `0.13.0` on `latest` after reviewed

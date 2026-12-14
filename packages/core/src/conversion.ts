@@ -5,12 +5,26 @@ import {
 } from '@mcpdesc/validator/standalone';
 
 import type { CoreDiagnostic, JsonObject, JsonValue } from './model.js';
-import { V0_9_SPECIFICATION, V0_9_RC_3_SPECIFICATION } from './snapshot.js';
+import {
+  V0_9_1_RC_1_SPECIFICATION,
+  V0_9_SPECIFICATION,
+  V0_9_RC_3_SPECIFICATION,
+} from './snapshot.js';
 
-const sourceSelector = '0.8.0-rev.20261021';
-const targetVersion = '0.9.0';
+type ConversionRule = {
+  readonly id: string;
+  readonly targetRules: readonly string[];
+  readonly fixes: readonly string[];
+};
 
-const conversionRules = [
+interface ConversionProfile {
+  readonly from: '0.8.0' | '0.9.0';
+  readonly to: '0.9.0' | '0.9.1';
+  readonly sourceSelector: '0.8.0-rev.20261021' | typeof V0_9_SPECIFICATION;
+  readonly rules: readonly ConversionRule[];
+}
+
+const conversionRules: readonly ConversionRule[] = [
   {
     id: 'mcpdesc.conversion.0-8-to-0-9.tool-annotations-closed',
     targetRules: ['mcp.tool-annotations.members'],
@@ -48,6 +62,21 @@ const conversionRules = [
   },
 ] as const;
 
+const conversionProfiles: readonly ConversionProfile[] = [
+  {
+    from: '0.8.0',
+    to: '0.9.0',
+    sourceSelector: '0.8.0-rev.20261021',
+    rules: conversionRules,
+  },
+  {
+    from: '0.9.0',
+    to: '0.9.1',
+    sourceSelector: V0_9_SPECIFICATION,
+    rules: [],
+  },
+];
+
 export type McpDescriptionConversionFixKind =
   'remove-property' | 'move-to-experimental';
 
@@ -60,7 +89,9 @@ export interface McpDescriptionConversionOptions {
   readonly from: string;
   readonly to: string;
   readonly selector?:
-    typeof V0_9_SPECIFICATION | typeof V0_9_RC_3_SPECIFICATION;
+    | typeof V0_9_SPECIFICATION
+    | typeof V0_9_RC_3_SPECIFICATION
+    | typeof V0_9_1_RC_1_SPECIFICATION;
   readonly fixes?: readonly McpDescriptionConversionFix[];
 }
 
@@ -186,8 +217,9 @@ function addAtPath(
 
 function matchingRule(
   rule: string | undefined,
-): (typeof conversionRules)[number] | undefined {
-  return conversionRules.find((candidate) =>
+  rules: readonly ConversionRule[],
+): ConversionRule | undefined {
+  return rules.find((candidate) =>
     candidate.targetRules.includes(rule as never),
   );
 }
@@ -224,9 +256,12 @@ function isSchemaConsequence(
 
 function conversionBlockerPaths(
   diagnostics: readonly CoreDiagnostic[],
+  rules: readonly ConversionRule[],
 ): readonly (readonly (number | string)[])[] {
   return diagnostics
-    .filter((item) => item.severity === 'error' && matchingRule(item.rule))
+    .filter(
+      (item) => item.severity === 'error' && matchingRule(item.rule, rules),
+    )
     .map((item) => item.path);
 }
 
@@ -234,7 +269,11 @@ export function convertMcpDescriptionVersion(
   document: unknown,
   options: McpDescriptionConversionOptions,
 ): McpDescriptionConversionResult {
-  if (options.from !== '0.8.0' || options.to !== targetVersion) {
+  const profile = conversionProfiles.find(
+    (candidate) =>
+      candidate.from === options.from && candidate.to === options.to,
+  );
+  if (!profile) {
     return {
       ok: false,
       status: 'unsupported',
@@ -251,11 +290,11 @@ export function convertMcpDescriptionVersion(
   }
 
   const selector =
-    options.selector ?? defaultSpecifications[targetVersion]!.selector;
+    options.selector ?? defaultSpecifications[profile.to]!.selector;
   const targetSchemaUri = specificationProvenance[selector].schemaUri;
 
   const sourceValidation = validateMcpDescription(document, {
-    selector: sourceSelector,
+    selector: profile.sourceSelector,
   });
   if (!sourceValidation.valid) {
     return {
@@ -275,8 +314,8 @@ export function convertMcpDescriptionVersion(
 
   const value = structuredClone(document) as JsonObject;
   const patch: McpDescriptionJsonPatchOperation[] = [];
-  value.mcpdesc = targetVersion;
-  patch.push({ op: 'replace', path: '/mcpdesc', value: targetVersion });
+  value.mcpdesc = profile.to;
+  patch.push({ op: 'replace', path: '/mcpdesc', value: profile.to });
   if (Object.hasOwn(value, '$schema')) {
     value.$schema = targetSchemaUri;
     patch.push({
@@ -300,7 +339,7 @@ export function convertMcpDescriptionVersion(
       (item) =>
         item.severity === 'error' &&
         JSON.stringify(item.path) === JSON.stringify(requested.path) &&
-        matchingRule(item.rule)?.fixes.includes(requested.fix as never),
+        matchingRule(item.rule, profile.rules)?.fixes.includes(requested.fix),
     );
     let applied = false;
 
@@ -358,7 +397,7 @@ export function convertMcpDescriptionVersion(
     ...item,
     phase: 'result' as const,
   }));
-  const blockerPaths = conversionBlockerPaths(targetDiagnostics);
+  const blockerPaths = conversionBlockerPaths(targetDiagnostics, profile.rules);
   const diagnostics: CoreDiagnostic[] = [...fixDiagnostics];
 
   for (const item of targetDiagnostics) {
@@ -366,7 +405,7 @@ export function convertMcpDescriptionVersion(
       diagnostics.push(item);
       continue;
     }
-    const rule = matchingRule(item.rule);
+    const rule = matchingRule(item.rule, profile.rules);
     if (rule) {
       diagnostics.push({
         ...item,

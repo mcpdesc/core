@@ -4,6 +4,30 @@ All notable changes to `@mcpdesc/core` are documented in this file.
 
 ## [Unreleased]
 
+## [0.14.0-rc.2] - 2026-12-14
+
+Prepared for `next`; publication is pending.
+
+### Added
+
+- Adopted `0.9.1-rc.1` across projection, merge, declaration selection,
+  component-reference resolution, and native MCP projection. RC.1 is the
+  configured default for unpinned `0.9.1` documents; 0.7.0 migration to 0.9.1
+  remains unsupported.
+- Extended RC.1 merge equivalence to Info `icons` and stdio `args`, while
+  preserving MCP-native empty values and Proposal 0038 root-list presence.
+- Implemented the specification branch’s 0.9.0-to-0.9.1 conversion profile:
+  rewrite the format and optional schema identity, preserve source data and root
+  list presence, and validate against the configured 0.9.1 selector.
+- Pinned `@mcpdesc/validator` to `0.15.0-rc.2`.
+
+### Changed
+
+- Retired draft.1 from current core support; retain its historical snapshot
+  artifacts without exposing the selector in the public API.
+- 0.9.1 conversion requires an explicit 0.9.0 source and does not infer root
+  list completeness; callers must review that assertion before converting.
+
 ## [0.14.0-rc.1] - 2026-12-12
 
 ### Added

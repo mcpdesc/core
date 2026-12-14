@@ -24,12 +24,11 @@ if (result.ok) {
 ## Selection and coverage
 
 - Supports format `0.8.0` with selector `0.8.0-rev.20261021`, stable `0.9.0`
-  with selector `0.9.0`, and experimental `0.9.1` with an explicit
-  `0.9.1-draft.1` selector on each draft input. A draft `$schema` alone does not
-  select it. `supportedSelectors` and `supportedProtocolVersions` expose the
-  supported sets. The pinned core validator checks whether a protocol is valid
-  for each document. Choose a view explicitly on each multi-version input; a
-  single declared view needs no flag.
+  with selector `0.9.0`, and `0.9.1` with selector `0.9.1-rc.1` by default.
+  `$schema` is optional for 0.9.1 documents. `supportedSelectors` and
+  `supportedProtocolVersions` expose the supported sets. The pinned core
+  validator checks whether a protocol is valid for each document. Choose a view
+  explicitly on each multi-version input; a single declared view needs no flag.
 - Accepts parsed JSON-compatible data, not YAML strings or paths. It validates
   the source and selected view, resolves same-document component references
   offline, and does not migrate or modify inputs. Embedded JSON Schema `$ref`
@@ -38,21 +37,21 @@ if (result.ok) {
   comparison treats a field as a set (such as parameter enum membership).
   `normalize: 'sorted'` is accepted and is the default. Declaration collections
   are compared by identity rather than array position.
-- When either input uses the draft selector, absent primitive lists are unknown,
-  not empty, on both sides. A difference in known-list presence produces an
-  unclassified `primitive-list-presence-changed` record with boolean `from` and
-  `to` values. Individual declarations are compared only when both lists are
-  known. List-presence records count as modified in category statistics. To
-  avoid inferring capabilities from unknown data, capability comparisons are
-  omitted unless both effective views contain explicit capabilities. These
-  records and this conservative behavior also apply to cross-format comparisons.
+- For 0.9.1 inputs, absent primitive lists are unknown, not empty, on both
+  sides. A difference in known-list presence produces an unclassified
+  `primitive-list-presence-changed` record with boolean `from` and `to` values.
+  Individual declarations are compared only when both lists are known.
+  List-presence records count as modified in category statistics. To avoid
+  inferring capabilities from unknown data, capability comparisons are omitted
+  unless both effective views contain explicit capabilities. These records and
+  this conservative behavior also apply to cross-format comparisons.
 - This is a **described-surface comparison**, not a complete document or JSON
   Schema diff. It starts from the CLI's tool, resource, resource template,
   prompt, server-info, and capability comparisons and adds tool annotations. It
-  does not compare transports, arbitrary extensions, recorded CORS or session
-  behavior, all example fields, or every JSON Schema keyword. No differences
-  means no changes in the supported fields, not that the documents are identical
-  or their servers are compatible.
+  does not compare transports, Info icons, arbitrary extensions, recorded CORS
+  or session behavior, all example fields, or every JSON Schema keyword. No
+  differences means no changes in the supported fields, not that the documents
+  are identical or their servers are compatible.
 - Input-schema comparison preserves the CLI's top-level parameter change types
   and also reports other changed schema content, including nested constraints
   such as `minimum` or `maxLength`. Nested objects are traversed; changed arrays

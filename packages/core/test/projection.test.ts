@@ -8,7 +8,7 @@ import {
   V0_8_SCHEMA_URI,
   V0_9_SPECIFICATION,
   V0_9_RC_3_SPECIFICATION,
-  V0_9_1_DRAFT_1_SPECIFICATION,
+  V0_9_1_RC_1_SPECIFICATION,
   projectEffectiveProtocolView,
   projectMcpNativeValue,
   parseMcpDescriptionSource,
@@ -44,7 +44,7 @@ describe('pinned MCP postcondition schemas', () => {
 for (const specification of [
   V0_9_SPECIFICATION,
   V0_9_RC_3_SPECIFICATION,
-  V0_9_1_DRAFT_1_SPECIFICATION,
+  V0_9_1_RC_1_SPECIFICATION,
 ] as const) {
   const projectionFixtureRoot = fileURLToPath(
     new URL(
@@ -59,7 +59,7 @@ for (const specification of [
       (keyOrder) => {
         const document = {
           mcpdesc:
-            specification === V0_9_1_DRAFT_1_SPECIFICATION ? '0.9.1' : '0.9.0',
+            specification === V0_9_1_RC_1_SPECIFICATION ? '0.9.1' : '0.9.0',
           info: { name: 'empty-collections', version: '1.0.0' },
           protocolVersions: ['2025-11-25', '2026-07-28'],
           tools: [
@@ -69,7 +69,7 @@ for (const specification of [
               inputSchema: { type: 'object' },
             },
           ],
-          ...(specification === V0_9_1_DRAFT_1_SPECIFICATION
+          ...(specification === V0_9_1_RC_1_SPECIFICATION
             ? { resources: [], resourceTemplates: [], prompts: [] }
             : {}),
         };
@@ -142,7 +142,7 @@ for (const specification of [
             if (fixture.expectedError === 'projection-postcondition-failed') {
               const postconditionPath =
                 (specification.startsWith('0.9.0') ||
-                  specification === V0_9_1_DRAFT_1_SPECIFICATION) &&
+                  specification === V0_9_1_RC_1_SPECIFICATION) &&
                 filename.startsWith('tool-ref-root-')
                   ? ['tools', 0, 'inputSchema']
                   : ['tools', 1, 'inputSchema', 'properties', 'enabled'];

@@ -4,9 +4,28 @@ All notable changes to `@mcpdesc/validator` are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this package follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
-Dates for published releases are the UTC publication dates recorded by npm.
+Dates for published releases are the UTC publication dates recorded by npm;
+dates for prepared releases are provisional.
 
 ## [Unreleased]
+
+## [0.15.0-rc.2] - 2026-12-14
+
+Prepared for `next`; publication is pending.
+
+### Added
+
+- Imported the immutable `0.9.1-rc.1` snapshot from the exact
+	`v0.9.1-rc.1` specification tag, including schema, runtime, and frozen
+	conformance, projection, and view/merge fixtures.
+
+### Changed
+
+- **Breaking:** default format `0.9.1` to `0.9.1-rc.1`; `$schema` remains
+	optional and `schemaPins` is false. Callers can still pin RC.1 explicitly.
+- Retired the unpublished `0.9.1-draft.1` selector from current APIs, bundles,
+	and package contents. Its historical snapshot bytes remain in repository
+	history.
 
 ## [0.15.0-rc.1] - 2026-12-12
 

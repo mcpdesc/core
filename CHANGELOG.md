@@ -12,12 +12,12 @@ scripts, and release infrastructure.
 
 ## Unreleased
 
-- Added branch-only experimental validator snapshot `0.9.1-draft.1` and explicit
-  core selector support without changing format defaults or published package
-  versions.
-- Prepared `@mcpdesc/validator@0.15.0-rc.1` followed by
-  `@mcpdesc/core@0.14.0-rc.1` for the `next` channel; updated the unreleased
-  compare workspace to pin the candidate core and support the draft selector.
+- Imported the immutable specification snapshot `0.9.1-rc.1`, made it the
+  configured default for format `0.9.1`, and retired the branch-only draft.1
+  selector from current package support.
+- Prepared `@mcpdesc/validator@0.15.0-rc.2`, `@mcpdesc/core@0.14.0-rc.2`, and
+  `@mcpdesc/compare@0.1.0-rc.2` for the `next` channel, with exact dependency
+  pins and RC.1 as the 0.9.1 default.
 - Added the independently versioned `@mcpdesc/compare` workspace and integrated
   its Node tests into the repository verification command.
 - Added a guarded compare publishing workflow, release-routing tests, and a

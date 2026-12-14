@@ -1,3 +1,5 @@
+// Verify compare worker parity under strict CSP, blocked network access,
+// and RC.1 list-presence behavior.
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createServer } from 'node:http';
@@ -58,14 +60,14 @@ const target = structuredClone(document);
 target.components.schemas.Input.properties.user.properties.age.minimum = 18;
 target.tools.push({ name: 'browser-test', inputSchema: { type: 'object' } });
 const input = { from: { document }, to: { document: target } };
-const draft = {
+const rc1 = {
   mcpdesc: '0.9.1',
-  info: { name: 'browser-draft', version: '1.0.0' },
+  info: { name: 'browser-rc1', version: '1.0.0' },
   protocolVersions: ['2025-11-25'],
 };
-const draftInput = {
-  from: { document: draft, selector: '0.9.1-draft.1' },
-  to: { document: { ...draft, tools: [] }, selector: '0.9.1-draft.1' },
+const rc1Input = {
+  from: { document: rc1 },
+  to: { document: { ...rc1, tools: [] } },
 };
 const result = await compareDescriptions(input);
 assert.equal(result.ok, true, JSON.stringify(result.diagnostics));
@@ -108,14 +110,14 @@ try {
     input,
   );
   assert.deepEqual(actual, { result, analysis, blocked: true });
-  const draftResult = await compareDescriptions(draftInput);
-  assert.equal(draftResult.ok, true, JSON.stringify(draftResult.diagnostics));
+  const rc1Result = await compareDescriptions(rc1Input);
+  assert.equal(rc1Result.ok, true, JSON.stringify(rc1Result.diagnostics));
   assert.ok(
-    draftResult.diff.changes.some(
+    rc1Result.diff.changes.some(
       ({ changeType }) => changeType === 'primitive-list-presence-changed',
     ),
   );
-  const draftActual = await page.evaluate(
+  const rc1Actual = await page.evaluate(
     (data) =>
       new Promise((resolve, reject) => {
         const worker = new Worker('/worker.js', { type: 'module' });
@@ -135,11 +137,11 @@ try {
         };
         worker.postMessage(data);
       }),
-    draftInput,
+    rc1Input,
   );
-  assert.deepEqual(draftActual, {
-    result: draftResult,
-    analysis: classifyChanges({ diff: draftResult.diff }),
+  assert.deepEqual(rc1Actual, {
+    result: rc1Result,
+    analysis: classifyChanges({ diff: rc1Result.diff }),
     blocked: true,
   });
   assert.equal(probeCount, 0);

@@ -14,7 +14,7 @@ import type {
 } from './model.js';
 import {
   selectCoreSpecification,
-  V0_9_1_DRAFT_1_SPECIFICATION,
+  V0_9_1_RC_1_SPECIFICATION,
   V0_9_SPECIFICATION,
   V0_9_RC_3_SPECIFICATION,
   type CoreSelectorOptions,
@@ -119,10 +119,25 @@ function mergeCanonicalString(
   specification: string,
   declarationCollection?: string,
 ): string {
-  if (specification !== V0_9_1_DRAFT_1_SPECIFICATION || !isRecord(value)) {
+  if (specification !== V0_9_1_RC_1_SPECIFICATION || !isRecord(value)) {
     return semanticCanonicalString(value);
   }
   const normalized = structuredClone(value) as MutableObject;
+  const normalizeEmptyCollection = (
+    target: MutableObject,
+    attribute: string,
+  ) => {
+    const attributeValue = target[attribute];
+    if (
+      (Array.isArray(attributeValue) && attributeValue.length === 0) ||
+      (isRecord(attributeValue) && Object.keys(attributeValue).length === 0)
+    ) {
+      delete target[attribute];
+    }
+  };
+  if (declarationCollection === 'transports' && normalized.type === 'stdio') {
+    normalizeEmptyCollection(normalized, 'args');
+  }
   const commonAttributes = ['icons', 'tags', 'elicitations', 'examples'];
   const attributesByCollection: Readonly<Record<string, readonly string[]>> = {
     tools: [...commonAttributes, 'interactionExamples'],
@@ -135,19 +150,23 @@ function mergeCanonicalString(
     attributes: readonly string[],
   ) => {
     for (const attribute of attributes) {
-      const attributeValue = declaration[attribute];
-      if (
-        (Array.isArray(attributeValue) && attributeValue.length === 0) ||
-        (isRecord(attributeValue) && Object.keys(attributeValue).length === 0)
-      ) {
-        delete declaration[attribute];
-      }
+      normalizeEmptyCollection(declaration, attribute);
     }
   };
   if (declarationCollection !== undefined) {
     const attributes = attributesByCollection[declarationCollection] ?? [];
     normalizeDeclaration(normalized, attributes);
   } else {
+    if (isRecord(normalized.info)) {
+      normalizeEmptyCollection(normalized.info, 'icons');
+    }
+    if (Array.isArray(normalized.transports)) {
+      for (const transport of normalized.transports) {
+        if (isRecord(transport) && transport.type === 'stdio') {
+          normalizeEmptyCollection(transport, 'args');
+        }
+      }
+    }
     for (const [collection, attributes] of Object.entries(
       attributesByCollection,
     )) {
@@ -166,6 +185,17 @@ export function areMcpDescriptionDocumentsSemanticallyEquivalent(
   left: unknown,
   right: unknown,
 ): boolean {
+  if (
+    isRecord(left) &&
+    left.mcpdesc === '0.9.1' &&
+    isRecord(right) &&
+    right.mcpdesc === '0.9.1'
+  ) {
+    return (
+      mergeCanonicalString(left, V0_9_1_RC_1_SPECIFICATION) ===
+      mergeCanonicalString(right, V0_9_1_RC_1_SPECIFICATION)
+    );
+  }
   return semanticCanonicalString(left) === semanticCanonicalString(right);
 }
 
@@ -207,7 +237,7 @@ function projectUnchecked(
     if (projected.length > 0) {
       result[collection] = projected;
     } else if (
-      specification === V0_9_1_DRAFT_1_SPECIFICATION &&
+      specification === V0_9_1_RC_1_SPECIFICATION &&
       (primitiveCollections as readonly string[]).includes(collection) &&
       Object.hasOwn(document, collection)
     ) {
@@ -579,7 +609,7 @@ export function mergeEffectiveProtocolViews(
   const mergeComponents =
     specification === V0_9_SPECIFICATION ||
     specification === V0_9_RC_3_SPECIFICATION ||
-    specification === V0_9_1_DRAFT_1_SPECIFICATION;
+    specification === V0_9_1_RC_1_SPECIFICATION;
   const firstView = views.values().next().value;
   if (firstView === undefined) {
     return {
@@ -592,13 +622,16 @@ export function mergeEffectiveProtocolViews(
       ],
     };
   }
-  const expectedUnscoped = semanticCanonicalString(
+  const expectedUnscoped = mergeCanonicalString(
     unscopedDocumentPart(firstView, mergeComponents),
+    specification,
   );
   for (const [version, view] of views) {
     if (
-      semanticCanonicalString(unscopedDocumentPart(view, mergeComponents)) !==
-      expectedUnscoped
+      mergeCanonicalString(
+        unscopedDocumentPart(view, mergeComponents),
+        specification,
+      ) !== expectedUnscoped
     ) {
       return {
         ok: false,
@@ -633,7 +666,7 @@ export function mergeEffectiveProtocolViews(
     mergedComponents = componentMerge.components;
   }
 
-  if (specification === V0_9_1_DRAFT_1_SPECIFICATION) {
+  if (specification === V0_9_1_RC_1_SPECIFICATION) {
     for (const collection of primitiveCollections) {
       const assertions = [...collectionViews.values()].map((view) =>
         Object.hasOwn(view, collection),
@@ -666,7 +699,7 @@ export function mergeEffectiveProtocolViews(
     if (merged.length > 0) {
       value[collection] = merged as JsonValue;
     } else if (
-      specification === V0_9_1_DRAFT_1_SPECIFICATION &&
+      specification === V0_9_1_RC_1_SPECIFICATION &&
       (primitiveCollections as readonly string[]).includes(collection) &&
       [...collectionViews.values()].every((view) =>
         Object.hasOwn(view, collection),

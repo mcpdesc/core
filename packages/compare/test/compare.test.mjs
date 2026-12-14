@@ -20,16 +20,16 @@ const fixture = JSON.parse(
 const compare = (from, to) =>
   compareDescriptions({ from: { document: from }, to: { document: to } });
 
-test('requires an explicit draft selector and compares draft descriptions', async () => {
+test('defaults 0.9.1 to RC.1 and compares descriptions without schema pins', async () => {
   const document = {
     mcpdesc: '0.9.1',
-    info: { name: 'draft-test', version: '1.0.0' },
+    info: { name: 'rc1-test', version: '1.0.0' },
     protocolVersions: ['2025-11-25'],
     tools: [],
   };
   const changed = structuredClone(document);
   changed.tools.push({ name: 'added', inputSchema: { type: 'object' } });
-  const selector = '0.9.1-draft.1';
+  const selector = '0.9.1-rc.1';
   assert.ok(supportedSelectors.includes(selector));
   const result = await compareDescriptions({
     from: { document, selector },
@@ -42,25 +42,20 @@ test('requires an explicit draft selector and compares draft descriptions', asyn
   );
 
   const unpinned = await compare(document, document);
-  assert.equal(unpinned.ok, false);
-  assert.deepEqual(
-    unpinned.diagnostics.map(({ code }) => code),
-    ['selector-required', 'selector-required'],
-  );
+  assert.equal(unpinned.ok, true, JSON.stringify(unpinned.diagnostics));
+  assert.equal(unpinned.from.selector, selector);
   const mismatch = await compareDescriptions({
     from: { document, selector: '0.9.0' },
     to: { document, selector },
   });
   assert.equal(mismatch.ok, false);
   assert.equal(mismatch.diagnostics[0].code, 'selector-format-mismatch');
-  const identityOnly = await compare(
-    {
-      ...document,
-      $schema: 'https://mcpdesc.org/schema/mcp-description/0.9.1-draft.1.json',
-    },
-    document,
-  );
-  assert.equal(identityOnly.diagnostics[0].code, 'selector-required');
+  const withSchema = {
+    ...document,
+    $schema: 'https://mcpdesc.org/schema/mcp-description/0.9.1-rc.1.json',
+  };
+  const schemaResult = await compare(withSchema, document);
+  assert.equal(schemaResult.ok, true, JSON.stringify(schemaResult.diagnostics));
   const invalid = await compareDescriptions({
     from: { document: { ...document, tools: 'invalid' }, selector },
     to: { document, selector },
@@ -73,10 +68,10 @@ test('requires an explicit draft selector and compares draft descriptions', asyn
   );
 });
 
-test('preserves unknown versus known primitive lists for draft comparisons', async () => {
+test('preserves unknown versus known primitive lists for RC.1 comparisons', async () => {
   const document = {
     mcpdesc: '0.9.1',
-    info: { name: 'draft-test', version: '1.0.0' },
+    info: { name: 'rc1-test', version: '1.0.0' },
     protocolVersions: ['2025-11-25'],
   };
   const known = {
@@ -86,13 +81,13 @@ test('preserves unknown versus known primitive lists for draft comparisons', asy
     resources: [],
     resourceTemplates: [],
   };
-  const selector = '0.9.1-draft.1';
-  const compareDraft = (from, to) =>
+  const selector = '0.9.1-rc.1';
+  const compareRc1 = (from, to) =>
     compareDescriptions({
       from: { document: from, selector },
       to: { document: to, selector },
     });
-  const result = await compareDraft(document, known);
+  const result = await compareRc1(document, known);
   assert.equal(result.ok, true, JSON.stringify(result.diagnostics));
   assert.deepEqual(
     result.diff.changes
@@ -121,7 +116,7 @@ test('preserves unknown versus known primitive lists for draft comparisons', asy
     ),
   );
   assert.deepEqual(result.diff.metadata.new.capabilities, ['tools']);
-  const reverse = await compareDraft(known, document);
+  const reverse = await compareRc1(known, document);
   assert.ok(
     reverse.diff.changes.some(
       ({ changeType, from, to }) =>
@@ -130,7 +125,7 @@ test('preserves unknown versus known primitive lists for draft comparisons', asy
         to === false,
     ),
   );
-  assert.deepEqual(result, await compareDraft(document, known));
+  assert.deepEqual(result, await compareRc1(document, known));
 
   const stable = { ...document, mcpdesc: '0.9.0' };
   const crossFormat = await compareDescriptions({

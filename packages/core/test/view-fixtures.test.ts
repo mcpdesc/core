@@ -11,13 +11,13 @@ import {
   resolveMcpDescriptionComponentReferences,
   V0_9_SPECIFICATION,
   V0_9_RC_3_SPECIFICATION,
-  V0_9_1_DRAFT_1_SPECIFICATION,
+  V0_9_1_RC_1_SPECIFICATION,
 } from '../src/index.js';
 
 for (const selector of [
   V0_9_SPECIFICATION,
   V0_9_RC_3_SPECIFICATION,
-  V0_9_1_DRAFT_1_SPECIFICATION,
+  V0_9_1_RC_1_SPECIFICATION,
 ]) {
   const fixtureRoot = fileURLToPath(
     new URL(
@@ -130,28 +130,20 @@ for (const selector of [
         ).toBe(true);
 
         if (testCase.operation === 'merge') {
-          const canAssertExactRoundTrip = !(
-            selector === V0_9_1_DRAFT_1_SPECIFICATION &&
-            filename === 'merge-empty-primitive-attributes.json'
+          const revisions = new Set(
+            inputs.flatMap((document) => document.protocolVersions as string[]),
           );
-          if (canAssertExactRoundTrip) {
-            const revisions = new Set(
-              inputs.flatMap(
-                (document) => document.protocolVersions as string[],
-              ),
-            );
-            for (const revision of revisions) {
-              for (const input of inputs) {
-                if (!(input.protocolVersions as string[]).includes(revision))
-                  continue;
-                expect(
-                  areMcpDescriptionDocumentsSemanticallyEquivalent(
-                    resolvedView(result.value, revision),
-                    resolvedView(input, revision),
-                  ),
-                  `${filename} failed the ${revision} merge round trip`,
-                ).toBe(true);
-              }
+          for (const revision of revisions) {
+            for (const input of inputs) {
+              if (!(input.protocolVersions as string[]).includes(revision))
+                continue;
+              expect(
+                areMcpDescriptionDocumentsSemanticallyEquivalent(
+                  resolvedView(result.value, revision),
+                  resolvedView(input, revision),
+                ),
+                `${filename} failed the ${revision} merge round trip`,
+              ).toBe(true);
             }
           }
         }

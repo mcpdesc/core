@@ -10,9 +10,10 @@ rationale and rejected options, see the
 > Validator `0.13.0` promotes the issue #24 revision selector and configured
 > `0.8.0` default proven in `0.13.0-rc.1`.
 >
-> Current support is limited to `0.8.0-rev.20261021`, deprecated `0.8.0`, and
-> `0.9.0-rc.3`. Retired selectors remain only as configuration tombstones;
-> consumers needing them must use an earlier package release.
+> Current support includes `0.8.0-rev.20261021`, deprecated `0.8.0`, stable
+> `0.9.0`, deprecated `0.9.0-rc.3`, and `0.9.1-rc.1` as the `0.9.1` default.
+> Retired selectors remain only as configuration tombstones; consumers needing
+> them must use an earlier package release.
 
 ## Route a proposed change
 
@@ -63,11 +64,11 @@ corpus for an existing selector is never edited.
   most one revision per release per date. Revisions are cumulative.
 - **Defaults are a maintainer decision.** Make a revision the default when its
   fixes should reach unpinned documents, which is usually the case. Stable,
-  `rev`, and approved `rc` selectors can be defaults; drafts cannot. For 0.9.0,
-  advance the configured default at each approved RC intake, currently
-  `0.9.0-rc.3`, and freeze it to `0.9.0` at final release. Use
-  `schemaPins: false` so recognized same-format schema identities follow that
-  default; caller-supplied selectors continue to pin exact behavior.
+  `rev`, and approved `rc` selectors can be defaults; drafts cannot. The 0.9.0
+  default is frozen at stable `0.9.0`; the 0.9.1 default advances with approved
+  RC intakes, currently `0.9.1-rc.1`, and freezes to stable `0.9.1` at final
+  release. Use `schemaPins: false` so recognized same-format schema identities
+  follow that default; caller-supplied selectors continue to pin exact behavior.
 - **Default changes ship in minor releases**, with release notes listing the
   fixes.
 - **No fallback.** A format version without a default fails with
