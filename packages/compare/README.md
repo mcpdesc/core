@@ -24,11 +24,12 @@ if (result.ok) {
 ## Selection and coverage
 
 - Supports format `0.8.0` with selector `0.8.0-rev.20261021`, stable `0.9.0`
-  with selector `0.9.0`, and `0.9.1` with selector `0.9.1-rc.1` by default.
+  with selector `0.9.0`, and `0.9.1` with selector `0.9.1-rc.2` by default.
   `$schema` is optional for 0.9.1 documents. `supportedSelectors` and
   `supportedProtocolVersions` expose the supported sets. The pinned core
   validator checks whether a protocol is valid for each document. Choose a view
   explicitly on each multi-version input; a single declared view needs no flag.
+  For retired `0.9.1-rc.1` behavior, use compare `0.2.0-rc.2`.
 - Accepts parsed JSON-compatible data, not YAML strings or paths. It validates
   the source and selected view, resolves same-document component references
   offline, and does not migrate or modify inputs. Embedded JSON Schema `$ref`
@@ -45,6 +46,11 @@ if (result.ok) {
   inferring capabilities from unknown data, capability comparisons are omitted
   unless both effective views contain explicit capabilities. These records and
   this conservative behavior also apply to cross-format comparisons.
+- When either input uses RC.2, matching primitive declarations report an
+  unclassified `elicitation-presence-changed` record for transitions between
+  `omitted`, `empty`, and `populated`. These states are not compatibility
+  judgments, and changes within populated lists are not compared. No record is
+  inferred when a root list is unknown.
 - This is a **described-surface comparison**, not a complete document or JSON
   Schema diff. It starts from the CLI's tool, resource, resource template,
   prompt, server-info, and capability comparisons and adds tool annotations. It
@@ -84,6 +90,9 @@ These records return `no-rule` even when a constraint becomes stricter. The
 separate `cliAnalysis` uses a generic fallback that marks such changes breaking,
 including changes that loosen a constraint; do not treat it as a schema
 compatibility assessment.
+
+The built-in catalog also has no rule for `elicitation-presence-changed`; the
+separate CLI fallback is not an elicitation compatibility assessment.
 
 CLI parity applies to overlapping fields. For different selections, project each
 side with `mcpcontract project --view effective --protocol-version VERSION`,

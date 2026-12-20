@@ -2,9 +2,17 @@
 
 ## Unreleased
 
-## 0.2.0-rc.2 (2026-12-14)
+## 0.2.0-rc.3 (2026-12-20)
 
 Prepared for `next`; publication is pending.
+
+- Adopted `0.9.1-rc.2`, retired RC.1, and pinned core `0.14.0-rc.3`.
+- Report unclassified `elicitation-presence-changed` records for matching
+  primitive declarations when their omitted, empty, or populated state changes.
+
+## 0.2.0-rc.2 (2026-12-14)
+
+Published to `next`.
 
 - Pinned core `0.14.0-rc.2` and added `0.9.1-rc.1` as the default selector for
   format `0.9.1`; `$schema` is optional.

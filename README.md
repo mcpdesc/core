@@ -10,7 +10,7 @@ JavaScript and TypeScript libraries for working with
 of an MCP server's tools, resources, prompts, transports, and capabilities.
 
 Tested for stable MCP Description v0.9.0 and v0.8, with candidate support for
-the tagged 0.9.1-rc.1 snapshot. Format 0.9.1 documents use RC.1 by default and
+the tagged 0.9.1-rc.2 snapshot. Format 0.9.1 documents use RC.2 by default and
 do not need to specify `$schema`. All three libraries run offline in Node.js and
 in browser bundles, including pages with a strict Content Security Policy.
 
@@ -82,7 +82,7 @@ For formats with a configured default, both packages select it from the
 document's `mcpdesc` value, so documents benefit from validator corrections when
 you upgrade. `0.9.0` documents default to the frozen stable `0.9.0` selector.
 The deprecated `0.9.0-rc.3` selector remains available for exact pins. This
-branch defaults `0.9.1` documents to `0.9.1-rc.1`; `$schema` is optional for
+branch defaults `0.9.1` documents to `0.9.1-rc.2`; `$schema` is optional for
 that format. See the [terminology guide](docs/validator-terminology.md) for
 details.
 
@@ -90,14 +90,16 @@ details.
 
 | Package                                                  | Supported selectors                                                                                                                                                                           | Runtime     |
 | -------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
-| `@mcpdesc/validator` `0.15.0-rc.2` (prepared for `next`) | Published: `0.8.0-rev.20261021` (default for `0.8.0`), `0.8.0` (deprecated), `0.9.0` (default for `0.9.0`), and `0.9.0-rc.3` (deprecated). Candidate: `0.9.1-rc.1` (default for `0.9.1`)      | Node.js 20+ |
-| `@mcpdesc/core` `0.14.0-rc.2` (prepared for `next`)      | Published selectors above, plus candidate `0.9.1-rc.1` for projection, merge, selection, component resolution, native projection, and 0.9.0-to-0.9.1 conversion; pins validator `0.15.0-rc.2` | Node.js 22+ |
-| `@mcpdesc/compare` `0.2.0-rc.2` (prepared for `next`)    | `0.9.0`, `0.8.0-rev.20261021`, and candidate `0.9.1-rc.1` (default for `0.9.1`); pins core `0.14.0-rc.2`                                                                                      | Node.js 22+ |
+| `@mcpdesc/validator` `0.15.0-rc.3` (prepared for `next`) | Published: `0.8.0-rev.20261021` (default for `0.8.0`), `0.8.0` (deprecated), `0.9.0` (default for `0.9.0`), and `0.9.0-rc.3` (deprecated). Candidate: `0.9.1-rc.2` (default for `0.9.1`)      | Node.js 20+ |
+| `@mcpdesc/core` `0.14.0-rc.3` (prepared for `next`)      | Published selectors above, plus candidate `0.9.1-rc.2` for projection, merge, selection, component resolution, native projection, and 0.9.0-to-0.9.1 conversion; pins validator `0.15.0-rc.3` | Node.js 22+ |
+| `@mcpdesc/compare` `0.2.0-rc.3` (prepared for `next`)    | `0.9.0`, `0.8.0-rev.20261021`, and candidate `0.9.1-rc.2` (default for `0.9.1`); pins core `0.14.0-rc.3`                                                                                      | Node.js 22+ |
 
-The requested RC versions are prepared but not yet published. Older drafts and
-release candidates remain available from earlier package releases. npm versions
-are below `1.0.0`: a minor release may contain breaking changes, which the
-package changelogs describe together with upgrade guidance.
+The RC.3 package versions are prepared but not yet published. For the retired
+`0.9.1-rc.1` selector, use validator `0.15.0-rc.2`, core `0.14.0-rc.2`, or
+compare `0.2.0-rc.2`. Older drafts and release candidates remain available from
+earlier package releases. npm versions are below `1.0.0`: a minor release may
+contain breaking changes, which the package changelogs describe together with
+upgrade guidance.
 
 The stable MCP Description 0.9.0 selector uses protocol-version rule identifiers
 and validation result format `1.4.0`, including structured diagnostic details

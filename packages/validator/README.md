@@ -7,8 +7,8 @@
 
 Validate [MCP Description](https://mcpdesc.org) documents. Tested for MCP
 Description v0.8 and stable v0.9.0. This branch prepares validator
-`0.15.0-rc.2` for the `next` channel, including support for the tagged
-`0.9.1-rc.1` snapshot as the default for format `0.9.1`. The candidate is not
+`0.15.0-rc.3` for the `next` channel, including support for the tagged
+`0.9.1-rc.2` snapshot as the default for format `0.9.1`. The candidate is not
 yet published; `$schema` remains optional for 0.9.1 documents.
 
 The validator:
@@ -31,7 +31,7 @@ npm install @mcpdesc/validator
 ```
 
 After publication, install the package candidate explicitly with
-`npm install @mcpdesc/validator@0.15.0-rc.2`.
+`npm install @mcpdesc/validator@0.15.0-rc.3`.
 
 Upgrading from 0.12.x? See the
 [0.13.0 migration guide](https://github.com/mcpdesc/core/blob/main/packages/validator/MIGRATING-0.13.md).
@@ -140,7 +140,7 @@ uses the default selector chosen for it.
 | `0.8.0`              | Deprecated, pin only     | Original 0.8.0 rules.                    |
 | `0.9.0`              | Default for `0.9.0`      | Stable MCP Description 0.9.0 rules.      |
 | `0.9.0-rc.3`         | Deprecated, pin only    | MCP Description 0.9 Release Candidate 3. |
-| `0.9.1-rc.1`         | Default for `0.9.1`     | Tagged MCP Description 0.9.1 RC.1 rules. |
+| `0.9.1-rc.2`         | Default for `0.9.1`     | Tagged MCP Description 0.9.1 RC.2 rules. |
 
 Pin a selector when results must stay identical across upgrades, for example in
 CI:
@@ -155,8 +155,12 @@ diagnostics. The deprecated RC.3 selector remains available for exact
 reproduction; earlier selectors are available from their historical package
 releases.
 
-`mcpdesc: "0.9.1"` defaults to RC.1, with or without `$schema`. Use an explicit
-`selector` only when a workflow needs to pin exact validation rules.
+`mcpdesc: "0.9.1"` defaults to RC.2, with or without `$schema`. Use an explicit
+`selector` only when a workflow needs to pin exact validation rules. RC.1 is
+retired; use validator `0.15.0-rc.2` to reproduce its behavior. RC.2 rejects
+Tool interaction examples that contradict `elicitations: []`. Filters for
+`mcpdesc.example.members` must recognize `mcpdesc.primitive-example.members`
+and `mcpdesc.completion-example.members` for RC.2 results.
 
 ```js
 validateMcpDescription(document, { selector: '0.9.0-rc.3' });

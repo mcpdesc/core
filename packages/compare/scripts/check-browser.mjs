@@ -1,5 +1,5 @@
 // Verify compare worker parity under strict CSP, blocked network access,
-// and RC.1 list-presence behavior.
+// and RC.2 list-presence behavior.
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createServer } from 'node:http';
@@ -60,14 +60,21 @@ const target = structuredClone(document);
 target.components.schemas.Input.properties.user.properties.age.minimum = 18;
 target.tools.push({ name: 'browser-test', inputSchema: { type: 'object' } });
 const input = { from: { document }, to: { document: target } };
-const rc1 = {
+const rc2 = {
   mcpdesc: '0.9.1',
-  info: { name: 'browser-rc1', version: '1.0.0' },
+  info: { name: 'browser-rc2', version: '1.0.0' },
   protocolVersions: ['2025-11-25'],
+  tools: [{ name: 'tool', inputSchema: { type: 'object' } }],
 };
-const rc1Input = {
-  from: { document: rc1 },
-  to: { document: { ...rc1, tools: [] } },
+const rc2Input = {
+  from: { document: rc2 },
+  to: {
+    document: {
+      ...rc2,
+      prompts: [],
+      tools: [{ ...rc2.tools[0], elicitations: [] }],
+    },
+  },
 };
 const result = await compareDescriptions(input);
 assert.equal(result.ok, true, JSON.stringify(result.diagnostics));
@@ -110,14 +117,19 @@ try {
     input,
   );
   assert.deepEqual(actual, { result, analysis, blocked: true });
-  const rc1Result = await compareDescriptions(rc1Input);
-  assert.equal(rc1Result.ok, true, JSON.stringify(rc1Result.diagnostics));
+  const rc2Result = await compareDescriptions(rc2Input);
+  assert.equal(rc2Result.ok, true, JSON.stringify(rc2Result.diagnostics));
   assert.ok(
-    rc1Result.diff.changes.some(
+    rc2Result.diff.changes.some(
       ({ changeType }) => changeType === 'primitive-list-presence-changed',
     ),
   );
-  const rc1Actual = await page.evaluate(
+  assert.ok(
+    rc2Result.diff.changes.some(
+      ({ changeType }) => changeType === 'elicitation-presence-changed',
+    ),
+  );
+  const rc2Actual = await page.evaluate(
     (data) =>
       new Promise((resolve, reject) => {
         const worker = new Worker('/worker.js', { type: 'module' });
@@ -137,11 +149,11 @@ try {
         };
         worker.postMessage(data);
       }),
-    rc1Input,
+    rc2Input,
   );
-  assert.deepEqual(rc1Actual, {
-    result: rc1Result,
-    analysis: classifyChanges({ diff: rc1Result.diff }),
+  assert.deepEqual(rc2Actual, {
+    result: rc2Result,
+    analysis: classifyChanges({ diff: rc2Result.diff }),
     blocked: true,
   });
   assert.equal(probeCount, 0);

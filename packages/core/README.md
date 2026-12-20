@@ -7,8 +7,8 @@
 
 Read, write, and transform [MCP Description](https://mcpdesc.org) documents.
 Supported selectors are `0.8.0-rev.20261021`, `0.8.0`, stable `0.9.0`, and
-`0.9.1-rc.1`. `0.9.0-rc.3` remains available as a deprecated selector for
-reproducibility. The prepared `0.14.0-rc.2` candidate supports RC.1 by default
+`0.9.1-rc.2`. `0.9.0-rc.3` remains available as a deprecated selector for
+reproducibility. The prepared `0.14.0-rc.3` candidate supports RC.2 by default
 for format `0.9.1` and targets the `next` channel; it is not yet published.
 
 `@mcpdesc/core` provides pure functions to:
@@ -35,7 +35,7 @@ npm install @mcpdesc/core
 ```
 
 After publication, install the package candidate explicitly with
-`npm install @mcpdesc/core@0.14.0-rc.2`.
+`npm install @mcpdesc/core@0.14.0-rc.3`.
 
 `@mcpdesc/validator` is installed as a dependency.
 
@@ -92,9 +92,9 @@ fall back to `message` for unknown kinds or diagnostics without detail.
 A selector names one exact set of validation rules. Normally you omit the
 `selector` option: each operation uses the validator's default selector for the
 document's `mcpdesc` format version, currently `0.8.0-rev.20261021` for `0.8.0`
-documents, stable `0.9.0` for `0.9.0` documents, and `0.9.1-rc.1` for `0.9.1`
+documents, stable `0.9.0` for `0.9.0` documents, and `0.9.1-rc.2` for `0.9.1`
 documents. The 0.9.0 default is frozen; pin `0.9.0-rc.3` only when reproducing
-RC.3 results. RC.1 is the configured 0.9.1 default and `$schema` is optional.
+RC.3 results. RC.2 is the configured 0.9.1 default and `$schema` is optional.
 
 Pass `selector` to pin exact rules, for example in CI that must produce
 identical results across upgrades:
@@ -109,7 +109,7 @@ projectEffectiveProtocolView(document, {
 The older `specification` option remains a deprecated alias for `selector`.
 Passing both with different values fails with `conflicting-selector-options`.
 
-| Operation                          | `0.8.0-rev.20261021` (default) | `0.8.0` (deprecated) | `0.9.0` (default) | `0.9.0-rc.3` (deprecated) | `0.9.1-rc.1` (default) |
+| Operation                          | `0.8.0-rev.20261021` (default) | `0.8.0` (deprecated) | `0.9.0` (default) | `0.9.0-rc.3` (deprecated) | `0.9.1-rc.2` (default) |
 | ---------------------------------- | ------------------------------ | -------------------- | ----------------- | ------------------------- | ---------------------- |
 | Effective Protocol View projection | Supported                      | Supported            | Supported         | Supported                 | Supported              |
 | Effective Protocol View merge      | Supported                      | Supported            | Supported         | Supported                 | Supported              |
@@ -124,8 +124,9 @@ The original `0.8.0` and `0.9.0-rc.3` selectors remain supported but deprecated
 and are listed in `deprecatedCoreSpecifications`. Retired selectors are not
 supported by current packages; use their historical package releases to
 reproduce earlier behavior. Unpinned 0.9.0 documents use stable `0.9.0`; 0.9.1
-documents use RC.1 by default. There is no direct 0.8.0-to-0.9.1 conversion;
-convert 0.8.0 to 0.9.0 first.
+documents use RC.2 by default. To reproduce retired `0.9.1-rc.1` behavior, use
+core `0.14.0-rc.2`. There is no direct 0.8.0-to-0.9.1 conversion; convert 0.8.0
+to 0.9.0 first.
 
 Unsupported selectors fail with an `unsupported-specification` diagnostic. A
 document whose selector cannot be determined, such as an unknown `mcpdesc`
@@ -331,7 +332,7 @@ The result keeps only applicable transports, capabilities, tools, resources,
 resource templates, prompts, and elicitations; removes their `protocolVersions`
 scopes; and sets root `protocolVersions` to the requested revision. A revision
 missing from the document's root `protocolVersions` fails with
-`projection-protocol-version-not-declared` for RC.1, or
+`projection-protocol-version-not-declared` for `0.9.1-rc.2`, or
 `projection-version-not-declared` for earlier selectors.
 
 Projection preserves the relative property order of retained fields, the order
@@ -355,6 +356,10 @@ gets a `protocolVersions` scope listing them. Inputs that describe the same
 revision differently fail with `conflicting-protocol-view`, and differing root
 metadata fails with `conflicting-unscoped-metadata`. Merged declarations are
 returned in a canonical order, not input order.
+
+For 0.9.1, omitted elicitations are unknown while `elicitations: []` asserts
+none. Merge and `areMcpDescriptionDocumentsSemanticallyEquivalent` distinguish
+the two; incompatible same-version views conflict.
 
 ### Select declarations
 
@@ -459,7 +464,7 @@ converted document is returned. Native projection never converts implicitly.
 
 This adjacent-version profile validates the source with stable 0.9.0, updates
 `mcpdesc`, and updates `$schema` only when the source declares it. The target
-selector defaults to the configured 0.9.1 selector, currently `0.9.1-rc.1`. It
+selector defaults to the configured 0.9.1 selector, currently `0.9.1-rc.2`. It
 preserves all source values, including present and omitted root primitive lists;
 it does not fill omitted lists or determine whether a present list is complete.
 Review list completeness in the intended context before converting, because
@@ -482,6 +487,10 @@ conversion; native projection remains a separate operation.
 
 MCP Description 0.9.0 defines how a declaration becomes the value an MCP server
 returns, for example a `Tool` in a `tools/list` result:
+
+With `0.9.1-rc.2`, an omitted primitive list projects to `[]`; this does not
+establish that the server's inventory is empty. Selecting a missing individual
+declaration still fails.
 
 ```ts
 import { projectMcpNativeValue } from '@mcpdesc/core';

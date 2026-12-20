@@ -129,23 +129,27 @@ export interface Dump {
     name: string;
     description?: string;
     inputSchema: any;
+    elicitations?: unknown[];
   }>;
   prompts?: Array<{
     name: string;
     description?: string;
     arguments?: any[];
+    elicitations?: unknown[];
   }>;
   resources?: Array<{
     name: string;
     uri: string;
     description?: string;
     mimeType?: string;
+    elicitations?: unknown[];
   }>;
   resourceTemplates?: Array<{
     name: string;
     uriTemplate: string;
     description?: string;
     mimeType?: string;
+    elicitations?: unknown[];
   }>;
 }
 
@@ -191,6 +195,7 @@ export class Differ {
     fromFile: string,
     toFile: string,
     compareCapabilities = true,
+    compareElicitationPresence = false,
   ): Promise<DiffResult> {
     const changes: Change[] = [];
 
@@ -265,7 +270,14 @@ export class Differ {
       changes.push(...capabilityChanges);
     }
 
-    const compareCollection = <Item>(
+    const compareCollection = <
+      Item extends {
+        name: string;
+        uri?: string;
+        uriTemplate?: string;
+        elicitations?: unknown[];
+      },
+    >(
       category: 'tools' | 'prompts' | 'resources' | 'resourceTemplates',
       from: Item[] | undefined,
       to: Item[] | undefined,
@@ -273,6 +285,37 @@ export class Differ {
     ) => {
       if (from && to) {
         changes.push(...compare(from, to));
+        if (compareElicitationPresence) {
+          const identity = (item: Item) =>
+            category === 'resources'
+              ? item.uri
+              : category === 'resourceTemplates'
+                ? item.uriTemplate
+                : item.name;
+          const state = (item: Item) =>
+            item.elicitations === undefined
+              ? 'omitted'
+              : item.elicitations.length === 0
+                ? 'empty'
+                : 'populated';
+          const toByIdentity = new Map(
+            to.map((item) => [identity(item), item]),
+          );
+          for (const before of from) {
+            const key = identity(before);
+            const after = toByIdentity.get(key);
+            if (!after || state(before) === state(after)) continue;
+            changes.push({
+              id: '',
+              category,
+              changeType: 'elicitation-presence-changed',
+              path: `${category}[${key}].elicitations`,
+              description: `Elicitation presence changed for ${category} ${JSON.stringify(key)}`,
+              from: state(before),
+              to: state(after),
+            });
+          }
+        }
       } else if (Boolean(from) !== Boolean(to)) {
         changes.push({
           id: '',

@@ -4,9 +4,20 @@ All notable changes to `@mcpdesc/core` are documented in this file.
 
 ## [Unreleased]
 
-## [0.14.0-rc.2] - 2026-12-14
+## [0.14.0-rc.3] - 2026-12-20
 
 Prepared for `next`; publication is pending.
+
+- Adopted `0.9.1-rc.2` across supported operations and pinned validator
+  `0.15.0-rc.3`. Retired `0.9.1-rc.1`; use core `0.14.0-rc.2` for that selector.
+- Native projection returns an empty list for an omitted primitive list. An
+  individual missing declaration still fails.
+- Merge and semantic equivalence distinguish omitted from empty primitive
+  elicitations; incompatible same-version views conflict.
+
+## [0.14.0-rc.2] - 2026-12-14
+
+Published to `next`.
 
 ### Added
 

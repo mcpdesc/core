@@ -9,9 +9,22 @@ dates for prepared releases are provisional.
 
 ## [Unreleased]
 
-## [0.15.0-rc.2] - 2026-12-14
+## [0.15.0-rc.3] - 2026-12-20
 
 Prepared for `next`; publication is pending.
+
+- Imported the tagged `0.9.1-rc.2` snapshot and made it the `0.9.1` default.
+	Its schema SHA-256 is `ad622318e49b3b01969f7a5ee4464a8de446b354fe38448be0dbff635f1c19d3`.
+- Retired `0.9.1-rc.1` from current APIs and packages; use
+	`@mcpdesc/validator@0.15.0-rc.2` for its exact behavior.
+- RC.2 rejects Tool interaction elicitations that contradict an explicit empty
+	elicitation list. Example schema diagnostics now use
+	`mcpdesc.primitive-example.members` or `mcpdesc.completion-example.members`
+	instead of `mcpdesc.example.members`.
+
+## [0.15.0-rc.2] - 2026-12-14
+
+Published to `next`.
 
 ### Added
 

@@ -11,13 +11,13 @@ import {
   resolveMcpDescriptionComponentReferences,
   V0_9_SPECIFICATION,
   V0_9_RC_3_SPECIFICATION,
-  V0_9_1_RC_1_SPECIFICATION,
+  V0_9_1_RC_2_SPECIFICATION,
 } from '../src/index.js';
 
 for (const selector of [
   V0_9_SPECIFICATION,
   V0_9_RC_3_SPECIFICATION,
-  V0_9_1_RC_1_SPECIFICATION,
+  V0_9_1_RC_2_SPECIFICATION,
 ]) {
   const fixtureRoot = fileURLToPath(
     new URL(
@@ -34,6 +34,7 @@ for (const selector of [
       'conflicting-unscoped-metadata',
     ],
     'req-merge-inputs': ['schema-validation', 'merge-input-required'],
+    'req-merge-elicitations': ['conflicting-protocol-view'],
     'req-merge-primitive-presence': ['conflicting-primitive-list-presence'],
     'req-tags-merge': ['conflicting-unscoped-metadata'],
     'req-view-projection': [

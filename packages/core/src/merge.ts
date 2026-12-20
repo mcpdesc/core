@@ -12,9 +12,10 @@ import type {
   OperationResult,
   ProtocolScopedDeclaration,
 } from './model.js';
+import { projectDeclaration } from './projection.js';
 import {
   selectCoreSpecification,
-  V0_9_1_RC_1_SPECIFICATION,
+  V0_9_1_RC_2_SPECIFICATION,
   V0_9_SPECIFICATION,
   V0_9_RC_3_SPECIFICATION,
   type CoreSelectorOptions,
@@ -119,7 +120,7 @@ function mergeCanonicalString(
   specification: string,
   declarationCollection?: string,
 ): string {
-  if (specification !== V0_9_1_RC_1_SPECIFICATION || !isRecord(value)) {
+  if (specification !== V0_9_1_RC_2_SPECIFICATION || !isRecord(value)) {
     return semanticCanonicalString(value);
   }
   const normalized = structuredClone(value) as MutableObject;
@@ -138,7 +139,7 @@ function mergeCanonicalString(
   if (declarationCollection === 'transports' && normalized.type === 'stdio') {
     normalizeEmptyCollection(normalized, 'args');
   }
-  const commonAttributes = ['icons', 'tags', 'elicitations', 'examples'];
+  const commonAttributes = ['icons', 'tags', 'examples'];
   const attributesByCollection: Readonly<Record<string, readonly string[]>> = {
     tools: [...commonAttributes, 'interactionExamples'],
     resources: commonAttributes,
@@ -192,8 +193,8 @@ export function areMcpDescriptionDocumentsSemanticallyEquivalent(
     right.mcpdesc === '0.9.1'
   ) {
     return (
-      mergeCanonicalString(left, V0_9_1_RC_1_SPECIFICATION) ===
-      mergeCanonicalString(right, V0_9_1_RC_1_SPECIFICATION)
+      mergeCanonicalString(left, V0_9_1_RC_2_SPECIFICATION) ===
+      mergeCanonicalString(right, V0_9_1_RC_2_SPECIFICATION)
     );
   }
   return semanticCanonicalString(left) === semanticCanonicalString(right);
@@ -232,12 +233,21 @@ function projectUnchecked(
           : document.protocolVersions;
         return scope.includes(protocolVersion);
       })
-      .map(withoutScope);
+      .map((declaration) =>
+        specification === V0_9_1_RC_2_SPECIFICATION
+          ? projectDeclaration(
+              declaration,
+              document.protocolVersions as SupportedProtocolVersion[],
+              protocolVersion,
+              specification,
+            )
+          : withoutScope(declaration),
+      );
 
     if (projected.length > 0) {
       result[collection] = projected;
     } else if (
-      specification === V0_9_1_RC_1_SPECIFICATION &&
+      specification === V0_9_1_RC_2_SPECIFICATION &&
       (primitiveCollections as readonly string[]).includes(collection) &&
       Object.hasOwn(document, collection)
     ) {
@@ -609,7 +619,7 @@ export function mergeEffectiveProtocolViews(
   const mergeComponents =
     specification === V0_9_SPECIFICATION ||
     specification === V0_9_RC_3_SPECIFICATION ||
-    specification === V0_9_1_RC_1_SPECIFICATION;
+    specification === V0_9_1_RC_2_SPECIFICATION;
   const firstView = views.values().next().value;
   if (firstView === undefined) {
     return {
@@ -666,7 +676,7 @@ export function mergeEffectiveProtocolViews(
     mergedComponents = componentMerge.components;
   }
 
-  if (specification === V0_9_1_RC_1_SPECIFICATION) {
+  if (specification === V0_9_1_RC_2_SPECIFICATION) {
     for (const collection of primitiveCollections) {
       const assertions = [...collectionViews.values()].map((view) =>
         Object.hasOwn(view, collection),
@@ -699,7 +709,7 @@ export function mergeEffectiveProtocolViews(
     if (merged.length > 0) {
       value[collection] = merged as JsonValue;
     } else if (
-      specification === V0_9_1_RC_1_SPECIFICATION &&
+      specification === V0_9_1_RC_2_SPECIFICATION &&
       (primitiveCollections as readonly string[]).includes(collection) &&
       [...collectionViews.values()].every((view) =>
         Object.hasOwn(view, collection),

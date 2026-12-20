@@ -12,6 +12,10 @@ scripts, and release infrastructure.
 
 ## Unreleased
 
+- Imported tagged `0.9.1-rc.2`, advanced the 0.9.1 default, and retired RC.1
+  after verifying its snapshot is preserved in the published validator tag.
+- Prepared validator `0.15.0-rc.3`, core `0.14.0-rc.3`, and compare `0.2.0-rc.3`
+  with exact dependency pins for a later `next` release.
 - Imported the immutable specification snapshot `0.9.1-rc.1`, made it the
   configured default for format `0.9.1`, and retired the branch-only draft.1
   selector from current package support.

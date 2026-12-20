@@ -8,8 +8,8 @@ import {
   V0_9_SPECIFICATION,
   V0_9_RC_3_SCHEMA_URI,
   V0_9_RC_3_SPECIFICATION,
-  V0_9_1_RC_1_SCHEMA_URI,
-  V0_9_1_RC_1_SPECIFICATION,
+  V0_9_1_RC_2_SCHEMA_URI,
+  V0_9_1_RC_2_SPECIFICATION,
   deprecatedCoreSpecifications,
   convertMcpDescriptionVersion,
   mergeEffectiveProtocolViews,
@@ -73,7 +73,7 @@ const supportBySpecification = {
     conversionFrom08: 'supported',
     conversionFrom09To091: 'unsupported: operation does not apply',
   },
-  '0.9.1-rc.1': {
+  '0.9.1-rc.2': {
     componentResolution: 'supported',
     merge: 'supported',
     migrationFrom07: 'unsupported: operation does not apply',
@@ -93,7 +93,7 @@ const schemaBySpecification = {
   '0.8.0-rev.20261021': V0_8_SCHEMA_URI,
   '0.9.0': V0_9_SCHEMA_URI,
   '0.9.0-rc.3': V0_9_RC_3_SCHEMA_URI,
-  '0.9.1-rc.1': V0_9_1_RC_1_SCHEMA_URI,
+  '0.9.1-rc.2': V0_9_1_RC_2_SCHEMA_URI,
 } as const satisfies Record<SupportedCoreSpecification, string>;
 
 const specifications = Object.keys(
@@ -115,7 +115,7 @@ function documentFor(specification: SupportedCoreSpecification) {
   const isV09 =
     specification === V0_9_SPECIFICATION ||
     specification === V0_9_RC_3_SPECIFICATION;
-  const isV091 = specification === V0_9_1_RC_1_SPECIFICATION;
+  const isV091 = specification === V0_9_1_RC_2_SPECIFICATION;
   return {
     $schema: schemaBySpecification[specification],
     mcpdesc: isV091 ? '0.9.1' : isV09 ? '0.9.0' : '0.8.0',
@@ -138,7 +138,7 @@ describe('selector-sensitive operation support', () => {
       V0_8_REV_20261021_SPECIFICATION,
       V0_9_SPECIFICATION,
       V0_9_RC_3_SPECIFICATION,
-      V0_9_1_RC_1_SPECIFICATION,
+      V0_9_1_RC_2_SPECIFICATION,
     ]);
     expect(deprecatedCoreSpecifications).toEqual([
       V0_8_SPECIFICATION,
@@ -190,7 +190,7 @@ describe('selector-sensitive operation support', () => {
             selector: specification as
               | typeof V0_9_SPECIFICATION
               | typeof V0_9_RC_3_SPECIFICATION
-              | typeof V0_9_1_RC_1_SPECIFICATION,
+              | typeof V0_9_1_RC_2_SPECIFICATION,
             protocolVersion: '2025-11-25',
             kind: 'tool',
             identifier: 'search',
@@ -204,7 +204,7 @@ describe('selector-sensitive operation support', () => {
           {
             from: '0.9.0',
             to: '0.9.1',
-            selector: V0_9_1_RC_1_SPECIFICATION,
+            selector: V0_9_1_RC_2_SPECIFICATION,
           },
         );
         expect(conversion.ok, JSON.stringify(conversion.diagnostics)).toBe(
@@ -265,14 +265,14 @@ describe('selector-sensitive operation support', () => {
       }),
     );
 
-    const rc1Result = projectEffectiveProtocolView(
-      documentFor(V0_9_1_RC_1_SPECIFICATION),
+    const rc2Result = projectEffectiveProtocolView(
+      documentFor(V0_9_1_RC_2_SPECIFICATION),
       { protocolVersion: '2025-11-25' },
     );
-    expect(rc1Result.ok).toBe(true);
-    expect(rc1Result).toEqual(
-      projectEffectiveProtocolView(documentFor(V0_9_1_RC_1_SPECIFICATION), {
-        selector: V0_9_1_RC_1_SPECIFICATION,
+    expect(rc2Result.ok).toBe(true);
+    expect(rc2Result).toEqual(
+      projectEffectiveProtocolView(documentFor(V0_9_1_RC_2_SPECIFICATION), {
+        selector: V0_9_1_RC_2_SPECIFICATION,
         protocolVersion: '2025-11-25',
       }),
     );

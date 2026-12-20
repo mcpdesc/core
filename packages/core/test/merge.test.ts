@@ -19,6 +19,77 @@ const source = {
 };
 
 describe('mergeEffectiveProtocolViews', () => {
+  it('compares elicitations after filtering each protocol view', () => {
+    const scoped = {
+      mcpdesc: '0.9.1',
+      info: { name: 'scoped-elicitation', version: '1.0.0' },
+      protocolVersions: ['2025-11-25', '2026-07-28'],
+      tools: [
+        {
+          name: 'tool',
+          inputSchema: { type: 'object' },
+          elicitations: [
+            {
+              name: 'approval',
+              mode: 'form',
+              message: 'Approve?',
+              requestedSchema: { type: 'object', properties: {} },
+              protocolVersions: ['2026-07-28'],
+            },
+          ],
+        },
+      ],
+    };
+    const earlier = {
+      ...scoped,
+      protocolVersions: ['2025-11-25'],
+      tools: [{ name: 'tool', inputSchema: { type: 'object' } }],
+    };
+    const result = mergeEffectiveProtocolViews([scoped, earlier]);
+    expect(result.ok, JSON.stringify(result.diagnostics)).toBe(true);
+    if (!result.ok) return;
+    const earlyView = projectEffectiveProtocolView(result.value, {
+      protocolVersion: '2025-11-25',
+    });
+    const lateView = projectEffectiveProtocolView(result.value, {
+      protocolVersion: '2026-07-28',
+    });
+    expect(earlyView.ok).toBe(true);
+    expect(lateView.ok).toBe(true);
+    if (earlyView.ok)
+      expect(earlyView.value.tools?.[0]?.elicitations).toBeUndefined();
+    if (lateView.ok)
+      expect(lateView.value.tools?.[0]?.elicitations).toHaveLength(1);
+  });
+
+  it('distinguishes omitted and empty elicitations while retaining other empty equivalences', () => {
+    const omitted = {
+      mcpdesc: '0.9.1',
+      info: { name: 'equivalence', version: '1.0.0' },
+      protocolVersions: ['2025-11-25'],
+      tools: [{ name: 'tool', inputSchema: { type: 'object' } }],
+    };
+    const empty = structuredClone(omitted) as typeof omitted & {
+      tools: Array<
+        (typeof omitted.tools)[number] & {
+          elicitations?: unknown[];
+          tags?: unknown[];
+        }
+      >;
+    };
+    empty.tools[0]!.elicitations = [];
+    expect(
+      areMcpDescriptionDocumentsSemanticallyEquivalent(omitted, empty),
+    ).toBe(false);
+    expect(mergeEffectiveProtocolViews([omitted, empty]).ok).toBe(false);
+    delete empty.tools[0]!.elicitations;
+    empty.tools[0]!.tags = [];
+    expect(
+      areMcpDescriptionDocumentsSemanticallyEquivalent(omitted, empty),
+    ).toBe(true);
+    expect(mergeEffectiveProtocolViews([omitted, empty]).ok).toBe(true);
+  });
+
   it('retains equivalent pre-standard and formal extension protocol views', () => {
     const original = structuredClone(source);
     const views = source.protocolVersions.map((protocolVersion) => {
