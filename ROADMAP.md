@@ -29,6 +29,8 @@ repository.
 
 ## 2. Integrate initial consumers
 
+- [x] Define a Node.js lifecycle, browser-engine, and TypeScript support policy
+      and require corresponding CI checks across the three packages.
 - [x] Integrate shared MCP Description operations into the `mcpcontract` CLI
       behind its existing parsing and file I/O boundaries.
 - [x] Exercise the public packages in both Node.js and browser consumers through
@@ -166,8 +168,13 @@ repository.
       default without claiming to establish list completeness.
 - [x] Prepare validator `0.15.0-rc.2`, core `0.14.0-rc.2`, and compare
       `0.2.0-rc.2` for `next`, with exact dependency pins.
-- [ ] Publish validator, then core, then compare after the reviewed release
-      preparation is merged and required CI passes.
+- [x] Publish the RC.1-supporting validator, core, and compare candidates.
+- [x] Import `0.9.1-rc.2`, retire RC.1, and adopt elicitation-presence and
+      native projection changes across validator, core, and compare.
+- [x] Prepare validator `0.15.0-rc.3`, core `0.14.0-rc.3`, and compare
+      `0.2.0-rc.3` for `next` with exact dependency pins.
+- [ ] Publish the RC.2-supporting validator, then core, then compare after
+      reviewed preparation and required CI pass.
 - [x] Prepare validator `0.14.0` followed by core `0.13.0`, with core pinned to
       the exact validator version.
 - [ ] Publish validator `0.14.0` then core `0.13.0` on `latest` after reviewed

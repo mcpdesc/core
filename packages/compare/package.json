@@ -1,6 +1,6 @@
 {
   "name": "@mcpdesc/compare",
-  "version": "0.2.0-rc.2",
+  "version": "0.2.0-rc.3",
   "description": "Offline structural comparison and static classification of MCP descriptions",
   "license": "Apache-2.0",
   "type": "module",
@@ -13,7 +13,7 @@
     "access": "public"
   },
   "engines": {
-    "node": ">=22.0.0"
+    "node": "^22.0.0 || ^24.0.0 || ^26.0.0"
   },
   "exports": {
     ".": {
@@ -34,7 +34,7 @@
     "test:browser": "npm run build && node scripts/check-browser.mjs"
   },
   "dependencies": {
-    "@mcpdesc/core": "0.14.0-rc.2"
+    "@mcpdesc/core": "0.14.0-rc.3"
   },
   "devDependencies": {
     "playwright-core": "^1.65.1"

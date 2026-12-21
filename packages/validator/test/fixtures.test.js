@@ -31,7 +31,7 @@ test('pins validation result format 1.4.0 with diagnostic details', () => {
   assert.ok(rc3ResultSchema.$defs['related-location']);
 });
 
-test('pins the exact validation result schema for 0.9.1-rc.1', () => {
+test('pins the exact validation result schema for 0.9.1-rc.2', () => {
   assert.equal(
     createHash('sha256').update(rc1ResultSchemaBytes).digest('hex'),
     '1c0e841ac0e2b2da49fbe1cdd154209c1b93011d9d5b0ba4737fe53429a4b8b7',
@@ -113,7 +113,7 @@ for (const specification of supportedSpecifications) {
             if (diagnostic.code === 'schema-validation') assert.ok(diagnostic.detail);
           }
         }
-        if (specification === '0.9.1-rc.1') {
+        if (specification === '0.9.1-rc.2') {
           assert.equal(validateRc1Result(result), true, JSON.stringify(validateRc1Result.errors));
         }
       });

@@ -38,7 +38,8 @@
   snapshots until it is frozen to stable `0.9.1`.
 - Keep published operations deterministic, browser-safe, offline, and free of
   file or network access.
-- Preserve validator Node.js 20 compatibility and strict-CSP entry points.
+- Preserve the supported Node.js LTS lines and strict-CSP entry points; see
+  `docs/support-policy.md`.
 - Treat core snapshot support as operation-specific. Adding a selector requires
   an explicit disposition for every selector-sensitive public operation and an
   updated exhaustive support-contract test.

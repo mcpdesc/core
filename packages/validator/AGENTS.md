@@ -10,7 +10,7 @@ schemas remain in `mcpdesc/mcpdesc-specification`.
 
 - Preserve the public `.`, `./browser`, and `./standalone` entry points.
 - Keep `./browser` and `./standalone` behavior-identical and strict-CSP safe.
-- Keep Node.js 20 support even when repository-level tooling uses newer Node.js.
+- Follow the Node.js support policy in `docs/support-policy.md`.
 - Diagnostics are deterministic and contain `code`, `severity`, `message`,
   and root-relative `path`. RC.3 adds `rule` and structured diagnostic
   metadata; the retained 0.8 selectors keep their four-field output.
@@ -54,7 +54,7 @@ schemas remain in `mcpdesc/mcpdesc-specification`.
   ordering or downgrade to an earlier format version.
 - Draft selectors are never defaults. The `0.9.0` default is frozen to stable
   `0.9.0`; the `0.9.1` default follows approved RC intakes, currently
-  `0.9.1-rc.1`, until it is frozen to stable `0.9.1`. Advance it explicitly in
+  `0.9.1-rc.2`, until it is frozen to stable `0.9.1`. Advance it explicitly in
   configuration at each intake; never choose the newest selector at runtime.
   Explicit caller pins remain immutable.
   Honor each default's `schemaPins` setting when resolving a declared `$schema`.

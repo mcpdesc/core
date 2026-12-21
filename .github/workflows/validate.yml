@@ -15,7 +15,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        node-version: [22, 24]
+        node-version: [22, 24, 26]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -26,20 +26,26 @@ jobs:
       - run: npm run check
 
   validate:
-    needs: [validate-runtime, compare-browser]
+    needs: [validate-runtime, browser-runtime, typescript-consumer]
     if: always()
     runs-on: ubuntu-latest
     steps:
-      - name: Require runtime and compare browser checks to pass
+      - name: Require runtime, browser, and TypeScript checks to pass
         env:
           VALIDATE_RUNTIME_RESULT: ${{ needs.validate-runtime.result }}
-          COMPARE_BROWSER_RESULT: ${{ needs.compare-browser.result }}
+          BROWSER_RUNTIME_RESULT: ${{ needs.browser-runtime.result }}
+          TYPESCRIPT_CONSUMER_RESULT: ${{ needs.typescript-consumer.result }}
         run: |
           test "$VALIDATE_RUNTIME_RESULT" = "success"
-          test "$COMPARE_BROWSER_RESULT" = "success"
+          test "$BROWSER_RUNTIME_RESULT" = "success"
+          test "$TYPESCRIPT_CONSUMER_RESULT" = "success"
 
-  compare-browser:
+  browser-runtime:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -47,16 +53,23 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - run: npx playwright-core install --with-deps chromium
+      - run: npx playwright-core install --with-deps ${{ matrix.browser }}
       - run: npm run test:browser --workspace @mcpdesc/compare
+        env:
+          MCPDESC_BROWSER: ${{ matrix.browser }}
 
-  validator-node-20:
+  typescript-consumer:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        typescript: ['5.9.2', '6.0.3', 'latest']
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
-          node-version: 20
+          node-version: 24
           cache: npm
       - run: npm ci
-      - run: npm test --workspace @mcpdesc/validator
+      - run: npm run build
+      - run: npx --yes --package=typescript@${{ matrix.typescript }} -c 'MCPDESC_TSC="$(command -v tsc)" npm run check:consumer --workspace @mcpdesc/core'

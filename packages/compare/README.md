@@ -24,11 +24,12 @@ if (result.ok) {
 ## Selection and coverage
 
 - Supports format `0.8.0` with selector `0.8.0-rev.20261021`, stable `0.9.0`
-  with selector `0.9.0`, and `0.9.1` with selector `0.9.1-rc.1` by default.
+  with selector `0.9.0`, and `0.9.1` with selector `0.9.1-rc.2` by default.
   `$schema` is optional for 0.9.1 documents. `supportedSelectors` and
   `supportedProtocolVersions` expose the supported sets. The pinned core
   validator checks whether a protocol is valid for each document. Choose a view
   explicitly on each multi-version input; a single declared view needs no flag.
+  For retired `0.9.1-rc.1` behavior, use compare `0.2.0-rc.2`.
 - Accepts parsed JSON-compatible data, not YAML strings or paths. It validates
   the source and selected view, resolves same-document component references
   offline, and does not migrate or modify inputs. Embedded JSON Schema `$ref`
@@ -45,6 +46,11 @@ if (result.ok) {
   inferring capabilities from unknown data, capability comparisons are omitted
   unless both effective views contain explicit capabilities. These records and
   this conservative behavior also apply to cross-format comparisons.
+- When either input uses RC.2, matching primitive declarations report an
+  unclassified `elicitation-presence-changed` record for transitions between
+  `omitted`, `empty`, and `populated`. These states are not compatibility
+  judgments, and changes within populated lists are not compared. No record is
+  inferred when a root list is unknown.
 - This is a **described-surface comparison**, not a complete document or JSON
   Schema diff. It starts from the CLI's tool, resource, resource template,
   prompt, server-info, and capability comparisons and adds tool annotations. It
@@ -85,6 +91,9 @@ separate `cliAnalysis` uses a generic fallback that marks such changes breaking,
 including changes that loosen a constraint; do not treat it as a schema
 compatibility assessment.
 
+The built-in catalog also has no rule for `elicitation-presence-changed`; the
+separate CLI fallback is not an elicitation compatibility assessment.
+
 CLI parity applies to overlapping fields. For different selections, project each
 side with `mcpcontract project --view effective --protocol-version VERSION`,
 normalize each with `mcpcontract normalize --key-order sorted`, then run `diff`
@@ -95,17 +104,21 @@ input-schema changes beyond the CLI's current coverage.
 
 ## Runtime and provenance
 
-Apache-2.0. Node.js 22+ and modern browsers via the same ESM export; bundle it
-for browser use. Run comparison inside a Web Worker and terminate the worker to
-cancel. There is no network, telemetry, runtime code generation, or document
-logging at comparison time. Validation and normalization traverse and copy
-documents; there is no fixed library size limit. Consumers should cap input
-sizes, set a worker timeout, and render all text as untrusted data.
+Apache-2.0. Node.js 22, 24, and 26 and browser engines via the same ESM export;
+bundle it for browser use. TypeScript consumers require 5.9.2 or newer. See the
+[support policy](https://github.com/mcpdesc/core/blob/main/docs/support-policy.md)
+for browser coverage and version details. Run comparison inside a Web Worker and
+terminate the worker to cancel. There is no network, telemetry, runtime code
+generation, or document logging at comparison time. Validation and normalization
+traverse and copy documents; there is no fixed library size limit. Consumers
+should cap input sizes, set a worker timeout, and render all text as untrusted
+data.
 
 The worker bundle includes core and its offline validator snapshots. To repeat
-the Chromium check from the workspace root, install Chromium with
-`npx playwright-core install chromium` or set `CHROMIUM_PATH` to an existing
-executable, then run `npm run test:browser --workspace @mcpdesc/compare`.
+the Chromium, Firefox, or WebKit check from the workspace root, install that
+engine with `npx playwright-core install <engine>`, then run
+`MCPDESC_BROWSER=<engine> npm run test:browser --workspace @mcpdesc/compare`.
+The default engine is Chromium; `CHROMIUM_PATH` can select an existing binary.
 
 This package includes code and built-in rules derived from Cisco Open
 `mcptoolkit-contract` commit `60952763809fbbfd1dfff996d0d8ab17bd944dc9`,

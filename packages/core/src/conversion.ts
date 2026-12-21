@@ -6,7 +6,7 @@ import {
 
 import type { CoreDiagnostic, JsonObject, JsonValue } from './model.js';
 import {
-  V0_9_1_RC_1_SPECIFICATION,
+  V0_9_1_RC_2_SPECIFICATION,
   V0_9_SPECIFICATION,
   V0_9_RC_3_SPECIFICATION,
 } from './snapshot.js';
@@ -91,7 +91,7 @@ export interface McpDescriptionConversionOptions {
   readonly selector?:
     | typeof V0_9_SPECIFICATION
     | typeof V0_9_RC_3_SPECIFICATION
-    | typeof V0_9_1_RC_1_SPECIFICATION;
+    | typeof V0_9_1_RC_2_SPECIFICATION;
   readonly fixes?: readonly McpDescriptionConversionFix[];
 }
 

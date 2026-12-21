@@ -12,6 +12,17 @@ scripts, and release infrastructure.
 
 ## Unreleased
 
+- Aligned all publishing workflows and release readiness checks with the
+  aggregate validation job after removing the Node.js 20 CI job.
+- Updated the locked Vite development dependency to `6.4.6` to address
+  GHSA-p4f5-76q4-ffq7.
+- Added a runtime and TypeScript support policy; CI now requires Node.js 22, 24,
+  and 26, Chromium/Firefox/WebKit worker checks, and installed-consumer
+  TypeScript checks for 5.9.2, 6.0.3, and latest stable.
+- Imported tagged `0.9.1-rc.2`, advanced the 0.9.1 default, and retired RC.1
+  after verifying its snapshot is preserved in the published validator tag.
+- Prepared validator `0.15.0-rc.3`, core `0.14.0-rc.3`, and compare `0.2.0-rc.3`
+  with exact dependency pins for a later `next` release.
 - Imported the immutable specification snapshot `0.9.1-rc.1`, made it the
   configured default for format `0.9.1`, and retired the branch-only draft.1
   selector from current package support.

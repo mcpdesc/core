@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest';
 import {
   projectEffectiveProtocolView,
   resolveMcpDescriptionComponentReferences,
-  V0_9_1_RC_1_SPECIFICATION,
+  V0_9_1_RC_2_SPECIFICATION,
   type JsonObject,
 } from '../src/index.js';
 
@@ -21,7 +21,7 @@ const reusableComponents = JSON.parse(
 const rc1ReusableComponents = JSON.parse(
   readFileSync(
     new URL(
-      '../../validator/test/snapshots/0.9.1-rc.1/fixtures/expected-valid/reusable-components.json',
+      '../../validator/test/snapshots/0.9.1-rc.2/fixtures/expected-valid/reusable-components.json',
       import.meta.url,
     ),
     'utf8',
@@ -47,10 +47,10 @@ function expectDiagnostic(
 }
 
 describe('resolveMcpDescriptionComponentReferences', () => {
-  it('resolves RC.1 component references with terminal provenance', () => {
+  it('resolves RC.2 component references with terminal provenance', () => {
     const result = resolveMcpDescriptionComponentReferences(
       rc1ReusableComponents,
-      { selector: V0_9_1_RC_1_SPECIFICATION },
+      { selector: V0_9_1_RC_2_SPECIFICATION },
     );
 
     expect(result.ok).toBe(true);

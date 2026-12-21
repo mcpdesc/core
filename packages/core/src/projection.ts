@@ -24,7 +24,7 @@ import type {
 } from './model.js';
 import {
   selectCoreSpecification,
-  V0_9_1_RC_1_SPECIFICATION,
+  V0_9_1_RC_2_SPECIFICATION,
   V0_9_SPECIFICATION,
   V0_9_RC_3_SPECIFICATION,
   type CoreSelectorOptions,
@@ -211,7 +211,7 @@ function withoutScope<T extends ProtocolScopedDeclaration>(declaration: T): T {
   return result;
 }
 
-function projectDeclaration(
+export function projectDeclaration(
   declaration: ProtocolScopedDeclaration,
   parentScope: readonly string[],
   protocolVersion: SupportedProtocolVersion,
@@ -237,7 +237,7 @@ function projectDeclaration(
     if (projectedElicitations.length > 0) {
       projected.elicitations = projectedElicitations;
     } else if (
-      specification === V0_9_1_RC_1_SPECIFICATION &&
+      specification === V0_9_1_RC_2_SPECIFICATION &&
       elicitations.length === 0
     ) {
       projected.elicitations = [];
@@ -283,7 +283,7 @@ function projectDocument(
     if (projected.length > 0) {
       result[collection] = projected;
     } else if (
-      specification === V0_9_1_RC_1_SPECIFICATION &&
+      specification === V0_9_1_RC_2_SPECIFICATION &&
       (primitiveCollections as readonly string[]).includes(collection) &&
       Object.hasOwn(document, collection)
     ) {
@@ -401,7 +401,7 @@ export function projectEffectiveProtocolView(
         operationDiagnostic(
           specification === V0_9_SPECIFICATION ||
             specification === V0_9_RC_3_SPECIFICATION ||
-            specification === V0_9_1_RC_1_SPECIFICATION
+            specification === V0_9_1_RC_2_SPECIFICATION
             ? 'projection-protocol-version-not-declared'
             : 'projection-version-not-declared',
           `MCP protocol revision ${JSON.stringify(options.protocolVersion)} is absent from root protocolVersions`,
@@ -416,7 +416,7 @@ export function projectEffectiveProtocolView(
   if (
     specification === V0_9_SPECIFICATION ||
     specification === V0_9_RC_3_SPECIFICATION ||
-    specification === V0_9_1_RC_1_SPECIFICATION
+    specification === V0_9_1_RC_2_SPECIFICATION
   ) {
     pruneUnusedComponents(value);
   }
@@ -452,7 +452,7 @@ export type McpNativeKind = keyof typeof nativeKinds;
 export interface ProjectMcpNativeValueOptions extends CoreSelectorOptions<
   | typeof V0_9_SPECIFICATION
   | typeof V0_9_RC_3_SPECIFICATION
-  | typeof V0_9_1_RC_1_SPECIFICATION
+  | typeof V0_9_1_RC_2_SPECIFICATION
 > {
   readonly protocolVersion: SupportedProtocolVersion;
   readonly kind: McpNativeKind;
@@ -530,7 +530,7 @@ export function projectMcpNativeValue(
   if (
     selection.specification !== V0_9_SPECIFICATION &&
     selection.specification !== V0_9_RC_3_SPECIFICATION &&
-    selection.specification !== V0_9_1_RC_1_SPECIFICATION
+    selection.specification !== V0_9_1_RC_2_SPECIFICATION
   ) {
     return {
       ok: false,
@@ -586,23 +586,6 @@ export function projectMcpNativeValue(
   if (!resolved.ok) return resolved;
   const diagnostics = uniqueDiagnostics(view.diagnostics, resolved.diagnostics);
   const { collection, identity } = nativeKinds[options.kind];
-  if (
-    selector === V0_9_1_RC_1_SPECIFICATION &&
-    options.identifier === undefined &&
-    !Object.hasOwn(resolved.value, collection)
-  ) {
-    return {
-      ok: false,
-      diagnostics: [
-        ...diagnostics,
-        failure(
-          'projection-list-undeclared',
-          `The ${collection} list is not declared in the MCP Description document`,
-          [collection],
-        ),
-      ],
-    };
-  }
   const declarations = (resolved.value[collection] ?? []) as JsonObject[];
   const selected = declarations
     .map((declaration, index) => ({ declaration, index }))
@@ -649,7 +632,7 @@ export function projectMcpNativeValue(
   const projectedDocument = { ...resolved.value };
   if (
     values.length > 0 ||
-    (selector === V0_9_1_RC_1_SPECIFICATION &&
+    (selector === V0_9_1_RC_2_SPECIFICATION &&
       Object.hasOwn(resolved.value, collection))
   ) {
     projectedDocument[collection] = values;
