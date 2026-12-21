@@ -6,6 +6,8 @@
 
 Prepared for `next`; publication is pending.
 
+- **Breaking:** limit supported Node.js lines to 22, 24, and 26 and document
+  TypeScript 5.9.2 as the minimum consumer compiler.
 - Adopted `0.9.1-rc.2`, retired RC.1, and pinned core `0.14.0-rc.3`.
 - Report unclassified `elicitation-presence-changed` records for matching
   primitive declarations when their omitted, empty, or populated state changes.

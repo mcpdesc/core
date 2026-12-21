@@ -283,7 +283,7 @@ function checkRequiredChecks(commit) {
     fail('could not query required GitHub checks with gh');
   }
 
-  for (const name of ['validate', 'validator-node-20']) {
+  for (const name of ['validate']) {
     const checks = response.check_runs.filter((check) => check.name === name);
     if (
       checks.length === 0 ||

@@ -2,7 +2,7 @@
 
 [![npm](https://img.shields.io/npm/v/@mcpdesc/core.svg)](https://www.npmjs.com/package/@mcpdesc/core)
 [![mcpdesc: 0.9](https://img.shields.io/badge/mcpdesc-0.9-blue.svg)](https://mcpdesc.org)
-[![Node.js: >=22](https://img.shields.io/badge/Node.js-%3E%3D22-brightgreen.svg)](https://nodejs.org/)
+[![Node.js: 22, 24, 26](https://img.shields.io/badge/Node.js-22%20%7C%2024%20%7C%2026-brightgreen.svg)](https://nodejs.org/)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](https://github.com/mcpdesc/core/blob/main/LICENSE)
 
 Read, write, and transform [MCP Description](https://mcpdesc.org) documents.
@@ -25,8 +25,10 @@ for format `0.9.1` and targets the `next` channel; it is not yet published.
 Every operation validates its input and output with
 [`@mcpdesc/validator`](https://www.npmjs.com/package/@mcpdesc/validator), never
 mutates its arguments, and performs no file or network access. It runs in
-Node.js 22+ and in browser bundles, including strict Content Security Policy
-pages.
+Node.js 22, 24, and 26 and in browser bundles, including strict Content Security
+Policy pages. TypeScript consumers require 5.9.2 or newer. See the
+[support policy](https://github.com/mcpdesc/core/blob/main/docs/support-policy.md)
+for browser coverage and version details.
 
 ## Install
 

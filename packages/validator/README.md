@@ -2,7 +2,7 @@
 
 [![npm](https://img.shields.io/npm/v/@mcpdesc/validator.svg)](https://www.npmjs.com/package/@mcpdesc/validator)
 [![mcpdesc: 0.9](https://img.shields.io/badge/mcpdesc-0.9-blue.svg)](https://mcpdesc.org)
-[![Node.js: >=20](https://img.shields.io/badge/Node.js-%3E%3D20-brightgreen.svg)](https://nodejs.org/)
+[![Node.js: 22, 24, 26](https://img.shields.io/badge/Node.js-22%20%7C%2024%20%7C%2026-brightgreen.svg)](https://nodejs.org/)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](https://github.com/mcpdesc/core/blob/main/LICENSE)
 
 Validate [MCP Description](https://mcpdesc.org) documents. Tested for MCP
@@ -19,10 +19,13 @@ The validator:
   conformance;
 - returns deterministic errors and warnings, each with a path into the
   document; and
-- runs synchronously and offline in Node.js 20+ and browsers, including pages
+- runs synchronously and offline in Node.js 22, 24, and 26 and in browsers, including pages
   with a strict Content Security Policy.
 
 It validates description documents, not live MCP servers or protocol messages.
+TypeScript consumers require 5.9.2 or newer. See the
+[support policy](https://github.com/mcpdesc/core/blob/main/docs/support-policy.md)
+for browser coverage and version details.
 
 ## Install
 

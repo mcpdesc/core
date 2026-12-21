@@ -104,17 +104,21 @@ input-schema changes beyond the CLI's current coverage.
 
 ## Runtime and provenance
 
-Apache-2.0. Node.js 22+ and modern browsers via the same ESM export; bundle it
-for browser use. Run comparison inside a Web Worker and terminate the worker to
-cancel. There is no network, telemetry, runtime code generation, or document
-logging at comparison time. Validation and normalization traverse and copy
-documents; there is no fixed library size limit. Consumers should cap input
-sizes, set a worker timeout, and render all text as untrusted data.
+Apache-2.0. Node.js 22, 24, and 26 and browser engines via the same ESM export;
+bundle it for browser use. TypeScript consumers require 5.9.2 or newer. See the
+[support policy](https://github.com/mcpdesc/core/blob/main/docs/support-policy.md)
+for browser coverage and version details. Run comparison inside a Web Worker and
+terminate the worker to cancel. There is no network, telemetry, runtime code
+generation, or document logging at comparison time. Validation and normalization
+traverse and copy documents; there is no fixed library size limit. Consumers
+should cap input sizes, set a worker timeout, and render all text as untrusted
+data.
 
 The worker bundle includes core and its offline validator snapshots. To repeat
-the Chromium check from the workspace root, install Chromium with
-`npx playwright-core install chromium` or set `CHROMIUM_PATH` to an existing
-executable, then run `npm run test:browser --workspace @mcpdesc/compare`.
+the Chromium, Firefox, or WebKit check from the workspace root, install that
+engine with `npx playwright-core install <engine>`, then run
+`MCPDESC_BROWSER=<engine> npm run test:browser --workspace @mcpdesc/compare`.
+The default engine is Chromium; `CHROMIUM_PATH` can select an existing binary.
 
 This package includes code and built-in rules derived from Cisco Open
 `mcptoolkit-contract` commit `60952763809fbbfd1dfff996d0d8ab17bd944dc9`,

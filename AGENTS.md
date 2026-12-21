@@ -93,8 +93,8 @@ npm run check
 ```
 
 Validator changes must preserve the default, browser, and standalone entry
-points, Node.js 20 support, deterministic diagnostics, offline behavior, and
-strict-CSP checks. See `packages/validator/AGENTS.md` for package-specific
+points, the Node.js support policy, deterministic diagnostics, offline behavior,
+and strict-CSP checks. See `packages/validator/AGENTS.md` for package-specific
 rules. Projection changes must validate their source and result and include
 focused tests for protocol scopes, omission, input immutability, and browser
 bundling.

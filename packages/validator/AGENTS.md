@@ -10,7 +10,7 @@ schemas remain in `mcpdesc/mcpdesc-specification`.
 
 - Preserve the public `.`, `./browser`, and `./standalone` entry points.
 - Keep `./browser` and `./standalone` behavior-identical and strict-CSP safe.
-- Keep Node.js 20 support even when repository-level tooling uses newer Node.js.
+- Follow the Node.js support policy in `docs/support-policy.md`.
 - Diagnostics are deterministic and contain `code`, `severity`, `message`,
   and root-relative `path`. RC.3 adds `rule` and structured diagnostic
   metadata; the retained 0.8 selectors keep their four-field output.

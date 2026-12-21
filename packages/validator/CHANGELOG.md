@@ -13,6 +13,8 @@ dates for prepared releases are provisional.
 
 Prepared for `next`; publication is pending.
 
+- **Breaking:** require Node.js 22, 24, or 26; Node.js 20 is no longer
+	supported. TypeScript consumers require 5.9.2 or newer.
 - Imported the tagged `0.9.1-rc.2` snapshot and made it the `0.9.1` default.
 	Its schema SHA-256 is `ad622318e49b3b01969f7a5ee4464a8de446b354fe38448be0dbff635f1c19d3`.
 - Retired `0.9.1-rc.1` from current APIs and packages; use

@@ -88,11 +88,11 @@ details.
 
 ## Compatibility
 
-| Package                                                  | Supported selectors                                                                                                                                                                           | Runtime     |
-| -------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
-| `@mcpdesc/validator` `0.15.0-rc.3` (prepared for `next`) | Published: `0.8.0-rev.20261021` (default for `0.8.0`), `0.8.0` (deprecated), `0.9.0` (default for `0.9.0`), and `0.9.0-rc.3` (deprecated). Candidate: `0.9.1-rc.2` (default for `0.9.1`)      | Node.js 20+ |
-| `@mcpdesc/core` `0.14.0-rc.3` (prepared for `next`)      | Published selectors above, plus candidate `0.9.1-rc.2` for projection, merge, selection, component resolution, native projection, and 0.9.0-to-0.9.1 conversion; pins validator `0.15.0-rc.3` | Node.js 22+ |
-| `@mcpdesc/compare` `0.2.0-rc.3` (prepared for `next`)    | `0.9.0`, `0.8.0-rev.20261021`, and candidate `0.9.1-rc.2` (default for `0.9.1`); pins core `0.14.0-rc.3`                                                                                      | Node.js 22+ |
+| Package                                                  | Supported selectors                                                                                                                                                                           | Runtime            |
+| -------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------ |
+| `@mcpdesc/validator` `0.15.0-rc.3` (prepared for `next`) | Published: `0.8.0-rev.20261021` (default for `0.8.0`), `0.8.0` (deprecated), `0.9.0` (default for `0.9.0`), and `0.9.0-rc.3` (deprecated). Candidate: `0.9.1-rc.2` (default for `0.9.1`)      | Node.js 22, 24, 26 |
+| `@mcpdesc/core` `0.14.0-rc.3` (prepared for `next`)      | Published selectors above, plus candidate `0.9.1-rc.2` for projection, merge, selection, component resolution, native projection, and 0.9.0-to-0.9.1 conversion; pins validator `0.15.0-rc.3` | Node.js 22, 24, 26 |
+| `@mcpdesc/compare` `0.2.0-rc.3` (prepared for `next`)    | `0.9.0`, `0.8.0-rev.20261021`, and candidate `0.9.1-rc.2` (default for `0.9.1`); pins core `0.14.0-rc.3`                                                                                      | Node.js 22, 24, 26 |
 
 The RC.3 package versions are prepared but not yet published. For the retired
 `0.9.1-rc.1` selector, use validator `0.15.0-rc.2`, core `0.14.0-rc.2`, or
@@ -117,6 +117,7 @@ Recognized same-format `$schema` identities follow the configured default; use
 - [`@mcpdesc/compare` README](packages/compare/README.md) and
   [changelog](packages/compare/CHANGELOG.md)
 - [Validator terminology](docs/validator-terminology.md)
+- [Runtime and TypeScript support policy](docs/support-policy.md)
 - [MCP Description specification](https://github.com/mcpdesc/mcpdesc-specification)
 
 ## Contributing and maintaining

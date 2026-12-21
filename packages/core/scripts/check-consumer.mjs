@@ -11,13 +11,16 @@ const packageRoot = fileURLToPath(new URL('..', import.meta.url));
 const validatorRoot = fileURLToPath(
   new URL('../../validator', import.meta.url),
 );
+const compareRoot = fileURLToPath(new URL('../../compare', import.meta.url));
 const repositoryRoot = fileURLToPath(new URL('../../..', import.meta.url));
-const tsc = path.join(
-  repositoryRoot,
-  'node_modules',
-  '.bin',
-  process.platform === 'win32' ? 'tsc.cmd' : 'tsc',
-);
+const tsc =
+  process.env.MCPDESC_TSC ??
+  path.join(
+    repositoryRoot,
+    'node_modules',
+    '.bin',
+    process.platform === 'win32' ? 'tsc.cmd' : 'tsc',
+  );
 const consumerRoot = mkdtempSync(path.join(tmpdir(), 'mcpdesc-core-consumer-'));
 
 function parsePackResult(output, packageName) {
@@ -47,6 +50,13 @@ try {
     '@mcpdesc/validator',
   );
   const validatorTarball = path.join(consumerRoot, validatorPack.filename);
+  const comparePackOutput = execFileSync(
+    npm,
+    ['pack', '--json', '--ignore-scripts', '--pack-destination', consumerRoot],
+    { cwd: compareRoot, encoding: 'utf8' },
+  );
+  const comparePack = parsePackResult(comparePackOutput, '@mcpdesc/compare');
+  const compareTarball = path.join(consumerRoot, comparePack.filename);
 
   writeFileSync(
     path.join(consumerRoot, 'package.json'),
@@ -61,6 +71,7 @@ try {
       '--no-fund',
       validatorTarball,
       tarball,
+      compareTarball,
     ],
     { cwd: consumerRoot, stdio: 'pipe' },
   );
@@ -342,6 +353,10 @@ try {
   writeFileSync(
     path.join(consumerRoot, 'consumer.ts'),
     `
+      import { validateMcpDescription, type McpDescriptionValidationResult } from '@mcpdesc/validator';
+      import { validateMcpDescription as validateBrowser } from '@mcpdesc/validator/browser';
+      import { validateMcpDescription as validateStandalone } from '@mcpdesc/validator/standalone';
+      import { compareDescriptions, classifyChanges, type ComparisonInput, type ClassificationResult } from '@mcpdesc/compare';
       import {
         parseMcpDescriptionSource,
         serializeMcpDescription,
@@ -372,6 +387,18 @@ try {
         type ProjectMcpNativeValueOptions,
       } from '@mcpdesc/core';
 
+      const validation: McpDescriptionValidationResult = validateMcpDescription({});
+      validateBrowser({});
+      validateStandalone({});
+      const comparisonInput: ComparisonInput = { document: {} };
+      const comparison = compareDescriptions({ from: comparisonInput, to: comparisonInput });
+      comparison.then((result) => {
+        if (result.ok) {
+          const classification: ClassificationResult = classifyChanges({ diff: result.diff });
+          void classification;
+        }
+      });
+      void validation;
       const parsed = parseMcpDescriptionSource('{"mcpdesc":"0.8.0"}');
       const documentOrder: SerializeMcpDescriptionOptions = {
         format: 'yaml',
@@ -462,21 +489,26 @@ try {
       );
     `,
   );
-  execFileSync(
-    tsc,
-    [
-      '--noEmit',
-      '--strict',
-      '--module',
-      'NodeNext',
-      '--moduleResolution',
-      'NodeNext',
-      '--target',
-      'ES2023',
-      'consumer.ts',
-    ],
-    { cwd: consumerRoot, stdio: 'pipe' },
-  );
+  for (const [module, resolution] of [
+    ['NodeNext', 'NodeNext'],
+    ['ESNext', 'Bundler'],
+  ]) {
+    execFileSync(
+      tsc,
+      [
+        '--noEmit',
+        '--strict',
+        '--module',
+        module,
+        '--moduleResolution',
+        resolution,
+        '--target',
+        'ES2023',
+        'consumer.ts',
+      ],
+      { cwd: consumerRoot, stdio: 'pipe' },
+    );
+  }
 
   const installed = JSON.parse(
     readFileSync(
@@ -500,9 +532,20 @@ try {
       `Expected installed validator ${validatorPack.version}, found ${installedValidator.version}`,
     );
   }
+  const installedCompare = JSON.parse(
+    readFileSync(
+      path.join(consumerRoot, 'node_modules/@mcpdesc/compare/package.json'),
+      'utf8',
+    ),
+  );
+  if (installedCompare.version !== comparePack.version) {
+    throw new Error(
+      `Expected installed compare ${comparePack.version}, found ${installedCompare.version}`,
+    );
+  }
 
   console.log(
-    `Consumer smoke test passed for @mcpdesc/core@${installed.version} with @mcpdesc/validator@${installedValidator.version}.`,
+    `Consumer smoke test passed for core ${installed.version}, validator ${installedValidator.version}, and compare ${installedCompare.version}.`,
   );
 } finally {
   rmSync(consumerRoot, { force: true, recursive: true });

@@ -29,6 +29,8 @@ repository.
 
 ## 2. Integrate initial consumers
 
+- [x] Define a Node.js lifecycle, browser-engine, and TypeScript support policy
+      and require corresponding CI checks across the three packages.
 - [x] Integrate shared MCP Description operations into the `mcpcontract` CLI
       behind its existing parsing and file I/O boundaries.
 - [x] Exercise the public packages in both Node.js and browser consumers through
