@@ -359,6 +359,10 @@ revision differently fail with `conflicting-protocol-view`, and differing root
 metadata fails with `conflicting-unscoped-metadata`. Merged declarations are
 returned in a canonical order, not input order.
 
+Observation context, including authorization and capture time, is external to
+the document. Callers must establish compatible contexts before merging; merging
+observations does not establish a complete broader server surface.
+
 For 0.9.1, omitted elicitations are unknown while `elicitations: []` asserts
 none. Merge and `areMcpDescriptionDocumentsSemanticallyEquivalent` distinguish
 the two; incompatible same-version views conflict.
@@ -379,6 +383,11 @@ const subset = selectMcpDescriptionDeclarations(document, {
 Declarations are identified by tool and prompt `name`, resource `uri`, and
 resource template `uriTemplate`. Every protocol-scoped variant of a selected
 declaration is kept; unselected and empty collections are omitted.
+
+The primitive-list completeness assertion introduced in 0.9.1 also applies to a
+selected list in its applicable context. A filtered subset does not by itself
+establish completeness for the original server surface; review and communicate
+the subset's intended context.
 
 ### Resolve component references
 
@@ -469,9 +478,12 @@ This adjacent-version profile validates the source with stable 0.9.0, updates
 selector defaults to the configured 0.9.1 selector, currently `0.9.1-rc.2`. It
 preserves all source values, including present and omitted root primitive lists;
 it does not fill omitted lists or determine whether a present list is complete.
-Review list completeness in the intended context before converting, because
-present non-empty lists assert completeness in 0.9.1. The source remains
-unchanged and the result includes an RFC 6902 patch.
+In 0.9.1, a present list, including an empty list, asserts completeness for the
+described surface and applicable protocol versions. For an observation, that
+surface is limited to its authorization context and capture time, not other
+contexts or later server state. Review the intended context and list assertions
+before converting. The source remains unchanged and the result includes an RFC
+6902 patch.
 
 ```ts
 import { convertMcpDescriptionVersion } from '@mcpdesc/core';

@@ -4,6 +4,9 @@ All notable changes to `@mcpdesc/core` are documented in this file.
 
 ## [Unreleased]
 
+- Clarified contextual completeness for conversion, filtered selections, and
+  merging observations.
+
 ## [0.14.0-rc.3] - 2026-12-20
 
 Prepared for `next`; publication is pending.

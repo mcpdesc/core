@@ -51,6 +51,9 @@ if (result.ok) {
   `omitted`, `empty`, and `populated`. These states are not compatibility
   judgments, and changes within populated lists are not compared. No record is
   inferred when a root list is unknown.
+- When comparing observations, differences may reflect authorization context or
+  capture time rather than server drift. The documents do not establish that the
+  observation contexts are comparable.
 - This is a **described-surface comparison**, not a complete document or JSON
   Schema diff. It starts from the CLI's tool, resource, resource template,
   prompt, server-info, and capability comparisons and adds tool annotations. It

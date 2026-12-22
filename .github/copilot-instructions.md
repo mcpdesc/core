@@ -32,6 +32,14 @@
 ## Constraints
 
 - Never duplicate validator semantic rules in core operations.
+- The root primitive-list completeness assertion introduced in 0.9.1 means a
+  present list, including an empty list, is complete for its described surface
+  and applicable protocol versions; omission makes no list assertion. An
+  observation describes its authorization context and capture time, not other
+  contexts or later server state. Observed lists require a completed,
+  sufficiently consistent listing, including all pages, or another reliable
+  source. Context is external to the document and must be considered when
+  merging or comparing.
 - Resolve unpinned documents only through configured format defaults, never by
   sorting selectors. Drafts are never defaults; the `0.9.0` default is frozen to
   stable `0.9.0`, while the `0.9.1` default advances through approved RC

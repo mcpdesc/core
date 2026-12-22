@@ -12,6 +12,8 @@ scripts, and release infrastructure.
 
 ## Unreleased
 
+- Clarified agent guidance on contextual primitive-list completeness and
+  observations.
 - Aligned all publishing workflows and release readiness checks with the
   aggregate validation job after removing the Node.js 20 CI job.
 - Updated the locked Vite development dependency to `6.4.6` to address

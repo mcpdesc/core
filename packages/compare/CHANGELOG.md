@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Clarified that differences between observations may reflect their contexts or
+  capture times rather than server drift.
+
 ## 0.2.0-rc.3 (2026-12-20)
 
 Prepared for `next`; publication is pending.
