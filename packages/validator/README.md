@@ -39,6 +39,8 @@ Upgrading from 0.12.x? See the
 [0.13.0 migration guide](https://github.com/mcpdesc/core/blob/main/packages/validator/MIGRATING-0.13.md).
 Upgrading from 0.13.x? See the
 [0.14.0 migration guide](https://github.com/mcpdesc/core/blob/main/packages/validator/MIGRATING-0.14.md).
+Upgrading from 0.14.x? See the
+[0.15.0 migration guide](https://github.com/mcpdesc/core/blob/main/packages/validator/MIGRATING-0.15.md).
 
 ## Quick start
 
