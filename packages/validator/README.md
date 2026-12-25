@@ -6,10 +6,9 @@
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](https://github.com/mcpdesc/core/blob/main/LICENSE)
 
 Validate [MCP Description](https://mcpdesc.org) documents. Tested for MCP
-Description v0.8 and stable v0.9.0. This branch prepares validator
-`0.15.0-rc.3` for the `next` channel, including support for the tagged
-`0.9.1-rc.2` snapshot as the default for format `0.9.1`. The candidate is not
-yet published; `$schema` remains optional for 0.9.1 documents.
+Description v0.8 and stable v0.9.0 and v0.9.1. Validator `0.15.0` imports the
+tagged stable `0.9.1` snapshot as the default for format `0.9.1`. `$schema`
+remains optional for 0.9.1 documents.
 
 The validator:
 
@@ -33,13 +32,15 @@ for browser coverage and version details.
 npm install @mcpdesc/validator
 ```
 
-After publication, install the package candidate explicitly with
-`npm install @mcpdesc/validator@0.15.0-rc.3`.
+Install this release explicitly with
+`npm install @mcpdesc/validator@0.15.0`.
 
 Upgrading from 0.12.x? See the
 [0.13.0 migration guide](https://github.com/mcpdesc/core/blob/main/packages/validator/MIGRATING-0.13.md).
 Upgrading from 0.13.x? See the
 [0.14.0 migration guide](https://github.com/mcpdesc/core/blob/main/packages/validator/MIGRATING-0.14.md).
+Upgrading from 0.14.x? See the
+[0.15.0 migration guide](https://github.com/mcpdesc/core/blob/main/packages/validator/MIGRATING-0.15.md).
 
 ## Quick start
 
@@ -143,7 +144,8 @@ uses the default selector chosen for it.
 | `0.8.0`              | Deprecated, pin only     | Original 0.8.0 rules.                    |
 | `0.9.0`              | Default for `0.9.0`      | Stable MCP Description 0.9.0 rules.      |
 | `0.9.0-rc.3`         | Deprecated, pin only    | MCP Description 0.9 Release Candidate 3. |
-| `0.9.1-rc.2`         | Default for `0.9.1`     | Tagged MCP Description 0.9.1 RC.2 rules. |
+| `0.9.1`              | Default for `0.9.1`     | Stable MCP Description 0.9.1 rules.     |
+| `0.9.1-rc.2`         | Deprecated, pin only    | MCP Description 0.9.1 RC.2 rules.       |
 
 Pin a selector when results must stay identical across upgrades, for example in
 CI:

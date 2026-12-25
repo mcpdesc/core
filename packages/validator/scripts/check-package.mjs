@@ -54,6 +54,7 @@ const expected = [
   'LICENSE',
   'MIGRATING-0.13.md',
   'MIGRATING-0.14.md',
+  'MIGRATING-0.15.md',
   'MODIFICATIONS.md',
   'NOTICE',
   'ORIGIN.md',

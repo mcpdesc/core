@@ -24,6 +24,7 @@ import type {
 } from './model.js';
 import {
   selectCoreSpecification,
+  V0_9_1_SPECIFICATION,
   V0_9_1_RC_2_SPECIFICATION,
   V0_9_SPECIFICATION,
   V0_9_RC_3_SPECIFICATION,
@@ -237,7 +238,8 @@ export function projectDeclaration(
     if (projectedElicitations.length > 0) {
       projected.elicitations = projectedElicitations;
     } else if (
-      specification === V0_9_1_RC_2_SPECIFICATION &&
+      (specification === V0_9_1_SPECIFICATION ||
+        specification === V0_9_1_RC_2_SPECIFICATION) &&
       elicitations.length === 0
     ) {
       projected.elicitations = [];
@@ -283,7 +285,8 @@ function projectDocument(
     if (projected.length > 0) {
       result[collection] = projected;
     } else if (
-      specification === V0_9_1_RC_2_SPECIFICATION &&
+      (specification === V0_9_1_SPECIFICATION ||
+        specification === V0_9_1_RC_2_SPECIFICATION) &&
       (primitiveCollections as readonly string[]).includes(collection) &&
       Object.hasOwn(document, collection)
     ) {
@@ -401,6 +404,7 @@ export function projectEffectiveProtocolView(
         operationDiagnostic(
           specification === V0_9_SPECIFICATION ||
             specification === V0_9_RC_3_SPECIFICATION ||
+            specification === V0_9_1_SPECIFICATION ||
             specification === V0_9_1_RC_2_SPECIFICATION
             ? 'projection-protocol-version-not-declared'
             : 'projection-version-not-declared',
@@ -416,6 +420,7 @@ export function projectEffectiveProtocolView(
   if (
     specification === V0_9_SPECIFICATION ||
     specification === V0_9_RC_3_SPECIFICATION ||
+    specification === V0_9_1_SPECIFICATION ||
     specification === V0_9_1_RC_2_SPECIFICATION
   ) {
     pruneUnusedComponents(value);
@@ -530,6 +535,7 @@ export function projectMcpNativeValue(
   if (
     selection.specification !== V0_9_SPECIFICATION &&
     selection.specification !== V0_9_RC_3_SPECIFICATION &&
+    selection.specification !== V0_9_1_SPECIFICATION &&
     selection.specification !== V0_9_1_RC_2_SPECIFICATION
   ) {
     return {
@@ -632,7 +638,8 @@ export function projectMcpNativeValue(
   const projectedDocument = { ...resolved.value };
   if (
     values.length > 0 ||
-    (selector === V0_9_1_RC_2_SPECIFICATION &&
+    ((selector === V0_9_1_SPECIFICATION ||
+      selector === V0_9_1_RC_2_SPECIFICATION) &&
       Object.hasOwn(resolved.value, collection))
   ) {
     projectedDocument[collection] = values;

@@ -20,10 +20,7 @@ claiming support. When a line reaches end of life, remove it in a subsequent
 package release after maintainer review, with migration guidance. Do not infer
 support solely from a version number or an untested future release.
 
-Node.js 20 is no longer supported by the prepared packages. Consumers that
-cannot upgrade may use the earlier validator `0.15.0-rc.2` release, which
-declared Node.js 20 support and uses the older `0.9.1-rc.1` selector; Node.js 20
-itself no longer receives upstream security fixes.
+Node.js 20 is no longer supported by the prepared packages.
 
 ## Browsers
 

@@ -8,6 +8,8 @@ import {
   V0_9_SPECIFICATION,
   V0_9_RC_3_SCHEMA_URI,
   V0_9_RC_3_SPECIFICATION,
+  V0_9_1_SCHEMA_URI,
+  V0_9_1_SPECIFICATION,
   V0_9_1_RC_2_SCHEMA_URI,
   V0_9_1_RC_2_SPECIFICATION,
   deprecatedCoreSpecifications,
@@ -73,6 +75,16 @@ const supportBySpecification = {
     conversionFrom08: 'supported',
     conversionFrom09To091: 'unsupported: operation does not apply',
   },
+  '0.9.1': {
+    componentResolution: 'supported',
+    merge: 'supported',
+    migrationFrom07: 'unsupported: operation does not apply',
+    nativeProjection: 'supported',
+    projection: 'supported',
+    selection: 'supported',
+    conversionFrom08: 'unsupported: operation does not apply',
+    conversionFrom09To091: 'supported',
+  },
   '0.9.1-rc.2': {
     componentResolution: 'supported',
     merge: 'supported',
@@ -93,6 +105,7 @@ const schemaBySpecification = {
   '0.8.0-rev.20261021': V0_8_SCHEMA_URI,
   '0.9.0': V0_9_SCHEMA_URI,
   '0.9.0-rc.3': V0_9_RC_3_SCHEMA_URI,
+  '0.9.1': V0_9_1_SCHEMA_URI,
   '0.9.1-rc.2': V0_9_1_RC_2_SCHEMA_URI,
 } as const satisfies Record<SupportedCoreSpecification, string>;
 
@@ -115,7 +128,9 @@ function documentFor(specification: SupportedCoreSpecification) {
   const isV09 =
     specification === V0_9_SPECIFICATION ||
     specification === V0_9_RC_3_SPECIFICATION;
-  const isV091 = specification === V0_9_1_RC_2_SPECIFICATION;
+  const isV091 =
+    specification === V0_9_1_SPECIFICATION ||
+    specification === V0_9_1_RC_2_SPECIFICATION;
   return {
     $schema: schemaBySpecification[specification],
     mcpdesc: isV091 ? '0.9.1' : isV09 ? '0.9.0' : '0.8.0',
@@ -138,11 +153,13 @@ describe('selector-sensitive operation support', () => {
       V0_8_REV_20261021_SPECIFICATION,
       V0_9_SPECIFICATION,
       V0_9_RC_3_SPECIFICATION,
+      V0_9_1_SPECIFICATION,
       V0_9_1_RC_2_SPECIFICATION,
     ]);
     expect(deprecatedCoreSpecifications).toEqual([
       V0_8_SPECIFICATION,
       V0_9_RC_3_SPECIFICATION,
+      V0_9_1_RC_2_SPECIFICATION,
     ]);
     expect(Object.isFrozen(deprecatedCoreSpecifications)).toBe(true);
   });

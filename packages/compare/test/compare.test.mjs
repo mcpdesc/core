@@ -20,16 +20,16 @@ const fixture = JSON.parse(
 const compare = (from, to) =>
   compareDescriptions({ from: { document: from }, to: { document: to } });
 
-test('defaults 0.9.1 to RC.2 and compares descriptions without schema pins', async () => {
+test('defaults 0.9.1 to stable and compares descriptions without schema pins', async () => {
   const document = {
     mcpdesc: '0.9.1',
-    info: { name: 'rc2-test', version: '1.0.0' },
+    info: { name: 'stable-test', version: '1.0.0' },
     protocolVersions: ['2025-11-25'],
     tools: [],
   };
   const changed = structuredClone(document);
   changed.tools.push({ name: 'added', inputSchema: { type: 'object' } });
-  const selector = '0.9.1-rc.2';
+  const selector = '0.9.1';
   assert.ok(supportedSelectors.includes(selector));
   const result = await compareDescriptions({
     from: { document, selector },
@@ -58,7 +58,7 @@ test('defaults 0.9.1 to RC.2 and compares descriptions without schema pins', asy
   assert.equal(retired.diagnostics[0].code, 'unsupported-selector');
   const withSchema = {
     ...document,
-    $schema: 'https://mcpdesc.org/schema/mcp-description/0.9.1-rc.2.json',
+    $schema: 'https://mcpdesc.org/schema/mcp-description/0.9.1.json',
   };
   const schemaResult = await compare(withSchema, document);
   assert.equal(schemaResult.ok, true, JSON.stringify(schemaResult.diagnostics));
@@ -74,10 +74,10 @@ test('defaults 0.9.1 to RC.2 and compares descriptions without schema pins', asy
   );
 });
 
-test('preserves unknown versus known primitive lists for RC.2 comparisons', async () => {
+test('preserves unknown versus known primitive lists for 0.9.1 comparisons', async () => {
   const document = {
     mcpdesc: '0.9.1',
-    info: { name: 'rc2-test', version: '1.0.0' },
+    info: { name: 'stable-test', version: '1.0.0' },
     protocolVersions: ['2025-11-25'],
   };
   const known = {
@@ -87,13 +87,13 @@ test('preserves unknown versus known primitive lists for RC.2 comparisons', asyn
     resources: [],
     resourceTemplates: [],
   };
-  const selector = '0.9.1-rc.2';
-  const compareRc2 = (from, to) =>
+  const selector = '0.9.1';
+  const compare091 = (from, to) =>
     compareDescriptions({
       from: { document: from, selector },
       to: { document: to, selector },
     });
-  const result = await compareRc2(document, known);
+  const result = await compare091(document, known);
   assert.equal(result.ok, true, JSON.stringify(result.diagnostics));
   assert.deepEqual(
     result.diff.changes
@@ -122,7 +122,7 @@ test('preserves unknown versus known primitive lists for RC.2 comparisons', asyn
     ),
   );
   assert.deepEqual(result.diff.metadata.new.capabilities, ['tools']);
-  const reverse = await compareRc2(known, document);
+  const reverse = await compare091(known, document);
   assert.ok(
     reverse.diff.changes.some(
       ({ changeType, from, to }) =>
@@ -131,7 +131,7 @@ test('preserves unknown versus known primitive lists for RC.2 comparisons', asyn
         to === false,
     ),
   );
-  assert.deepEqual(result, await compareRc2(document, known));
+  assert.deepEqual(result, await compare091(document, known));
 
   const stable = { ...document, mcpdesc: '0.9.0' };
   const crossFormat = await compareDescriptions({

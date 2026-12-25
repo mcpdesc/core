@@ -9,10 +9,10 @@ JavaScript and TypeScript libraries for working with
 [MCP Description](https://mcpdesc.org) documents: machine-readable descriptions
 of an MCP server's tools, resources, prompts, transports, and capabilities.
 
-Tested for stable MCP Description v0.9.0 and v0.8, with candidate support for
-the tagged 0.9.1-rc.2 snapshot. Format 0.9.1 documents use RC.2 by default and
-do not need to specify `$schema`. All three libraries run offline in Node.js and
-in browser bundles, including pages with a strict Content Security Policy.
+Tested for stable MCP Description v0.9.1, v0.9.0, and v0.8. Format 0.9.1
+documents use the frozen stable `0.9.1` selector by default and do not need to
+specify `$schema`. All three libraries run offline in Node.js and in browser
+bundles, including pages with a strict Content Security Policy.
 
 ## Which package do I need?
 
@@ -39,7 +39,7 @@ import { projectEffectiveProtocolView } from '@mcpdesc/core';
 import { validateMcpDescription } from '@mcpdesc/validator';
 
 const parsed = parseMcpDescriptionSource(`
-mcpdesc: 0.9.0
+mcpdesc: 0.9.1
 info:
   name: weather
   version: 1.0.0
@@ -81,18 +81,18 @@ Several independent version numbers appear in these libraries:
 For formats with a configured default, both packages select it from the
 document's `mcpdesc` value, so documents benefit from validator corrections when
 you upgrade. `0.9.0` documents default to the frozen stable `0.9.0` selector.
-The deprecated `0.9.0-rc.3` selector remains available for exact pins. This
-branch defaults `0.9.1` documents to `0.9.1-rc.2`; `$schema` is optional for
-that format. See the [terminology guide](docs/validator-terminology.md) for
-details.
+The deprecated `0.9.0-rc.3` and `0.9.1-rc.2` selectors remain available for
+exact pins. Stable `0.9.1` is the configured default for format `0.9.1`, and
+`$schema` is optional for that format. See the
+[terminology guide](docs/validator-terminology.md) for details.
 
 ## Compatibility
 
-| Package                                                  | Supported selectors                                                                                                                                                                           | Runtime            |
-| -------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------ |
-| `@mcpdesc/validator` `0.15.0-rc.3` (prepared for `next`) | Published: `0.8.0-rev.20261021` (default for `0.8.0`), `0.8.0` (deprecated), `0.9.0` (default for `0.9.0`), and `0.9.0-rc.3` (deprecated). Candidate: `0.9.1-rc.2` (default for `0.9.1`)      | Node.js 22, 24, 26 |
-| `@mcpdesc/core` `0.14.0-rc.3` (prepared for `next`)      | Published selectors above, plus candidate `0.9.1-rc.2` for projection, merge, selection, component resolution, native projection, and 0.9.0-to-0.9.1 conversion; pins validator `0.15.0-rc.3` | Node.js 22, 24, 26 |
-| `@mcpdesc/compare` `0.2.0-rc.3` (prepared for `next`)    | `0.9.0`, `0.8.0-rev.20261021`, and candidate `0.9.1-rc.2` (default for `0.9.1`); pins core `0.14.0-rc.3`                                                                                      | Node.js 22, 24, 26 |
+| Package                       | Supported selectors                                                                                                                                                                          | Runtime            |
+| ----------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------ |
+| `@mcpdesc/validator` `0.15.0` | Active: `0.8.0-rev.20261021` (default for `0.8.0`), `0.9.0` (default for `0.9.0`), and `0.9.1` (default for `0.9.1`). Deprecated exact pins include `0.8.0`, `0.9.0-rc.3`, and `0.9.1-rc.2`. | Node.js 22, 24, 26 |
+| `@mcpdesc/core` `0.14.0`      | Stable selectors above for projection, merge, selection, component resolution, native projection, and 0.9.0-to-0.9.1 conversion; pins validator `0.15.0`                                     | Node.js 22, 24, 26 |
+| `@mcpdesc/compare` `0.2.0`    | `0.9.0`, `0.8.0-rev.20261021`, and stable `0.9.1` (default for `0.9.1`); pins core `0.14.0`                                                                                                  | Node.js 22, 24, 26 |
 
 The RC.3 package versions are prepared but not yet published. For the retired
 `0.9.1-rc.1` selector, use validator `0.15.0-rc.2`, core `0.14.0-rc.2`, or

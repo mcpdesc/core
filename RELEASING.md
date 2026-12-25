@@ -34,6 +34,7 @@ From the repository root:
 
 ```bash
 npm ci
+npm run test
 npm run check
 npm pack --workspace @mcpdesc/core --dry-run
 npm pack --workspace @mcpdesc/validator --dry-run

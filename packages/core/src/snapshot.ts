@@ -17,6 +17,9 @@ export const V0_9_SCHEMA_URI =
 export const V0_9_RC_3_SPECIFICATION = '0.9.0-rc.3' as const;
 export const V0_9_RC_3_SCHEMA_URI =
   'https://mcpdesc.org/schema/mcp-description/0.9.0-rc.3.json' as const;
+export const V0_9_1_SPECIFICATION = '0.9.1' as const;
+export const V0_9_1_SCHEMA_URI =
+  'https://mcpdesc.org/schema/mcp-description/0.9.1.json' as const;
 export const V0_9_1_RC_2_SPECIFICATION = '0.9.1-rc.2' as const;
 export const V0_9_1_RC_2_SCHEMA_URI =
   'https://mcpdesc.org/schema/mcp-description/0.9.1-rc.2.json' as const;
@@ -26,16 +29,19 @@ export type SupportedCoreSpecification =
   | typeof V0_8_REV_20261021_SPECIFICATION
   | typeof V0_9_SPECIFICATION
   | typeof V0_9_RC_3_SPECIFICATION
+  | typeof V0_9_1_SPECIFICATION
   | typeof V0_9_1_RC_2_SPECIFICATION;
 
 export const deprecatedCoreSpecifications = Object.freeze([
   V0_8_SPECIFICATION,
   V0_9_RC_3_SPECIFICATION,
+  V0_9_1_RC_2_SPECIFICATION,
 ] as const);
 
 const v0_8Provenance = specificationProvenance[V0_8_SPECIFICATION];
 const v0_9Provenance = specificationProvenance[V0_9_SPECIFICATION];
 const v0_9Rc3Provenance = specificationProvenance[V0_9_RC_3_SPECIFICATION];
+const v0_9_1Provenance = specificationProvenance[V0_9_1_SPECIFICATION];
 const v0_9_1Rc2Provenance = specificationProvenance[V0_9_1_RC_2_SPECIFICATION];
 
 export const v0_8Snapshot = Object.freeze({
@@ -62,6 +68,14 @@ export const v0_9Snapshot = Object.freeze({
   protocolVersions: supportedProtocolVersions,
 });
 
+export const v0_9_1Snapshot = Object.freeze({
+  specification: V0_9_1_SPECIFICATION,
+  schemaUri: V0_9_1_SCHEMA_URI,
+  snapshotTag: v0_9_1Provenance.snapshotTag,
+  schemaSha256: v0_9_1Provenance.schemaSha256,
+  protocolVersions: supportedProtocolVersions,
+});
+
 export const v0_9_1Rc2Snapshot = Object.freeze({
   specification: V0_9_1_RC_2_SPECIFICATION,
   schemaUri: V0_9_1_RC_2_SCHEMA_URI,
@@ -78,6 +92,7 @@ export function isSupportedCoreSpecification(
     specification === V0_8_REV_20261021_SPECIFICATION ||
     specification === V0_9_SPECIFICATION ||
     specification === V0_9_RC_3_SPECIFICATION ||
+    specification === V0_9_1_SPECIFICATION ||
     specification === V0_9_1_RC_2_SPECIFICATION
   );
 }

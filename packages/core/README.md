@@ -6,10 +6,9 @@
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](https://github.com/mcpdesc/core/blob/main/LICENSE)
 
 Read, write, and transform [MCP Description](https://mcpdesc.org) documents.
-Supported selectors are `0.8.0-rev.20261021`, `0.8.0`, stable `0.9.0`, and
-`0.9.1-rc.2`. `0.9.0-rc.3` remains available as a deprecated selector for
-reproducibility. The prepared `0.14.0-rc.3` candidate supports RC.2 by default
-for format `0.9.1` and targets the `next` channel; it is not yet published.
+Supported selectors are `0.8.0-rev.20261021`, `0.8.0`, stable `0.9.0`, stable
+`0.9.1`, and deprecated exact pins including `0.9.0-rc.3` and `0.9.1-rc.2`. Core
+`0.14.0` uses stable `0.9.1` by default for format `0.9.1`.
 
 `@mcpdesc/core` provides pure functions to:
 
@@ -36,8 +35,7 @@ for browser coverage and version details.
 npm install @mcpdesc/core
 ```
 
-After publication, install the package candidate explicitly with
-`npm install @mcpdesc/core@0.14.0-rc.3`.
+Install this release explicitly with `npm install @mcpdesc/core@0.14.0`.
 
 `@mcpdesc/validator` is installed as a dependency.
 
@@ -94,9 +92,10 @@ fall back to `message` for unknown kinds or diagnostics without detail.
 A selector names one exact set of validation rules. Normally you omit the
 `selector` option: each operation uses the validator's default selector for the
 document's `mcpdesc` format version, currently `0.8.0-rev.20261021` for `0.8.0`
-documents, stable `0.9.0` for `0.9.0` documents, and `0.9.1-rc.2` for `0.9.1`
-documents. The 0.9.0 default is frozen; pin `0.9.0-rc.3` only when reproducing
-RC.3 results. RC.2 is the configured 0.9.1 default and `$schema` is optional.
+documents, stable `0.9.0` for `0.9.0` documents, and stable `0.9.1` for `0.9.1`
+documents. The 0.9.0 and 0.9.1 defaults are frozen; deprecated release-candidate
+pins remain available for exact reproduction, and `$schema` is optional for
+0.9.1 documents.
 
 Pass `selector` to pin exact rules, for example in CI that must produce
 identical results across upgrades:
@@ -111,24 +110,30 @@ projectEffectiveProtocolView(document, {
 The older `specification` option remains a deprecated alias for `selector`.
 Passing both with different values fails with `conflicting-selector-options`.
 
-| Operation                          | `0.8.0-rev.20261021` (default) | `0.8.0` (deprecated) | `0.9.0` (default) | `0.9.0-rc.3` (deprecated) | `0.9.1-rc.2` (default) |
-| ---------------------------------- | ------------------------------ | -------------------- | ----------------- | ------------------------- | ---------------------- |
-| Effective Protocol View projection | Supported                      | Supported            | Supported         | Supported                 | Supported              |
-| Effective Protocol View merge      | Supported                      | Supported            | Supported         | Supported                 | Supported              |
-| Declaration selection              | Supported                      | Supported            | Supported         | Supported                 | Supported              |
-| Component reference resolution     | Supported                      | Supported            | Supported         | Supported                 | Supported              |
-| Migration from 0.7.0               | Supported                      | Supported            | Not supported     | Not supported             | Not supported          |
-| Native MCP value projection        | Not supported                  | Not supported        | Supported         | Supported                 | Supported              |
-| Conversion from 0.8.0              | Not supported                  | Not supported        | Supported         | Supported                 | Not supported          |
-| Conversion from 0.9.0 to 0.9.1     | Not supported                  | Not supported        | Not supported     | Not supported             | Supported              |
+| Operation | `0.8.0-rev.20261021` (default) | `0.8.0` (deprecated) | `0.9.0`
+(default) | `0.9.0-rc.3` (deprecated) | `0.9.1` (default) | `0.9.1-rc.2`
 
-The original `0.8.0` and `0.9.0-rc.3` selectors remain supported but deprecated
-and are listed in `deprecatedCoreSpecifications`. Retired selectors are not
-supported by current packages; use their historical package releases to
-reproduce earlier behavior. Unpinned 0.9.0 documents use stable `0.9.0`; 0.9.1
-documents use RC.2 by default. To reproduce retired `0.9.1-rc.1` behavior, use
-core `0.14.0-rc.2`. There is no direct 0.8.0-to-0.9.1 conversion; convert 0.8.0
-to 0.9.0 first.
+| (deprecated)                  |                        | ---------------------------------- |
+| ----------------------------- | ---------------------- | ---------------------------------- |
+| -------------------------     | ---------------------- |                                    | Effective Protocol View        |
+| projection                    | Supported              | Supported                          | Supported                      | Supported            | Supported        |     |
+| Effective Protocol View merge | Supported              | Supported                          | Supported                      | Supported            |
+| Supported                     |                        | Declaration selection              | Supported                      | Supported            | Supported        |
+| Supported                     | Supported              |                                    | Component reference resolution | Supported            | Supported        |
+| Supported                     | Supported              | Supported                          |                                | Migration from 0.7.0 | Supported        |
+| Supported                     | Not supported          | Not supported                      | Not supported                  |                      | Native MCP value |
+| projection                    | Not supported          | Not supported                      | Supported                      | Supported            | Supported        |
+| Conversion from 0.8.0         | Not supported          | Not supported                      | Supported                      | Supported            |
+| Not supported                 |                        | Conversion from 0.9.0 to 0.9.1     | Not supported                  | Not                  |
+| supported                     | Not supported          | Not supported                      | Supported                      |
+
+The original `0.8.0`, `0.9.0-rc.3`, and `0.9.1-rc.2` selectors remain supported
+but deprecated and are listed in `deprecatedCoreSpecifications`. Retired
+selectors are not supported by current packages; use their historical package
+releases to reproduce earlier behavior. Unpinned 0.9.0 documents use stable
+`0.9.0`; 0.9.1 documents use stable `0.9.1` by default. To reproduce retired
+`0.9.1-rc.1` behavior, use core `0.14.0-rc.2`. There is no direct 0.8.0-to-0.9.1
+conversion; convert 0.8.0 to 0.9.0 first.
 
 Unsupported selectors fail with an `unsupported-specification` diagnostic. A
 document whose selector cannot be determined, such as an unknown `mcpdesc`
@@ -359,6 +364,10 @@ revision differently fail with `conflicting-protocol-view`, and differing root
 metadata fails with `conflicting-unscoped-metadata`. Merged declarations are
 returned in a canonical order, not input order.
 
+Observation context, including authorization and capture time, is external to
+the document. Callers must establish compatible contexts before merging; merging
+observations does not establish a complete broader server surface.
+
 For 0.9.1, omitted elicitations are unknown while `elicitations: []` asserts
 none. Merge and `areMcpDescriptionDocumentsSemanticallyEquivalent` distinguish
 the two; incompatible same-version views conflict.
@@ -379,6 +388,11 @@ const subset = selectMcpDescriptionDeclarations(document, {
 Declarations are identified by tool and prompt `name`, resource `uri`, and
 resource template `uriTemplate`. Every protocol-scoped variant of a selected
 declaration is kept; unselected and empty collections are omitted.
+
+The primitive-list completeness assertion introduced in 0.9.1 also applies to a
+selected list in its applicable context. A filtered subset does not by itself
+establish completeness for the original server surface; review and communicate
+the subset's intended context.
 
 ### Resolve component references
 
@@ -469,9 +483,12 @@ This adjacent-version profile validates the source with stable 0.9.0, updates
 selector defaults to the configured 0.9.1 selector, currently `0.9.1-rc.2`. It
 preserves all source values, including present and omitted root primitive lists;
 it does not fill omitted lists or determine whether a present list is complete.
-Review list completeness in the intended context before converting, because
-present non-empty lists assert completeness in 0.9.1. The source remains
-unchanged and the result includes an RFC 6902 patch.
+In 0.9.1, a present list, including an empty list, asserts completeness for the
+described surface and applicable protocol versions. For an observation, that
+surface is limited to its authorization context and capture time, not other
+contexts or later server state. Review the intended context and list assertions
+before converting. The source remains unchanged and the result includes an RFC
+6902 patch.
 
 ```ts
 import { convertMcpDescriptionVersion } from '@mcpdesc/core';
