@@ -12,6 +12,7 @@ import {
   serializeMcpDescription,
   V0_8_SCHEMA_URI,
   V0_9_SCHEMA_URI,
+  V0_9_1_SCHEMA_URI,
   V0_9_1_RC_2_SCHEMA_URI,
   V0_9_1_RC_2_SPECIFICATION,
   V0_9_SPECIFICATION,
@@ -173,10 +174,10 @@ describe('convert MCP Description 0.9.0 to 0.9.1', () => {
     expect(source).toEqual(original);
     if (!converted.ok) return;
     expect(converted.value.mcpdesc).toBe('0.9.1');
-    expect(converted.value.$schema).toBe(V0_9_1_RC_2_SCHEMA_URI);
+    expect(converted.value.$schema).toBe(V0_9_1_SCHEMA_URI);
     expect(converted.patch).toEqual([
       { op: 'replace', path: '/mcpdesc', value: '0.9.1' },
-      { op: 'replace', path: '/$schema', value: V0_9_1_RC_2_SCHEMA_URI },
+      { op: 'replace', path: '/$schema', value: V0_9_1_SCHEMA_URI },
     ]);
     for (const collection of [
       'tools',

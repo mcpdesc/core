@@ -12,6 +12,11 @@ scripts, and release infrastructure.
 
 ## Unreleased
 
+- Imported the official tagged `0.9.1` specification snapshot, made it the
+  frozen default and latest selector for format `0.9.1`, and deprecated
+  `0.9.1-rc.2` as an exact-pin selector. Prepared the stable validator `0.15.0`,
+  core `0.14.0`, and compare `0.2.0` package releases.
+
 - Clarified agent guidance on contextual primitive-list completeness and
   observations.
 - Aligned all publishing workflows and release readiness checks with the

@@ -21,7 +21,7 @@ const reusableComponents = JSON.parse(
 const rc1ReusableComponents = JSON.parse(
   readFileSync(
     new URL(
-      '../../validator/test/snapshots/0.9.1-rc.2/fixtures/expected-valid/reusable-components.json',
+      '../../validator/test/snapshots/0.9.1/fixtures/expected-valid/reusable-components.json',
       import.meta.url,
     ),
     'utf8',

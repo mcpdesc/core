@@ -24,8 +24,8 @@ if (result.ok) {
 ## Selection and coverage
 
 - Supports format `0.8.0` with selector `0.8.0-rev.20261021`, stable `0.9.0`
-  with selector `0.9.0`, and `0.9.1` with selector `0.9.1-rc.2` by default.
-  `$schema` is optional for 0.9.1 documents. `supportedSelectors` and
+  with selector `0.9.0`, and `0.9.1` with selector `0.9.1` by default. `$schema`
+  is optional for 0.9.1 documents. `supportedSelectors` and
   `supportedProtocolVersions` expose the supported sets. The pinned core
   validator checks whether a protocol is valid for each document. Choose a view
   explicitly on each multi-version input; a single declared view needs no flag.

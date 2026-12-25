@@ -15,6 +15,7 @@ import type {
 import { projectDeclaration } from './projection.js';
 import {
   selectCoreSpecification,
+  V0_9_1_SPECIFICATION,
   V0_9_1_RC_2_SPECIFICATION,
   V0_9_SPECIFICATION,
   V0_9_RC_3_SPECIFICATION,
@@ -120,7 +121,10 @@ function mergeCanonicalString(
   specification: string,
   declarationCollection?: string,
 ): string {
-  if (specification !== V0_9_1_RC_2_SPECIFICATION || !isRecord(value)) {
+  if (
+    specification !== V0_9_1_SPECIFICATION &&
+    specification !== V0_9_1_RC_2_SPECIFICATION
+  ) {
     return semanticCanonicalString(value);
   }
   const normalized = structuredClone(value) as MutableObject;
@@ -234,6 +238,7 @@ function projectUnchecked(
         return scope.includes(protocolVersion);
       })
       .map((declaration) =>
+        specification === V0_9_1_SPECIFICATION ||
         specification === V0_9_1_RC_2_SPECIFICATION
           ? projectDeclaration(
               declaration,
@@ -247,7 +252,8 @@ function projectUnchecked(
     if (projected.length > 0) {
       result[collection] = projected;
     } else if (
-      specification === V0_9_1_RC_2_SPECIFICATION &&
+      (specification === V0_9_1_SPECIFICATION ||
+        specification === V0_9_1_RC_2_SPECIFICATION) &&
       (primitiveCollections as readonly string[]).includes(collection) &&
       Object.hasOwn(document, collection)
     ) {
@@ -619,6 +625,7 @@ export function mergeEffectiveProtocolViews(
   const mergeComponents =
     specification === V0_9_SPECIFICATION ||
     specification === V0_9_RC_3_SPECIFICATION ||
+    specification === V0_9_1_SPECIFICATION ||
     specification === V0_9_1_RC_2_SPECIFICATION;
   const firstView = views.values().next().value;
   if (firstView === undefined) {
@@ -676,7 +683,10 @@ export function mergeEffectiveProtocolViews(
     mergedComponents = componentMerge.components;
   }
 
-  if (specification === V0_9_1_RC_2_SPECIFICATION) {
+  if (
+    specification === V0_9_1_SPECIFICATION ||
+    specification === V0_9_1_RC_2_SPECIFICATION
+  ) {
     for (const collection of primitiveCollections) {
       const assertions = [...collectionViews.values()].map((view) =>
         Object.hasOwn(view, collection),
@@ -709,7 +719,8 @@ export function mergeEffectiveProtocolViews(
     if (merged.length > 0) {
       value[collection] = merged as JsonValue;
     } else if (
-      specification === V0_9_1_RC_2_SPECIFICATION &&
+      (specification === V0_9_1_SPECIFICATION ||
+        specification === V0_9_1_RC_2_SPECIFICATION) &&
       (primitiveCollections as readonly string[]).includes(collection) &&
       [...collectionViews.values()].every((view) =>
         Object.hasOwn(view, collection),

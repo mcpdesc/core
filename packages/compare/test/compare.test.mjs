@@ -20,10 +20,10 @@ const fixture = JSON.parse(
 const compare = (from, to) =>
   compareDescriptions({ from: { document: from }, to: { document: to } });
 
-test('defaults 0.9.1 to RC.2 and compares descriptions without schema pins', async () => {
+test('defaults 0.9.1 to stable and compares descriptions without schema pins', async () => {
   const document = {
     mcpdesc: '0.9.1',
-    info: { name: 'rc2-test', version: '1.0.0' },
+    info: { name: 'stable-test', version: '1.0.0' },
     protocolVersions: ['2025-11-25'],
     tools: [],
   };

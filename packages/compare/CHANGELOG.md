@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Adopted stable `0.9.1` as the default selector for format `0.9.1` and pinned
+  core `0.14.0`.
+
 - Clarified that differences between observations may reflect their contexts or
   capture times rather than server drift.
 

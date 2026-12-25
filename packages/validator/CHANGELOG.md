@@ -9,6 +9,11 @@ dates for prepared releases are provisional.
 
 ## [Unreleased]
 
+- Imported the official tagged `0.9.1` snapshot and made it the frozen default
+  for format `0.9.1`. Deprecated `0.9.1-rc.2` as an exact-pin selector. Schema
+  SHA-256 is `2cc96aa41575f907d9b881b5e7a913b6a4804082ac798a5689f3b3ba0fedd272`.
+
+
 ## [0.15.0-rc.3] - 2026-12-20
 
 Prepared for `next`; publication is pending.

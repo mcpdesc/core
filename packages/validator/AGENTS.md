@@ -52,10 +52,9 @@ schemas remain in `mcpdesc/mcpdesc-specification`.
   format default. `mcpdesc` alone does not identify a unique selector; a format
   version without a default fails explicitly. Never choose a selector by
   ordering or downgrade to an earlier format version.
-- Draft selectors are never defaults. The `0.9.0` default is frozen to stable
-  `0.9.0`; the `0.9.1` default follows approved RC intakes, currently
-  `0.9.1-rc.2`, until it is frozen to stable `0.9.1`. Advance it explicitly in
-  configuration at each intake; never choose the newest selector at runtime.
+- Draft selectors are never defaults. The `0.9.0` and `0.9.1` defaults are frozen
+  to stable `0.9.0` and `0.9.1`. Advance approved selector configuration explicitly;
+  never choose the newest selector at runtime.
   Explicit caller pins remain immutable.
   Honor each default's `schemaPins` setting when resolving a declared `$schema`.
 

@@ -42,6 +42,7 @@ test('exports the active validator API', () => {
   assert.equal(typeof resolveMcpDescriptionComponentReferences, 'function');
   assert.deepEqual(supportedSpecifications, expectedSupportedSpecifications);
   assert.deepEqual(supportedSpecifications, [
+    '0.9.1',
     '0.9.1-rc.2',
     '0.9.0',
     '0.9.0-rc.3',
@@ -49,11 +50,11 @@ test('exports the active validator API', () => {
     '0.8.0-rev.20261021'
   ]);
   assert.deepEqual(deprecatedSpecifications, expectedDeprecatedSpecifications);
-  assert.deepEqual(deprecatedSpecifications, ['0.9.0-rc.3', '0.8.0']);
+  assert.deepEqual(deprecatedSpecifications, ['0.9.1-rc.2', '0.9.0-rc.3', '0.8.0']);
   assert.deepEqual(defaultSpecifications, {
     '0.8.0': { selector: '0.8.0-rev.20261021', schemaPins: false },
     '0.9.0': { selector: '0.9.0', schemaPins: false },
-    '0.9.1': { selector: '0.9.1-rc.2', schemaPins: false }
+    '0.9.1': { selector: '0.9.1', schemaPins: false }
   });
   assert.deepEqual(supportedProtocolVersions, [
     '2024-11-05',
@@ -90,17 +91,17 @@ test('rejects retired selector pins while defaulting 0.9.0 documents to stable',
   }
 });
 
-test('defaults 0.9.1 documents to RC.2 without requiring a schema identity', () => {
+test('defaults 0.9.1 documents to stable 0.9.1 without requiring a schema identity', () => {
   const document = fixture(
     'expected-valid',
     'optional-schema-omitted.json',
-    '0.9.1-rc.2',
+    '0.9.1',
   );
   assert.equal(Object.hasOwn(document, '$schema'), false);
 
   const result = validateMcpDescription(document);
   assert.equal(result.valid, true);
-  assert.equal(result.selector, '0.9.1-rc.2');
+  assert.equal(result.selector, '0.9.1');
   assert.equal(result.defaulted, true);
 
   const pinned = validateMcpDescription(document, { selector: '0.9.1-rc.2' });

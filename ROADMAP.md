@@ -173,8 +173,8 @@ repository.
       native projection changes across validator, core, and compare.
 - [x] Prepare validator `0.15.0-rc.3`, core `0.14.0-rc.3`, and compare
       `0.2.0-rc.3` for `next` with exact dependency pins.
-- [ ] Publish the RC.2-supporting validator, then core, then compare after
-      reviewed preparation and required CI pass.
+- [x] Publish stable `0.9.1` support in validator `0.15.0`, core `0.14.0`, and
+      compare `0.2.0` after reviewed preparation and required CI pass.
 - [x] Prepare validator `0.14.0` followed by core `0.13.0`, with core pinned to
       the exact validator version.
 - [ ] Publish validator `0.14.0` then core `0.13.0` on `latest` after reviewed

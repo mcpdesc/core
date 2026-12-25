@@ -4,6 +4,10 @@ All notable changes to `@mcpdesc/core` are documented in this file.
 
 ## [Unreleased]
 
+- Adopted stable `0.9.1` across supported core operations and pinned validator
+  `0.15.0`. Kept `0.9.1-rc.2` as a deprecated exact-pin selector and made stable
+  `0.9.1` the default for format `0.9.1`.
+
 - Clarified contextual completeness for conversion, filtered selections, and
   merging observations.
 

@@ -83,6 +83,22 @@
       "sha256": "dff519052cf2f022e21a69eaf90e76efc63a665214f866ddf12b806bcd20d4d9"
     },
     {
+      "path": "src/snapshots/0.9.1/base.js",
+      "sha256": "c104765e6f0b78841048c5f67ee1b9fd9b23f46894ef9e66cbf50d1cfc4bf768"
+    },
+    {
+      "path": "src/snapshots/0.9.1/index.js",
+      "sha256": "5243a9a63566553775f4aa2a76cdace23639f6ab8348c6ba6aa14b8b030abe2e"
+    },
+    {
+      "path": "src/snapshots/0.9.1/schema.json",
+      "sha256": "2cc96aa41575f907d9b881b5e7a913b6a4804082ac798a5689f3b3ba0fedd272"
+    },
+    {
+      "path": "src/snapshots/0.9.1/semantic.js",
+      "sha256": "739cdc6b4aa82b0c65fc2b4d2d5c61d4b156f7ba566dd0c6abfb1d3e406056f7"
+    },
+    {
       "path": "test/snapshots/0.8.0-rev.20261021/README.md",
       "sha256": "bf902b4fa9955ea342a88dbf0d16f2560228e303551f4c3a4d50bf8d5ab0c098"
     },
@@ -5536,6 +5552,1766 @@
     },
     {
       "path": "test/snapshots/0.9.1-rc.2/view-fixtures/view-tool-schema-keywords-2025-11-25.json",
+      "sha256": "a99301bc540eb0b14210a73a0abfb10a474d49072a9299cfda7e88a987087026"
+    },
+    {
+      "path": "test/snapshots/0.9.1/README.md",
+      "sha256": "a363a306cf6f129813e724066ba29076cb4f2a551540ff67e2814475ce725f0c"
+    },
+    {
+      "path": "test/snapshots/0.9.1/conversion/0.8.0-to-0.9.0.json",
+      "sha256": "1fc912d07b16bdd5a25090c1d612b86ebd75b7eb1abdda1e386287ec01525a69"
+    },
+    {
+      "path": "test/snapshots/0.9.1/conversion/0.9.0-to-0.9.1.json",
+      "sha256": "de6b294b8590578437cdff9e692d67ad746cad8f3f8aaba830834ce889a3a69d"
+    },
+    {
+      "path": "test/snapshots/0.9.1/conversion/README.md",
+      "sha256": "892ae58cdb368b0bd8e09aae4341a26fc68b03385ab9581408c7cd6dc1caca21"
+    },
+    {
+      "path": "test/snapshots/0.9.1/conversion/fixtures/completion-result-extra-field.json",
+      "sha256": "8eba6ea74df1bf40a04999667401e780428c81826c66c7219801fcb370a35e14"
+    },
+    {
+      "path": "test/snapshots/0.9.1/conversion/fixtures/documents/completion-result-extra-field.json",
+      "sha256": "04c79c5502f82f556aa3d06eac911dc83a9f0df295260216d4a43308d80bb67f"
+    },
+    {
+      "path": "test/snapshots/0.9.1/conversion/fixtures/documents/experimental-requirement-conflict.json",
+      "sha256": "c9dddc3508c8bd5b2ba67017ecfbdef2732d370f6961a4ea0284a59b743e037d"
+    },
+    {
+      "path": "test/snapshots/0.9.1/conversion/fixtures/documents/fractional-numbers.json",
+      "sha256": "e9d1dfcfecfc02855e7247fb1026a02450708c535bae25e1787b782d8d5404b4"
+    },
+    {
+      "path": "test/snapshots/0.9.1/conversion/fixtures/documents/malformed-uri-template.json",
+      "sha256": "cbcaec1d16f1b73af9c6f314c6c45024bf259212bf0dc663441637e18f1013c2"
+    },
+    {
+      "path": "test/snapshots/0.9.1/conversion/fixtures/documents/relative-resource-uri.json",
+      "sha256": "a8a5cb64601bf124e07466ac4f943bd7c4f61871b24e87454322f990ad88b52b"
+    },
+    {
+      "path": "test/snapshots/0.9.1/conversion/fixtures/fix-move-requirement-conflict.json",
+      "sha256": "edc418089efe9dc021eb721898b7e84572ada5126bfbf58a3baf670036917976"
+    },
+    {
+      "path": "test/snapshots/0.9.1/conversion/fixtures/fix-move-requirement-to-experimental.json",
+      "sha256": "098e58d73180004f567c954469904e0b51568d02acefa07154323359aa9e59a5"
+    },
+    {
+      "path": "test/snapshots/0.9.1/conversion/fixtures/fix-remove-annotation-properties.json",
+      "sha256": "09bf996ba0fb1fde06ceb68beffa178f549a9917c6df6d70d47f4f21ac97875d"
+    },
+    {
+      "path": "test/snapshots/0.9.1/conversion/fixtures/fix-remove-completion-field.json",
+      "sha256": "1fa0181247ac9408c48efb729ae15cd717b4f2c0bcbe3098638f37135c423d60"
+    },
+    {
+      "path": "test/snapshots/0.9.1/conversion/fixtures/fix-without-blocker.json",
+      "sha256": "fcc674e5b98ac71380dbdafb3cf463b99a626bcdbe253c2c716d6b894bf9802d"
+    },
+    {
+      "path": "test/snapshots/0.9.1/conversion/fixtures/fractional-numbers.json",
+      "sha256": "66934e091ce67d4769d595366942a72f3caf3159648488f5c577535b6fcf1101"
+    },
+    {
+      "path": "test/snapshots/0.9.1/conversion/fixtures/malformed-uri-template.json",
+      "sha256": "f96bc4f471135202f64a58050ed4346c2c3f83cce5e7d7ff01327618cf3ddf0f"
+    },
+    {
+      "path": "test/snapshots/0.9.1/conversion/fixtures/path-undefined.json",
+      "sha256": "3938edecbedea59d0c96a81d4125ca3228ceb98d2bcea3b91aab008e7a52bc74"
+    },
+    {
+      "path": "test/snapshots/0.9.1/conversion/fixtures/relative-resource-uri.json",
+      "sha256": "ba55706d6e68440ecb7f304dfdca1e0e4d8e580d427e8b7cc05fc56c88e93419"
+    },
+    {
+      "path": "test/snapshots/0.9.1/conversion/fixtures/released-example-client-requirements.json",
+      "sha256": "9f8f20945286c19fcadaf40a8e3c19dbccf6dd3720fe619248eefda43d0e61cf"
+    },
+    {
+      "path": "test/snapshots/0.9.1/conversion/fixtures/released-example-full-featured.json",
+      "sha256": "e9558382f13c214a0b347aa87b6f6a68ab9f72fdf132a1feff84646c45361fe7"
+    },
+    {
+      "path": "test/snapshots/0.9.1/conversion/fixtures/released-example-http-server.json",
+      "sha256": "c6f9284cb3353de91c8839e867031d9c1b7bcd3097f8bf395d1201a0137194e3"
+    },
+    {
+      "path": "test/snapshots/0.9.1/conversion/fixtures/released-example-minimal.json",
+      "sha256": "2c35744277d87ce3f1175b0780baba7a5c276974b6f88181ff460c04db35497b"
+    },
+    {
+      "path": "test/snapshots/0.9.1/conversion/fixtures/released-example-multi-transport.json",
+      "sha256": "b1d1b04126e4d102b45727792117b4b3cc460a7a4aab59e2ce28bd806b1f03d1"
+    },
+    {
+      "path": "test/snapshots/0.9.1/conversion/fixtures/released-example-multi-version.json",
+      "sha256": "252a3f358ef7545226aba2e8b3e9d737161ac27d0f78a88403ade6046afa7dcf"
+    },
+    {
+      "path": "test/snapshots/0.9.1/conversion/fixtures/released-example-reusable-components.json",
+      "sha256": "351f49a311d98f57590cf7902cd8c5ddc63472bf119f40bf2d04e944098921d3"
+    },
+    {
+      "path": "test/snapshots/0.9.1/conversion/fixtures/released-example-stdio-server.json",
+      "sha256": "f3919468b73754904d6162288b2a1cc44a41f8bb1cca20947bb685cb22fae5ec"
+    },
+    {
+      "path": "test/snapshots/0.9.1/conversion/fixtures/released-valid-client-capability-requirements.json",
+      "sha256": "ebdab699228fe51884c188cee6f35ff5de3c253ac0e4d885b170df082eb83f7c"
+    },
+    {
+      "path": "test/snapshots/0.9.1/conversion/fixtures/released-valid-custom-tool-schema-keywords.json",
+      "sha256": "d9845f1df21518acdd41e10f50163beaa5e8ab2c16aff4de4d4f6e375e736ed0"
+    },
+    {
+      "path": "test/snapshots/0.9.1/conversion/fixtures/released-valid-distinct-tool-and-resource-annotations.json",
+      "sha256": "263239493c3173ceb770e131d2ff0f921e4a7d2003565c495664a26714de2339"
+    },
+    {
+      "path": "test/snapshots/0.9.1/conversion/fixtures/released-valid-elicitation-declarations.json",
+      "sha256": "9e4444d681d52c11dde84a8af9db25e987ad1d932717c7927592136015b78dfd"
+    },
+    {
+      "path": "test/snapshots/0.9.1/conversion/fixtures/released-valid-integrated-draft2-features.json",
+      "sha256": "50c8876d41933d5b298766d43519053dde9dceb401db6368784d2941c3954cb2"
+    },
+    {
+      "path": "test/snapshots/0.9.1/conversion/fixtures/released-valid-meta-literal-values.json",
+      "sha256": "c89a5bd600f519491f6974e211fb050f0c4f96773d4e17ba82b2da6db21c8ef1"
+    },
+    {
+      "path": "test/snapshots/0.9.1/conversion/fixtures/released-valid-minimal-zero-primitives.json",
+      "sha256": "12867a3dfcec4978fa7915f10eec7742942da646bd192fa854d36733ef889b58"
+    },
+    {
+      "path": "test/snapshots/0.9.1/conversion/fixtures/released-valid-named-completion-examples.json",
+      "sha256": "e5386869e26723459b6f1289c424e1dd83fb9a9e8ecf86ef50929ba1697e5b94"
+    },
+    {
+      "path": "test/snapshots/0.9.1/conversion/fixtures/released-valid-named-prompt-examples.json",
+      "sha256": "67b13e304dad22ecf99e4852643c6ee381946c3bb8f08532cfe43fd7294c749e"
+    },
+    {
+      "path": "test/snapshots/0.9.1/conversion/fixtures/released-valid-named-resource-examples.json",
+      "sha256": "9800f978aa5c9fca33a822d8090809741636f53287d7ed5a46c536981dc7f5b9"
+    },
+    {
+      "path": "test/snapshots/0.9.1/conversion/fixtures/released-valid-named-tool-examples.json",
+      "sha256": "c06af355b72a01dcd3aa41116e37ced515a58794b40a08ab2e00cbbc889ccb00"
+    },
+    {
+      "path": "test/snapshots/0.9.1/conversion/fixtures/released-valid-named-tool-interaction-examples.json",
+      "sha256": "b0c5ab183d7a79b21e3acfae7b741b1a16d49c1a21eb3ee0e0108b2acf0f52ff"
+    },
+    {
+      "path": "test/snapshots/0.9.1/conversion/fixtures/released-valid-object-level-specification-extensions.json",
+      "sha256": "95a1d31d3c9caccae5e10611d72a203a3abf4aa760a06c1c90e1321a224a896e"
+    },
+    {
+      "path": "test/snapshots/0.9.1/conversion/fixtures/released-valid-protocol-coverage-and-tool-schemas.json",
+      "sha256": "3d38942a4e3e659ea5190173847824b7571342ad90fd706b9cf71b6806676092"
+    },
+    {
+      "path": "test/snapshots/0.9.1/conversion/fixtures/released-valid-protocol-independent-info-metadata.json",
+      "sha256": "982d308cbf6e5cfedb2eb85d84d986e4d2608c9809dd0eabbc6f3208c0e7cb01"
+    },
+    {
+      "path": "test/snapshots/0.9.1/conversion/fixtures/released-valid-protocol-scoped-primitives.json",
+      "sha256": "d38c4dc6f75be93d72049d69ccf04a1c7296f2718156ad7b4e4e2a6a20750eea"
+    },
+    {
+      "path": "test/snapshots/0.9.1/conversion/fixtures/released-valid-protocol-version-inapplicable-mcp-header.json",
+      "sha256": "fda2ac30130b424b83eaf7b624a349eae9234a473132b803081e2e6a71699dd5"
+    },
+    {
+      "path": "test/snapshots/0.9.1/conversion/fixtures/released-valid-reusable-components.json",
+      "sha256": "cbaa034a80285052568b49eda35a8d7c0d8c10d800162da93114a2752eb052b8"
+    },
+    {
+      "path": "test/snapshots/0.9.1/conversion/fixtures/released-valid-security-composition-and-inheritance.json",
+      "sha256": "8937b3eab719c0897bcdaa8168effadbdf8b49c6f6cb1adde8213adbdcb58195"
+    },
+    {
+      "path": "test/snapshots/0.9.1/conversion/fixtures/released-valid-security-root-and-override.json",
+      "sha256": "cca6c9e737b45ca5eb28cd7fbf3578a5b8581e0ee4484e8013652bf72c999008"
+    },
+    {
+      "path": "test/snapshots/0.9.1/conversion/fixtures/released-valid-tagged-surface.json",
+      "sha256": "d2dc639eb4ef77f60e755776e47ccd6cd2ca72be9ddff52e76d294206b3c436f"
+    },
+    {
+      "path": "test/snapshots/0.9.1/conversion/fixtures/released-valid-unknown-extension-identifier.json",
+      "sha256": "08824ab6b926b8e2ebb6e0f4fb267869edceac7f13b0a035d8921614dbdd65c9"
+    },
+    {
+      "path": "test/snapshots/0.9.1/conversion/fixtures/released-warning-deprecated-client-capability-requirements.json",
+      "sha256": "22f15816b2593d38ecae252514e54184accfe76a6b8c41f97d08024169885c65"
+    },
+    {
+      "path": "test/snapshots/0.9.1/conversion/fixtures/released-warning-legacy-completion-examples.json",
+      "sha256": "0db4148b019306d5ec058da2f7dfb3826c37bf975f2a1b5eb898eedbb48e5c4e"
+    },
+    {
+      "path": "test/snapshots/0.9.1/conversion/fixtures/released-warning-legacy-sse-modern-protocol-version.json",
+      "sha256": "16925a8bdc17e722ea23f2e5d1523d4fa571f8d70a345f8301237912ffe11379"
+    },
+    {
+      "path": "test/snapshots/0.9.1/conversion/fixtures/released-warning-logging-deprecated-2026.json",
+      "sha256": "9ea7504a0434ba5ab34e6d83ca73a8616d3d97e6f3a746926b61bcb31669bb7a"
+    },
+    {
+      "path": "test/snapshots/0.9.1/conversion/fixtures/released-warning-pre-dialect-tool-example.json",
+      "sha256": "059f4fa1475c87b649b45875e685ebfc17b16442f18e974696e8c4cad43f83a8"
+    },
+    {
+      "path": "test/snapshots/0.9.1/conversion/fixtures/released-warning-pre-dialect-tool-schema-shape.json",
+      "sha256": "02168f0f8a50258d37ad6fc4463a556f0f86592e96bb7d3bfdd5709355a9b7fa"
+    },
+    {
+      "path": "test/snapshots/0.9.1/conversion/fixtures/released-warning-pre-standard-extension-capabilities.json",
+      "sha256": "9f8fc3c226e63e08bf7fc2f5e96fb8c5798a70cd3c8383f30719e073f3e18dce"
+    },
+    {
+      "path": "test/snapshots/0.9.1/conversion/fixtures/released-warning-resource-example-consistency.json",
+      "sha256": "275133fb10ce8ff4f585995e0796f8881fface76abca03c632d59062dba422dc"
+    },
+    {
+      "path": "test/snapshots/0.9.1/conversion/fixtures/released-warning-tool-interaction-client-requirements-contradictions.json",
+      "sha256": "47f373f9c2a88ef27047340358ae614e7d58733558909770070b9d05bafde67e"
+    },
+    {
+      "path": "test/snapshots/0.9.1/conversion/fixtures/released-warning-uncatalogued-oauth-scope.json",
+      "sha256": "1bb976d5714f19e37f814aee1e72030dccb4467ae7fffa21a3c841c3471e63ba"
+    },
+    {
+      "path": "test/snapshots/0.9.1/conversion/fixtures/released-warning-uncatalogued-openid-scope.json",
+      "sha256": "35acc1e6ac1d06c1cd354e6de6764b85c4fe8fa7f80df3d92ce7efcb00549bfe"
+    },
+    {
+      "path": "test/snapshots/0.9.1/conversion/fixtures/released-warning-unknown-reserved-extension-identifier.json",
+      "sha256": "f63827ca485276026874319584f46297c9fe2f2fef51c61dde31a5a5eb2aaf55"
+    },
+    {
+      "path": "test/snapshots/0.9.1/conversion/fixtures/released-warning-unknown-reserved-meta-key.json",
+      "sha256": "3f13d07fddc367c57431cece3aee98e07143592f2076562bda1caf05fce4661d"
+    },
+    {
+      "path": "test/snapshots/0.9.1/conversion/fixtures/released-warning-unresolved-external-tool-example-ref.json",
+      "sha256": "3207b091b5fe221341bee51ccf0d8673f9fc2f37f5bc0cfcbdc4c918f97dae9e"
+    },
+    {
+      "path": "test/snapshots/0.9.1/conversion/fixtures/released-warning-unresolved-external-tool-ref.json",
+      "sha256": "3057f0262d6f44ac278cc4e666397b6ecda7e9bcdf6aadecccd5587f9fa0cd89"
+    },
+    {
+      "path": "test/snapshots/0.9.1/conversion/fixtures/released/0.8.0/examples/client-requirements.yaml",
+      "sha256": "7562029d2412b739232ac9ba23abcefb6408d7731863c7d9dc608993b45c7926"
+    },
+    {
+      "path": "test/snapshots/0.9.1/conversion/fixtures/released/0.8.0/examples/full-featured.yaml",
+      "sha256": "db1969122edb5131ef32a207ba46217dbdd2e627431d1838d6a91c254350bf34"
+    },
+    {
+      "path": "test/snapshots/0.9.1/conversion/fixtures/released/0.8.0/examples/http-server.yaml",
+      "sha256": "ac617399b2cc142214e95252278ffb1168a9909560ecea014979ccf788ca1418"
+    },
+    {
+      "path": "test/snapshots/0.9.1/conversion/fixtures/released/0.8.0/examples/minimal.yaml",
+      "sha256": "1f8f68613be5ce4589420de061c169769d8c6643548ee1384d90b5874bebbff4"
+    },
+    {
+      "path": "test/snapshots/0.9.1/conversion/fixtures/released/0.8.0/examples/multi-transport.yaml",
+      "sha256": "71de8f5a019104acc203c894e7e3bd6c1a96ba0c565606de88770a34df48204a"
+    },
+    {
+      "path": "test/snapshots/0.9.1/conversion/fixtures/released/0.8.0/examples/multi-version.yaml",
+      "sha256": "766ee794b08da5f35e35d1e94add74df87559d96c570cd808b6ceb6c570e3edd"
+    },
+    {
+      "path": "test/snapshots/0.9.1/conversion/fixtures/released/0.8.0/examples/reusable-components.yaml",
+      "sha256": "27b3a12fc07a85adf2988d20aec350b5008fe4d8c68328763c60349c623afd92"
+    },
+    {
+      "path": "test/snapshots/0.9.1/conversion/fixtures/released/0.8.0/examples/stdio-server.yaml",
+      "sha256": "a4a7782fc276790e0e84a5062d0e268a95c1dcd84114f9a28ee10b9874fbe819"
+    },
+    {
+      "path": "test/snapshots/0.9.1/conversion/fixtures/released/0.8.0/fixtures/expected-valid/client-capability-requirements.json",
+      "sha256": "73ab507d421b63b4a0748e4533566aef787c1c8b3dc0553bc74d1937fc08e979"
+    },
+    {
+      "path": "test/snapshots/0.9.1/conversion/fixtures/released/0.8.0/fixtures/expected-valid/custom-tool-schema-keywords.json",
+      "sha256": "15e26a4e64ac97b31ab72adb485e9a7c2ba5163fff951c77ce2d5f4ec183c502"
+    },
+    {
+      "path": "test/snapshots/0.9.1/conversion/fixtures/released/0.8.0/fixtures/expected-valid/distinct-tool-and-resource-annotations.json",
+      "sha256": "b0782f456a9368f60f89d139a9ca7d7ff765f2e13a9d3d3a74165f819702dbab"
+    },
+    {
+      "path": "test/snapshots/0.9.1/conversion/fixtures/released/0.8.0/fixtures/expected-valid/elicitation-declarations.json",
+      "sha256": "8551fa99e780c0d497aa910a87f9fbbbc2b7a2d8a7d02209ab756ce022d087e9"
+    },
+    {
+      "path": "test/snapshots/0.9.1/conversion/fixtures/released/0.8.0/fixtures/expected-valid/integrated-draft2-features.yaml",
+      "sha256": "50cf57add9d7cf91e94b9f4fe06b90861ff9d10a7e52eeab53d360ea9d0be59e"
+    },
+    {
+      "path": "test/snapshots/0.9.1/conversion/fixtures/released/0.8.0/fixtures/expected-valid/meta-literal-values.json",
+      "sha256": "fd5849578b87766253b46be67b7ca66f9e38e4235c44c8bce0ad2490c086be3f"
+    },
+    {
+      "path": "test/snapshots/0.9.1/conversion/fixtures/released/0.8.0/fixtures/expected-valid/minimal-zero-primitives.json",
+      "sha256": "6a170d395887982be9f949f22539a57dda6f0bc0f42906e093a23b46de10c4cd"
+    },
+    {
+      "path": "test/snapshots/0.9.1/conversion/fixtures/released/0.8.0/fixtures/expected-valid/named-completion-examples.json",
+      "sha256": "93691ddf201be439b6f4707cffffb6728b258111a77a4b7800acf4dff690ea3f"
+    },
+    {
+      "path": "test/snapshots/0.9.1/conversion/fixtures/released/0.8.0/fixtures/expected-valid/named-prompt-examples.json",
+      "sha256": "37972395641e851b1fde5b6719e52bb976d08c9108dd10b1fb5c5b8d9a29cbc6"
+    },
+    {
+      "path": "test/snapshots/0.9.1/conversion/fixtures/released/0.8.0/fixtures/expected-valid/named-resource-examples.json",
+      "sha256": "1c4de470e2e5c28b0dff7999ef3bd6b16479f9b3d8c85792358662f96d3d925b"
+    },
+    {
+      "path": "test/snapshots/0.9.1/conversion/fixtures/released/0.8.0/fixtures/expected-valid/named-tool-examples.json",
+      "sha256": "90b565dc0a3b98347af51421f0eb7dcee6c9503f4eb05602244a3302a58fd09d"
+    },
+    {
+      "path": "test/snapshots/0.9.1/conversion/fixtures/released/0.8.0/fixtures/expected-valid/named-tool-interaction-examples.json",
+      "sha256": "dc1d2b53fa44cd192e5c8f736b9ef512460f3c4c754dd5b21adce9a0261102d7"
+    },
+    {
+      "path": "test/snapshots/0.9.1/conversion/fixtures/released/0.8.0/fixtures/expected-valid/object-level-specification-extensions.json",
+      "sha256": "b3f49a0c7723139831ea1afb54afc9fbb439195ab22d8b84e7da95a6da9a7dda"
+    },
+    {
+      "path": "test/snapshots/0.9.1/conversion/fixtures/released/0.8.0/fixtures/expected-valid/protocol-coverage-and-tool-schemas.json",
+      "sha256": "8912cab887cdad1f4865c1e7e4bb5e77af219a90aa9046e7ba4309433e76f608"
+    },
+    {
+      "path": "test/snapshots/0.9.1/conversion/fixtures/released/0.8.0/fixtures/expected-valid/protocol-independent-info-metadata.json",
+      "sha256": "737fe3af4871816d2e9d6bcd62b73cdd77261f2070705b835f51af394c925cb6"
+    },
+    {
+      "path": "test/snapshots/0.9.1/conversion/fixtures/released/0.8.0/fixtures/expected-valid/protocol-scoped-primitives.json",
+      "sha256": "064ab18873d350c7f85b5c6d3e77cc122b40efcb9874bd2c44577ee04313c8a4"
+    },
+    {
+      "path": "test/snapshots/0.9.1/conversion/fixtures/released/0.8.0/fixtures/expected-valid/reusable-components.json",
+      "sha256": "c2c9664a0522f9d59792f446c5344e97a5cfbd42034f5b83e6e17ddb912bc338"
+    },
+    {
+      "path": "test/snapshots/0.9.1/conversion/fixtures/released/0.8.0/fixtures/expected-valid/revision-inapplicable-mcp-header.json",
+      "sha256": "d859109d64b60c75b5eb75936031c329c4fb7d6a12d189147d0036490c52cac3"
+    },
+    {
+      "path": "test/snapshots/0.9.1/conversion/fixtures/released/0.8.0/fixtures/expected-valid/security-composition-and-inheritance.json",
+      "sha256": "bc141b775f949fd2f45afcac88b6726dc81449020b2655feea7dc30bb063222c"
+    },
+    {
+      "path": "test/snapshots/0.9.1/conversion/fixtures/released/0.8.0/fixtures/expected-valid/security-root-and-override.json",
+      "sha256": "772dbb871a136e43c22cc79b679bbc9a358d33d5313e7a3bfaae1f95f272fd66"
+    },
+    {
+      "path": "test/snapshots/0.9.1/conversion/fixtures/released/0.8.0/fixtures/expected-valid/tagged-surface.json",
+      "sha256": "fd00f78ac66bb2b09b853a4ac4990729d4687ac45ea63adfa954ea9d8f397294"
+    },
+    {
+      "path": "test/snapshots/0.9.1/conversion/fixtures/released/0.8.0/fixtures/expected-valid/unknown-extension-identifier.json",
+      "sha256": "c8a34a51a09e9013a3943f252a3bd0eafdd9f3e1515341d1e452ee20daec8306"
+    },
+    {
+      "path": "test/snapshots/0.9.1/conversion/fixtures/released/0.8.0/fixtures/expected-warning/deprecated-client-capability-requirements.json",
+      "sha256": "63a28d1dbb9ce22f9f853d76be46b2cc988f79b24ee9c7f9bf1760c1bb2e1776"
+    },
+    {
+      "path": "test/snapshots/0.9.1/conversion/fixtures/released/0.8.0/fixtures/expected-warning/legacy-completion-examples.json",
+      "sha256": "e0e9f6eb6172f5bc3dead982202768d93dfe55f97a3cadef2bfbc34d2c4dfcf2"
+    },
+    {
+      "path": "test/snapshots/0.9.1/conversion/fixtures/released/0.8.0/fixtures/expected-warning/legacy-sse-modern-revision.json",
+      "sha256": "a101b1e7b8cec18770efbe03a8406528bd865c4570f1df3bed4fc2710f6b8789"
+    },
+    {
+      "path": "test/snapshots/0.9.1/conversion/fixtures/released/0.8.0/fixtures/expected-warning/logging-deprecated-2026.json",
+      "sha256": "8c7733a7e13d9dda8fd1b5b7d3d298bccdc77a3ad269362b979f402a295030d4"
+    },
+    {
+      "path": "test/snapshots/0.9.1/conversion/fixtures/released/0.8.0/fixtures/expected-warning/pre-dialect-tool-example.json",
+      "sha256": "a77429d5ab2e58d29493d67498975fcac15663edc67056dfa80518873c658f87"
+    },
+    {
+      "path": "test/snapshots/0.9.1/conversion/fixtures/released/0.8.0/fixtures/expected-warning/pre-dialect-tool-schema-shape.json",
+      "sha256": "c270199c47d0652db180ce24bb5ea4c99a2af5b79d2f6c12b59732edd1fd53d8"
+    },
+    {
+      "path": "test/snapshots/0.9.1/conversion/fixtures/released/0.8.0/fixtures/expected-warning/pre-standard-extension-capabilities.json",
+      "sha256": "989f50687c8bfe3286ebccc8160d37696f7b58920c3b1dea2a51d685decc922e"
+    },
+    {
+      "path": "test/snapshots/0.9.1/conversion/fixtures/released/0.8.0/fixtures/expected-warning/resource-example-consistency.json",
+      "sha256": "d215d3c0f2393e69205f1b27534293024da9ac835332e0627622e4aff15ba61e"
+    },
+    {
+      "path": "test/snapshots/0.9.1/conversion/fixtures/released/0.8.0/fixtures/expected-warning/tool-interaction-client-requirements-contradictions.json",
+      "sha256": "282ce911890e5a71872110e4490c3def3ca6cb62b11e82c73cb1c520b58707cd"
+    },
+    {
+      "path": "test/snapshots/0.9.1/conversion/fixtures/released/0.8.0/fixtures/expected-warning/uncatalogued-oauth-scope.json",
+      "sha256": "cde13dd6c9aa038c107debe3122b0aba656c951d838fd6517dc2350af38dd29c"
+    },
+    {
+      "path": "test/snapshots/0.9.1/conversion/fixtures/released/0.8.0/fixtures/expected-warning/uncatalogued-openid-scope.json",
+      "sha256": "1debf4757ec065895332630619c8ff783886d312a115c484e2c8ea58e69d14ec"
+    },
+    {
+      "path": "test/snapshots/0.9.1/conversion/fixtures/released/0.8.0/fixtures/expected-warning/unknown-reserved-extension-identifier.json",
+      "sha256": "60dd5536253efd922503552bdcae6aa252c61b26b701d6d3215c18ee820cd0ef"
+    },
+    {
+      "path": "test/snapshots/0.9.1/conversion/fixtures/released/0.8.0/fixtures/expected-warning/unknown-reserved-meta-key.json",
+      "sha256": "0373bb6ac0a90c1c798ae0885bfe0efdfbcdfd4b7ddc5867f0fe4b51e10d5d74"
+    },
+    {
+      "path": "test/snapshots/0.9.1/conversion/fixtures/released/0.8.0/fixtures/expected-warning/unresolved-external-tool-example-ref.json",
+      "sha256": "1e6804c0aca36d4a86ab8d682a7a3f2eadc7a3e8a4ef03a93f9f3e0ab2495f79"
+    },
+    {
+      "path": "test/snapshots/0.9.1/conversion/fixtures/released/0.8.0/fixtures/expected-warning/unresolved-external-tool-ref.json",
+      "sha256": "7b41d2eb364a8e2faf510999017a6e2c3fd5a291225af30978d17942f6d3e619"
+    },
+    {
+      "path": "test/snapshots/0.9.1/conversion/fixtures/root-list-omitted.json",
+      "sha256": "bfa278254d48e1e670109d82b00b252cb3fac5ba6216b6b11fffe48f87533629"
+    },
+    {
+      "path": "test/snapshots/0.9.1/conversion/fixtures/root-lists-preserved.json",
+      "sha256": "fd7e5087ccdad4594d31443afae3388905d630d74d5890ebdd08e37604d2b0fa"
+    },
+    {
+      "path": "test/snapshots/0.9.1/conversion/fixtures/source-invalid.json",
+      "sha256": "e6d9a2ff159869f05a34306adbe2616df1011bc268230509949c4b00fd70ecf7"
+    },
+    {
+      "path": "test/snapshots/0.9.1/conversion/schema/conversion-case.schema.json",
+      "sha256": "a2723cda240a0629b7eb004059160c22b220a1a79cd994feaa01d471a67290fd"
+    },
+    {
+      "path": "test/snapshots/0.9.1/conversion/schema/conversion-rules.schema.json",
+      "sha256": "a1884740386c5b96741dac5a035c16815e509646f5a39a288d2a4497843331cf"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-invalid/annotations-last-modified-before-2025-06-18.json",
+      "sha256": "722de49bab3f918db2e38ed739b36737770eff4db113d2ffb9f6850e527a0a64"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-invalid/closed-protocol-enum.json",
+      "sha256": "4a3acb94a1bbe1dd0b5aabe3e13729dc4f72cb84e44e8c2d0f8cc3275fae96ed"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-invalid/closed-step-responses-2026.json",
+      "sha256": "11f67f4ac94dfbe14b03b40b2f52fb670dcbaefe3cb9328b1252373b88415212"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-invalid/completion-result-extra-field.json",
+      "sha256": "48eeaec97c0a90c0ff865f785e193879824cb2ddbf3b82ef3184aa1b9a814567"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-invalid/component-contextual-examples.json",
+      "sha256": "aaede695150e7e6f0218eb2ab69f37a0c6d5b9a5851508f72c4d0665f2ea14a3"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-invalid/component-contextual-schemas.json",
+      "sha256": "0887e68b49837c339774fa84606518455ed6f03bdf821874bfed18b413ea59b4"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-invalid/component-extension-boundaries.json",
+      "sha256": "15f442d38b880aa087ecd6a9058925264d6d3e206a9782698843a9042ab5fce8"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-invalid/component-reference-resolution.json",
+      "sha256": "a5b4af924817f78f8f8ca2ac687c96ca12495390a9c5e43c8ef56958ee98efb9"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-invalid/components-empty-and-reference-shapes.json",
+      "sha256": "a5e9863c78611d1e96264e9a3b278761551fcd994d95aa73c4055dceab2c2a66"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-invalid/content-annotations-unknown-property.json",
+      "sha256": "36019fed67343ddce74434d23771fffab75bd3f74806af7fe5053ef6414b1077"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-invalid/discriminated-resource-link-size.json",
+      "sha256": "836b038a32ce91c5a2ecbe2915f00bfefdfdfa191a7abe035903e32f62ef4ed5"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-invalid/discriminated-union-members.json",
+      "sha256": "46911d91155a2a75bf4adbbf5178dc713403676f4d5bd4016b52c02fb3e14963"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-invalid/duplicate-mcp-header.json",
+      "sha256": "8da7647ed2962e57bd5b30c65d686a8582a004598a5e0e7cab8ecd447cfcd0df"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-invalid/duplicate-root-tag.json",
+      "sha256": "f744d1fd5e620a7d5f80025559087913cef3635fd609fcee5da2ff8adb9465e1"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-invalid/duplicate-security-scope.json",
+      "sha256": "64f6c5d466915cf6eaefa82b16264bae64014d41184519527ad64dd272bc9bf6"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-invalid/duplicate-tag-reference.json",
+      "sha256": "6a8507c5d2d7e4cfc809a69b4b032b49c4ae727c9e826cec8c2dde91185cf3e7"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-invalid/elicitation-branch-mixing.json",
+      "sha256": "1ab975d015c0f2d13f1b0e99a064068d2e7cacbee9bda0be3a20153c033654d9"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-invalid/elicitation-form-invalid-range.json",
+      "sha256": "fa3ca005035dea58b72a540e90786f8ae3d45206ec1bccd20252e438ce360f05"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-invalid/elicitation-form-schema-2025-06-18.json",
+      "sha256": "50d364ba8039fc29a9cb527e57c675a24dd879a8d0c5616efd9acae622aa0e2f"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-invalid/elicitation-form-semantics.json",
+      "sha256": "ae458eef71a0960c4c5147f360d16be301ef70efea93e62a8c43b38776b42fe5"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-invalid/elicitation-response-unknown-member.json",
+      "sha256": "701fc9aaef88755ef5d9b1aac8ed4737bdc05ca087788d90d444c55842030475"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-invalid/elicitation-scope-outside-parent.json",
+      "sha256": "cb51af77545270f5f252557fa78905f719bffbe267ec689d4a5f72c30245a005"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-invalid/elicitation-version-mismatch.json",
+      "sha256": "390d1ede5e90a30a3118368eb324b91e47cf0339987769fa16ecd29a10e9db98"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-invalid/empty-client-capability-requirements.json",
+      "sha256": "89477f018154ffc90fe19bf27012b242a81d2b02dc6c861a7757c291081c42ea"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-invalid/empty-input-schema-before-2025-11-25.json",
+      "sha256": "d996b26b5a09bed6bd37e6bda0ae835c6d7d29dcfb0eefd771268a197559cb9c"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-invalid/empty-ordinary-nested-collections.json",
+      "sha256": "4b394ffadcfb7ab90eca50ee6b5ff697a87ec21f206aab01ce7b0a003000691d"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-invalid/empty-ordinary-root-collections.json",
+      "sha256": "5ded52e44114a17fa13d0c37b37f1bb4649eadec9dd9ba3a07c81349b632d1e3"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-invalid/empty-tag-catalog-reference.json",
+      "sha256": "53d8fe569aa2fc0f4c1fb7fc58653d18bcd41b27ce14941fd94ae1608b6e97f4"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-invalid/fractional-resource-link-size.json",
+      "sha256": "980c05b3a4a8f12263d0c9212c8d014949a21c428e1e2515bf2ef73c757291d1"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-invalid/fractional-resource-size.json",
+      "sha256": "0fd4a6abbe3e1fd6c089fc0d567cc71f81f8022ca18041505cbed1866ba2410f"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-invalid/fractional-ttl-ms.json",
+      "sha256": "48e65a587bdd3e05a8c6f25d1debe9ec8192e6540c60c5603c0d6e0c36a67235"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-invalid/interaction-example-elicitations-empty-conflict.json",
+      "sha256": "8c7283c87212e96babd559de33665449e3d2b17612d996de7fcacdaa55d82df8"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-invalid/invalid-client-requirement-value.json",
+      "sha256": "82e6f5eb6f6a0de7963e0012b671ea075c7d4138c845c519e7e8e72f722e3232"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-invalid/invalid-completion-example-semantics.json",
+      "sha256": "41870937bd098ad770ac40e2c5ee0b61b0afecc2f997b397cc1ee784e447209c"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-invalid/invalid-mcp-header-placement.json",
+      "sha256": "434aef6fd367a7d83a8e4226d5a8936617c910fc6abb7e6f56a4f52f14473162"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-invalid/invalid-mcp-header-value.json",
+      "sha256": "bff6a62fdc2d1e1df85c1e66bb7f100a67e7ee7fba96c95352e3d12f08b75446"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-invalid/invalid-prompt-example-semantics.json",
+      "sha256": "ff977f35c39e156e7f03e5bccbf463a4c83c612fc139705e378277611633031e"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-invalid/invalid-resource-annotations.json",
+      "sha256": "7598e1a6daf0f86169283db15a6fb9a7cdd216db8b1015324488e227baf83bbc"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-invalid/invalid-resource-uri.json",
+      "sha256": "c996e3520b85510942e5c29dd747c95649e4159c98c78d69674aef4aabe14e33"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-invalid/invalid-security-scheme-name.json",
+      "sha256": "38bf4e27a4a16cbb91a01c46a893b2eb77e33426b17cf1abb8fbbb9c22a36872"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-invalid/invalid-tool-example-result-semantics.json",
+      "sha256": "88a0c3ac1525d4ec9e378c31afd2003e594bcdf445e3f021c716a4647a7a3a54"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-invalid/invalid-tool-interaction-example-semantics.json",
+      "sha256": "62ae16169b172eaf1a1f1b633aed2d062e337bf0aa127f6e3e026a2fe7242b52"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-invalid/malformed-completion-examples.json",
+      "sha256": "68fc4078714a9980cd2a035359d1a205bbb39a6a2005d9e6eb43e3a80dc0ca4c"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-invalid/malformed-extension-identifier.json",
+      "sha256": "a8f4cd5908df74b1467e45f6c7edfedacbdef051f306d542a028685f1df4fb32"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-invalid/malformed-info-transport-tag-resource.json",
+      "sha256": "b2c376e24639d591dd26ba0093b37f1df55acc601c865378205a7edaf8e55239"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-invalid/malformed-pre-dialect-tool-schema-shape.json",
+      "sha256": "aee6dea23b40b12bd74ae973e4a2b8c841838e3662dd1fd4d65127e83ab8b809"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-invalid/malformed-prompt-examples.json",
+      "sha256": "1cfe2b3caea5811ab7ac4e9dc2547c0b48026a8af322b6d45e7ff240b76d0b66"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-invalid/malformed-resource-examples.json",
+      "sha256": "81f255fd4feb5bf23c9c09f3fc0c100483e1f7b257b1230cfe8749901999f834"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-invalid/malformed-resource-template-example.json",
+      "sha256": "0bd29286e8bd9e49df98d2e18906337e38bad5e1d590e537b125058d4cb9c43e"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-invalid/malformed-sampling-step.json",
+      "sha256": "f4f8f23243d7a91e4d51a48d8dc10efd60d8e50061afa7c9619026420bfe4233"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-invalid/malformed-tool-examples.json",
+      "sha256": "07b6b9ee45211f97fd546afc84ac3dd7ce0e7ee52d6e204907c59a7c4c56c1ff"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-invalid/malformed-tool-interaction-examples.json",
+      "sha256": "7868651f64e3caaf19147b8ad4d225878be848de27736b147be98342264d3051"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-invalid/malformed-tool-schema.json",
+      "sha256": "533a385dd9a6738c1cc20e172d99fbc9d5c43c4df3713eda22f19fe83db72d2f"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-invalid/malformed-uri-template-without-examples.json",
+      "sha256": "4005786be38d445040d9325dcff2f5213de1548f26d738f908ee23b9917256dc"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-invalid/meta-invalid-key.json",
+      "sha256": "315775442d1962b19aa0cd1532de0e05bf37f33e2de7b88b60879e880735e779"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-invalid/meta-key-invalid.json",
+      "sha256": "4126fd7aaafb2b8f194507dd9fe74596a907abefb2d390e6816d08cf3f54a664"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-invalid/meta-reserved-key-misuse.json",
+      "sha256": "631503490f32d0ca9b5c60a332acae44436806c726cd0a5ff2e5b1d2c593c5eb"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-invalid/meta-reserved-keys-in-carried-values.json",
+      "sha256": "1f6b471a785194d743e82077be61fb5bf8533e944db057296108fcc2e2dd6e33"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-invalid/missing-tool-input-schema.json",
+      "sha256": "d7fc21a86595767fed09b3a22346334e39eb177f6fffe48abc7d8f7449e4de03"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-invalid/non-literal-object-input-schema-before-2025-11-25.json",
+      "sha256": "4922edb2c21bade78ac45def8869c35edc27a8b16e0560cbfd906c53b865dcae"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-invalid/non-oauth-scopes.json",
+      "sha256": "4c4e9290a4160c76b4cd3c26da98a9b8599b76b12c24db075a70c12cb3e88550"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-invalid/non-object-input-schema.json",
+      "sha256": "81de19879d74a62fe8fe43b689c64b49286c200fee952438332eb4e815dce43b"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-invalid/non-object-output-schema-before-2026.json",
+      "sha256": "4094202e73957a4a54042378116c7c1758df69e7f10e2475a959d70c4736a43d"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-invalid/oauth-flow-missing-required-url.json",
+      "sha256": "1c35293061e1204b6b16a8cdba96b70b4fd981c6e3939ea55235378485288e37"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-invalid/object-level-extension-cannot-weaken-core.json",
+      "sha256": "8f63c4f8d89bf663521bfcc635e3ee41ac5ebb5f8c4b3bda7725d89fae9dda82"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-invalid/object-level-extension-in-capability-map.json",
+      "sha256": "8dc8230c82927a9bdfd954a1f6086214a95ac4f4deeafb640cc79d30c97468e3"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-invalid/object-level-extension-in-domain-map.json",
+      "sha256": "56fa3fe524092a07d5ea90b4cc84b87d5be3bf9a03e0af5fd956dd915a658a04"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-invalid/object-level-extension-in-native-content.json",
+      "sha256": "2f404dfcb2075febf0cec905a64bff2dd8b715c9ef162d78933ad2955e038b37"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-invalid/object-level-extension-in-security-requirement.json",
+      "sha256": "db0c6a7aed1959f1a4e1bf2b6b3ed7d9c9c19158478bb73ca8ea4caf47d2dcf8"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-invalid/object-level-unknown-property.json",
+      "sha256": "37a255db9428d751a72ec9b3c898859b7f9d4826d5d2f89ebfe6d7b76d9dd3f7"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-invalid/output-schema-before-2025-06-18.json",
+      "sha256": "4196a2cb410c56241bdfbcd0ac58efc65166ab57166c9e8fe33aeedee5dcc94f"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-invalid/overlapping-capabilities.json",
+      "sha256": "37ced0afbe39c183d403fcaada103f9fb3884b47f53429707979c39379da4fe2"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-invalid/overlapping-tool-scope.json",
+      "sha256": "f6e75370da2fb6a8740d2e661a51fb25f0f13b5ef03f77da9f81c8205981864a"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-invalid/prompt-elicitations-not-array.json",
+      "sha256": "802fe67df746f98b86f8f61734aea95a025c585324d8bcd9e42f9c64ac4d1814"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-invalid/protocol-version-inapplicable-execution.json",
+      "sha256": "6ee3e85f0f3307f9a37e210c756c646abf2c6804f6871b37100b02adbd46bca4"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-invalid/protocol-version-inapplicable-streamable-http.json",
+      "sha256": "3c149a33370b2a86ccecb4dbf06545baafe423057f94906abc4d68d7bb57f198"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-invalid/protocol-version-inapplicable-tool-schema-dialect.json",
+      "sha256": "122e3705b64043b16002d80efc5dfb5b377e0205111147da13f6999fdf40cea9"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-invalid/protocol-version-incompatible-client-capability-requirements.json",
+      "sha256": "57e29f1930f8e3657bc61555d94293dbad7aeac07f587430a40b64dc2b098b65"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-invalid/protocol-version-incompatible-tool-example.json",
+      "sha256": "a1db1fa93bcecf898c089df97a961958d37873828b9fc47841a3985ffce4ad41"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-invalid/resource-annotations-unknown-property.json",
+      "sha256": "a57ac834b28a917fb1979e74e0e46d5db186eef7ae435e6f909b8330d970a494"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-invalid/resource-example-cache-fields.json",
+      "sha256": "f35e476a5582e320efee59d46ca1f4abe6ba74cf5f60356a809755e45ed29230"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-invalid/resource-example-result-semantics.json",
+      "sha256": "0b04ef8a7e326c8398bfd41b8f0d5af54f73baea11a6b6636c31b1e8d2220c1b"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-invalid/root-meta-before-2025-06-18.json",
+      "sha256": "72117ed0423730cd3ef3dd0856506b6affb3d0225edeec82e107e479ae304230"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-invalid/root-version-without-transport.json",
+      "sha256": "f9de17fc36c26906280016f81b9f85b95b73d91636c2bc4c9dc48b1c7bdb3c7f"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-invalid/scoped-version-not-in-root.json",
+      "sha256": "c6c3c510647d649c77bbf2b353592d9d03ef6a4af2a684f79c9158326b252994"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-invalid/tasks-capability-2026.json",
+      "sha256": "4eae5c9674c60feec504d1fbdf4fc0e5009e997936b0d9037afe9da802ad1584"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-invalid/tool-annotations-unknown-property.json",
+      "sha256": "160429cf67ce4943de1c1a6023d67186237d1f952f9b12ce7a343f34d949bb4e"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-invalid/tool-example-schema-mismatches.json",
+      "sha256": "f744aab71094437751af2fb741504e1fb333f331294bc64a2c0c597adf811600"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-invalid/transport-arg-typo.json",
+      "sha256": "dea3e6c4162d659eaa01ec53390707fa7d81e7111658e3116365e1eb955515f1"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-invalid/transport-discriminator-errors.json",
+      "sha256": "16e6ccb77698f3e2d90139513dfb1a51b5ba41a9061960c21fd511d7113f80a6"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-invalid/transport-independent-defects.json",
+      "sha256": "df7817d85230dd78785e507e61e085b65bfef7e7c6bca639eb8f5fdcfa226d94"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-invalid/unknown-client-capability-requirement.json",
+      "sha256": "b081b06b4f214323357cb76989e8aff28a7389dfcdc9b72c72833a3bf163955f"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-invalid/unknown-security-reference.json",
+      "sha256": "871374056fd5b53efe338f4715055694c9aa36caa3357a3137dcd48bce34ae86"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-invalid/unknown-server-capability.json",
+      "sha256": "d166de9d46c795bd96450aa326540e61ae5e6ef90dd623a6f29c23fe17b149a9"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-invalid/unresolved-local-tool-ref.json",
+      "sha256": "9833830a6f70aa4e69c8bf6ea033c8d79719c28c64ab3dce2f1360017f6fcd59"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-invalid/unsupported-tool-schema-dialect.json",
+      "sha256": "ecf6c8ba3a8673de176c51f48d21aedd1cd2badd513c013fc2e16d0fe218933a"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-valid/client-capability-requirements.json",
+      "sha256": "5426a6f6e600e0bd81c4f3dfba8ea269981a53b8ef839a0cedfd3eed428356e6"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-valid/custom-tool-schema-keywords.json",
+      "sha256": "22b9979053bcd4ce7e7a7db23b87f66a60054d7f238b011173aeaa7b057b45aa"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-valid/discriminated-unions.json",
+      "sha256": "7112dc0c2aba18bdb4ecc03cc72daffdbe0766807c7ac85bf61c430032d9c25c"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-valid/distinct-tool-and-resource-annotations.json",
+      "sha256": "c6d95f42ebf41f60e4aa76de88e6fb0bd52c0222a2c5e3c8f7fffe7aef9ebb07"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-valid/elicitation-declarations.json",
+      "sha256": "be19d8e9e1a1b0165cf2de015ff2eb419237300b35d6ab5959895a631e48e1ae"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-valid/empty-primitive-attributes.json",
+      "sha256": "1ee7422d1614e0f70e688d96a6256c69e4e1b7212be10e32615a6f132a816c8a"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-valid/empty-primitive-lists.json",
+      "sha256": "a0acc2e135bd18cfe1159ed50bc397a137a4585cef08de12b5e47aa4171ae8d2"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-valid/integrated-draft2-features.yaml",
+      "sha256": "8eba583f3cd16ae3795b2d6b82d7366fea9c0e4041a8b5e5d7768bde1a47b44a"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-valid/interaction-example-elicitation-without-declaration.json",
+      "sha256": "4dce36e13dd9f431479a0cd95c93869625a5b52456f2101295fcb3669479270b"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-valid/meta-literal-values.json",
+      "sha256": "5f135960ddf3f650dfcabf54b56ff98c4f1c1288eef0d61194df43c389a733c2"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-valid/minimal-zero-primitives.json",
+      "sha256": "1f5119759dee819cb7217141c74596e8fcdfe4c5025d57515ced3d13d5e42989"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-valid/named-completion-examples.json",
+      "sha256": "9d3b952fa46b5ea30b0aa4141b9bdd502ede713942cf11060880304fcf1e7b3b"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-valid/named-prompt-examples.json",
+      "sha256": "f892f13299c20d5bd8ae93e280cf181853124e4853fb323e8b2ece9e30e2620a"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-valid/named-resource-examples.json",
+      "sha256": "12baf50a95cd53e7d7c1c7d1f333cbfa67b96175ad5125cef94811e3a006d7ed"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-valid/named-tool-examples.json",
+      "sha256": "6725fb5090e0d4991b0c08b7f2375e0a88ce5aa815a524c6e127d665aeb5f999"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-valid/named-tool-interaction-examples.json",
+      "sha256": "44064642313b45d8c822158fa537185d9ae938ccdf6495993ebf8f54c7f66546"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-valid/object-level-specification-extensions.json",
+      "sha256": "731c9d1163aa980ab5b511e1b6587e1c1cdd591a62edddfa409b36beb80f0260"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-valid/optional-schema-omitted.json",
+      "sha256": "806dd75e9dc6e9bec6143b723d67bc5ce7d502ff08b408fb3f509a4c6c8f30d6"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-valid/primitive-list-scopes.json",
+      "sha256": "213eef247bde92f5f0522a1cd2b3d787852ffe13a9d697da325a7ada77c474a0"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-valid/protocol-coverage-and-tool-schemas.json",
+      "sha256": "2de3cdffeae8cb8204fdf5ba92c6a4b4dec888c00ff162e2ad02e37c94ab79e7"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-valid/protocol-independent-info-metadata.json",
+      "sha256": "dee6542472796f838a7bafd5146e1d4e7c6c337227a054e32c462468bc030cb0"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-valid/protocol-scoped-primitives.json",
+      "sha256": "237e70704984470f40e86978a98cb273e7fd8d3738e033ed99dbde9333cf2e1b"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-valid/protocol-version-inapplicable-mcp-header.json",
+      "sha256": "c8ddb83242260b74d9f473533235563c73bfd2aa8036bff846aa0eebfa4568fd"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-valid/reusable-components.json",
+      "sha256": "ee68ecf52bb8cacb192bbba8cbdf0b3187dfc455598a5350639448ea256f4cc2"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-valid/security-composition-and-inheritance.json",
+      "sha256": "b53a4976a4a7eed92ef50518f36dd6b82407a95cca7afc24e11737d871a16e78"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-valid/security-root-and-override.json",
+      "sha256": "f21411ea632ccda6ebad0a6f4dd2dddcdb6d0620d74839560dd250832828a3a6"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-valid/tagged-surface.json",
+      "sha256": "349f66f32e6500fd6bd5315bb3bfc0b4e8ebfeee67e56b8de22c1bb9441a4c1d"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-valid/tool-schema-mcp-type-shapes.json",
+      "sha256": "d5a6c4f7e12cb6beb6663d3c04338d7d160a1accd42cf0e505122d083d55aaac"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-valid/unknown-extension-identifier.json",
+      "sha256": "d71f2814c94335ac8b99f67a2118c5511610e8af95c6a912a1dcac3f359bb4dd"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-warning/component-protocol-scope.json",
+      "sha256": "b20f06298679cdd30241dac55864ac12a5e7e54298588a3b73b24ab066a9a086"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-warning/deprecated-client-capability-requirements.json",
+      "sha256": "fb731068b69c931fa2121dc99cffa9d752d77e8143dbfe92a9a31b50c1e20936"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-warning/empty-input-schema.json",
+      "sha256": "7c5399ebb14f8a807483c0ecb4913019b2441b6b2b40c0aa7990e220f749bd91"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-warning/legacy-completion-examples.json",
+      "sha256": "0dd53e3f183c3ccbc03f28b57fdc10f490cb876262fa789f62fdbf693288ffd8"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-warning/legacy-result-meta.json",
+      "sha256": "dd3f5cfd26ed1538d9dd83b5ceb951f7e1298f3127616bda1032d061af04a43b"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-warning/legacy-sse-modern-protocol-version.json",
+      "sha256": "91e84989ec7c6d6e17f607c67f1a178e590542edeb9a4ca49952d5287c735269"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-warning/logging-deprecated-2026.json",
+      "sha256": "6469be72480db1ce183cdbc0b2b422484f774e45e38a4ebd6c1107cbdda246df"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-warning/open-result-unknown-properties.json",
+      "sha256": "5863bdeec5f0e1b841d555adb6ca8244d118f8bbb8c6c111c0210c684724ea8f"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-warning/open-results-shared-across-protocol-versions.json",
+      "sha256": "85e7b01b37cb1b186f5c752ce7ac012e269f99e4a07800e27f1751a134d8849d"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-warning/open-step-responses-before-2026.json",
+      "sha256": "1a925944f099eb77e1eda5a7d9fa98252741e91a0da3316fea1c44d76981ac3e"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-warning/pre-dialect-tool-example.json",
+      "sha256": "c9b9a039827d64d901f4ed902b6f9aa325dc0dbf438b28bb1e10b749b066677a"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-warning/pre-dialect-tool-schema-shape.json",
+      "sha256": "e57c3cf65fd3f2a5b5694cf1cfef109be384ce46b6a2ef09a70c0e14858e280c"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-warning/pre-standard-extension-capabilities.json",
+      "sha256": "ea2e28d75c5724473d246d97187cd3180a40f1cfc4d1b03c21a6f48e9a8896c8"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-warning/resource-example-consistency.json",
+      "sha256": "ac7f2aeb2445d365b67dad4b4a2681d1c69f659d735ceb767048147e6a2b97ff"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-warning/tool-interaction-client-requirements-contradictions.json",
+      "sha256": "42ef9b7898a8e2133f1bf8c3f81ef8d5daf5e9a08ce4f2dd5d665fdc538e353b"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-warning/tool-schema-mcp-type-mismatch.json",
+      "sha256": "e937b610135954dd2e178e63ab58323b3966da9fa13336a0e311ef148adea9ac"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-warning/uncataloged-oauth-scope.json",
+      "sha256": "a45aa91b8bc24f541dcabce981851bf5c3a4c87d581493474fee9b8bc3979d4f"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-warning/uncataloged-openid-scope.json",
+      "sha256": "34083799fe0989cd80ddb6f504663e8f8ce95b9562686d4dc00f95d062b1c182"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-warning/unknown-reserved-extension-identifier.json",
+      "sha256": "f9cd7a072fae1f796e5a9540471d043f4ee52bfb904e137eb86b3cdc23246d80"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-warning/unknown-reserved-meta-key.json",
+      "sha256": "7fc10bd080c2352633376af4a71b4a18b92121f263ae290ef7c6b043a2bc5332"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-warning/unresolved-external-tool-example-ref.json",
+      "sha256": "1bad257c14077b1d07b94caf62f5d8a3945fdfaaca08ed27dea06d36ebc06e24"
+    },
+    {
+      "path": "test/snapshots/0.9.1/fixtures/expected-warning/unresolved-external-tool-ref.json",
+      "sha256": "91ca6fde9108b280b441d26633273dad0528587ac3e6a1374525efcf3026ecbd"
+    },
+    {
+      "path": "test/snapshots/0.9.1/projection-fixtures/documents/boolean-property-schema.json",
+      "sha256": "4f6ed941740f420a88b7b294ef236144376262b52d3f139b24eced2a0d736da1"
+    },
+    {
+      "path": "test/snapshots/0.9.1/projection-fixtures/documents/empty-primitive-icons.json",
+      "sha256": "07fa9c25ac5dfc61a0bb264b3036410b38564b387ebc610eb53cee0ee705f170"
+    },
+    {
+      "path": "test/snapshots/0.9.1/projection-fixtures/documents/empty-prompt-arguments.json",
+      "sha256": "89a1f58165e2fdc2c8a34195b42c8cc8704123466f810928c13f94538c5ea2c9"
+    },
+    {
+      "path": "test/snapshots/0.9.1/projection-fixtures/documents/ref-root-input-schema.json",
+      "sha256": "d3a3fd38fb1821f75bb0855986fd12ec188901e5b40283f82a43bb42bc030da5"
+    },
+    {
+      "path": "test/snapshots/0.9.1/projection-fixtures/documents/resources-and-prompts.json",
+      "sha256": "235b40db666f66b3ff519cd2927b91390afc82d33c9556d88045d30b5501f28f"
+    },
+    {
+      "path": "test/snapshots/0.9.1/projection-fixtures/documents/tools.json",
+      "sha256": "9e23ff1a22074fe86f0a1e22538132b3a13075d11781fd4aa335ea5e1924df50"
+    },
+    {
+      "path": "test/snapshots/0.9.1/projection-fixtures/empty-primitive-icons-prompt-2025-11-25.json",
+      "sha256": "da9b58bdcff256785a4426e6459e685b5eff408f1d90753d34137dd7f5b1066b"
+    },
+    {
+      "path": "test/snapshots/0.9.1/projection-fixtures/empty-primitive-icons-prompt-2026-07-28.json",
+      "sha256": "5c66222a3014604b99367983f37a993cd5da9d56fff26d136201262481557e26"
+    },
+    {
+      "path": "test/snapshots/0.9.1/projection-fixtures/empty-primitive-icons-resource-2025-11-25.json",
+      "sha256": "ede547d866acd52b651997b8cab73675a241de4eed00b979e5a6e8e59c422643"
+    },
+    {
+      "path": "test/snapshots/0.9.1/projection-fixtures/empty-primitive-icons-resource-2026-07-28.json",
+      "sha256": "009295368c1b6bd780f01e612b8e2cfaf555e8868d8b5dae4940860b92e7f990"
+    },
+    {
+      "path": "test/snapshots/0.9.1/projection-fixtures/empty-primitive-icons-resource-template-2025-11-25.json",
+      "sha256": "5ad7a8a850d2cef565676e4c0ab1714aa3919913e951f1d813196f25c5010b5c"
+    },
+    {
+      "path": "test/snapshots/0.9.1/projection-fixtures/empty-primitive-icons-resource-template-2026-07-28.json",
+      "sha256": "ae69447603359518c36151455c1401d14c1f881263ed11a24c84aa170d9fadf6"
+    },
+    {
+      "path": "test/snapshots/0.9.1/projection-fixtures/empty-primitive-icons-tool-2025-11-25.json",
+      "sha256": "2e60cea8662bc0b9844be319e6de0b4f7c3dc1ceac4be69ec5f723c334764411"
+    },
+    {
+      "path": "test/snapshots/0.9.1/projection-fixtures/empty-primitive-icons-tool-2026-07-28.json",
+      "sha256": "e1195fadc94f40db30522ee2e9c91b7d1bd33c12546089ae27a2935538c10796"
+    },
+    {
+      "path": "test/snapshots/0.9.1/projection-fixtures/empty-prompt-arguments-2024-11-05.json",
+      "sha256": "4c6e3d80c5c520efb5ab624fed5f254d1b239dc0e9d7c8809f45a1c88ad5c96a"
+    },
+    {
+      "path": "test/snapshots/0.9.1/projection-fixtures/empty-prompt-arguments-2025-03-26.json",
+      "sha256": "62a24d109dab3e3e8115047a1ecaacf2af720eed4df0923aa4c60e38fb19d4fe"
+    },
+    {
+      "path": "test/snapshots/0.9.1/projection-fixtures/empty-prompt-arguments-2025-06-18.json",
+      "sha256": "0a8ce71c43b1c4c46b071e6c3af0edf764c9e655eeda829bd1f84345dade16df"
+    },
+    {
+      "path": "test/snapshots/0.9.1/projection-fixtures/empty-prompt-arguments-2025-11-25.json",
+      "sha256": "6d510504f55acc24df1de767802170595c03fd7b5cf1ca074c42d982813541d4"
+    },
+    {
+      "path": "test/snapshots/0.9.1/projection-fixtures/empty-prompt-arguments-2026-07-28.json",
+      "sha256": "afb0de4a640441ccdb7de471ebd7f95426eae7dcd2677c11d80bb287ec754b06"
+    },
+    {
+      "path": "test/snapshots/0.9.1/projection-fixtures/prompt-arguments-2024-11-05.json",
+      "sha256": "6aeca3a20ea7dbb5ce70ca6a917f8f21486743d65df9db4e3ac18f0fc7644b9f"
+    },
+    {
+      "path": "test/snapshots/0.9.1/projection-fixtures/prompt-client-requirements-omitted.json",
+      "sha256": "f0cc23cdc2609762497ce5ff2f1f6cab682bbcf744a9d89221e4c5f2b01e9f96"
+    },
+    {
+      "path": "test/snapshots/0.9.1/projection-fixtures/prompt-completion-examples-omitted.json",
+      "sha256": "b0aee36fe503d334fb77e62c12f0a443edff7c39d9151d2e62d4bc5d2197f8ee"
+    },
+    {
+      "path": "test/snapshots/0.9.1/projection-fixtures/prompt-examples-omitted.json",
+      "sha256": "5c175fda27f5e7df0fe2742b25592ef5093676f1fa5498a51269ff3d1ad86919"
+    },
+    {
+      "path": "test/snapshots/0.9.1/projection-fixtures/prompt-icons-2026-07-28.json",
+      "sha256": "88ea58c9fd1622569e03b0b6d25e0d41535df8889e4842aa2fc22947eada5fe4"
+    },
+    {
+      "path": "test/snapshots/0.9.1/projection-fixtures/prompt-not-applicable.json",
+      "sha256": "e5b01b68926803f035eb86f989e31cb9cd363747e4a77dfb8afb659816eda86d"
+    },
+    {
+      "path": "test/snapshots/0.9.1/projection-fixtures/prompt-protocol-version-not-declared.json",
+      "sha256": "5f076b9a9f1ec4c513039e19ab0859566315912b065ce7b8fc157d327b6f74a3"
+    },
+    {
+      "path": "test/snapshots/0.9.1/projection-fixtures/prompt-scoped-2025-03-26.json",
+      "sha256": "0f7eca868c54547093d8581386a61336262eb3d7eeb13876afc948c032eca2a3"
+    },
+    {
+      "path": "test/snapshots/0.9.1/projection-fixtures/prompt-source-invalid.json",
+      "sha256": "27803894a3997b43c1fba68120dfabc16464d3b7be7cf66db1f292d8713bdb38"
+    },
+    {
+      "path": "test/snapshots/0.9.1/projection-fixtures/prompt-title-argument-title-meta-2025-06-18.json",
+      "sha256": "9b7bbd0acac5c110c759a02a8a6ccc763ebfc2a83e45793dcb61f8dc44cc4743"
+    },
+    {
+      "path": "test/snapshots/0.9.1/projection-fixtures/prompts-list-2025-11-25.json",
+      "sha256": "24c073074270052fc7d6be4d6b3bc0b7cc0001975b598287ad89d24340d0b89c"
+    },
+    {
+      "path": "test/snapshots/0.9.1/projection-fixtures/prompts-list-empty.json",
+      "sha256": "8bd191e9a0e25462623001a17a9c51d87da160ef828ac6b5c7d0d3de49d12034"
+    },
+    {
+      "path": "test/snapshots/0.9.1/projection-fixtures/prompts-list-scoped-empty.json",
+      "sha256": "512864e93f5a6df57d2b4db280480eab1972b72af398ff5cc23fbb3aea16f918"
+    },
+    {
+      "path": "test/snapshots/0.9.1/projection-fixtures/prompts-list-undeclared.json",
+      "sha256": "cac52c26bb20a1c2e86e2bfb8d59dce7a1e0eb03c1a3bf1192a16395ba21b536"
+    },
+    {
+      "path": "test/snapshots/0.9.1/projection-fixtures/prompts-selection-omitted.json",
+      "sha256": "17ff0249a7ec9eb2d941a9a619b7d33d38a5b9d7e1666cd7271d3e6b24c69679"
+    },
+    {
+      "path": "test/snapshots/0.9.1/projection-fixtures/resource-client-requirements-omitted.json",
+      "sha256": "60e64d5eaf318486b16b198eaff4358accccd6bcf3d7ee435ee42985ed609e9b"
+    },
+    {
+      "path": "test/snapshots/0.9.1/projection-fixtures/resource-description-fields-omitted-2024-11-05.json",
+      "sha256": "7ed0332f8ff243f2059a07f32cee1fb6d441726773d13c6731dafb090ff25e36"
+    },
+    {
+      "path": "test/snapshots/0.9.1/projection-fixtures/resource-examples-omitted.json",
+      "sha256": "fcf532ee8d4138d1590c5c90ea707b1d4a4f96c0ff665617a6389f44a7f176c5"
+    },
+    {
+      "path": "test/snapshots/0.9.1/projection-fixtures/resource-icons-2026-07-28.json",
+      "sha256": "68dfadba45eae7eead69d4a0ff4838e7c1b73eb9f6610bb370e59dc7fb35bad4"
+    },
+    {
+      "path": "test/snapshots/0.9.1/projection-fixtures/resource-not-applicable-2025-11-25.json",
+      "sha256": "c076d0f5021af101f54336bcef5a7f1eb62a7a0ca36bcbf5eb670a424dc87f6f"
+    },
+    {
+      "path": "test/snapshots/0.9.1/projection-fixtures/resource-protocol-version-not-declared.json",
+      "sha256": "c1a046af7ac075cf28203b8105cfdcdcbda42542a0636ba8cab90930f0c188d5"
+    },
+    {
+      "path": "test/snapshots/0.9.1/projection-fixtures/resource-scoped-2025-03-26.json",
+      "sha256": "647f5770d2046576de4dac435baa361d9b8d1217e8f64ba6d48b76bdc8d6d1d5"
+    },
+    {
+      "path": "test/snapshots/0.9.1/projection-fixtures/resource-source-invalid.json",
+      "sha256": "a1e5f06d94316a1d2015fd65fbbcf336e83bfd1d6de95194e09cd52bcd0ff0a7"
+    },
+    {
+      "path": "test/snapshots/0.9.1/projection-fixtures/resource-template-completion-examples-omitted.json",
+      "sha256": "fc9135ffb229f588a60de2fdcf5c5f2a99fa53eddd0184d0d842d3524fec9a79"
+    },
+    {
+      "path": "test/snapshots/0.9.1/projection-fixtures/resource-template-description-fields-omitted-2024-11-05.json",
+      "sha256": "72017c7d7938ebbf7429d3a78456816dcf2f8955fe7595aa406b1fddc9af4ff9"
+    },
+    {
+      "path": "test/snapshots/0.9.1/projection-fixtures/resource-template-examples-omitted.json",
+      "sha256": "e0e1d89f4c4c573afec67c09647ffb38e9fd9ade0d4d6979df6afe94148bdde4"
+    },
+    {
+      "path": "test/snapshots/0.9.1/projection-fixtures/resource-template-not-applicable-2025-03-26.json",
+      "sha256": "506be1dc6179136d53fab2cb72f03f496b8063f59862cf3aeb68e6cc903b8e99"
+    },
+    {
+      "path": "test/snapshots/0.9.1/projection-fixtures/resource-template-protocol-version-not-declared.json",
+      "sha256": "9a7d89ca719c4b54280152aef33482156b7e2b432cee4d0fc24bd9881799ea47"
+    },
+    {
+      "path": "test/snapshots/0.9.1/projection-fixtures/resource-template-source-invalid.json",
+      "sha256": "8d1010c0c8efbcfba3e4e3161582fc4b53acdacd2425ba274bfc2c8030685db8"
+    },
+    {
+      "path": "test/snapshots/0.9.1/projection-fixtures/resource-template-title-icons-meta-2025-11-25.json",
+      "sha256": "e2fc708ec467ea849995952978f8b4947123ebe6e6307ea28d188cb07cef92b0"
+    },
+    {
+      "path": "test/snapshots/0.9.1/projection-fixtures/resource-template-title-meta-2025-06-18.json",
+      "sha256": "7e6287e76163b47ea41cd30035e03051ddf8307ff93e72eab094ef289ca1962f"
+    },
+    {
+      "path": "test/snapshots/0.9.1/projection-fixtures/resource-template-unscoped-2025-03-26.json",
+      "sha256": "d6b25c93232ba3ea7e6ecdc174a210dc7180e7bde48706f2108bd1e71246af3b"
+    },
+    {
+      "path": "test/snapshots/0.9.1/projection-fixtures/resource-templates-list-2026-07-28.json",
+      "sha256": "fc6855bb150ae3d09972a65c55ce54e29abc46e4d002b77709bbf6c59a444d5e"
+    },
+    {
+      "path": "test/snapshots/0.9.1/projection-fixtures/resource-templates-list-empty.json",
+      "sha256": "e827706c9217ae80159244900d2a263bff296443df0015af0787ff35ff4996ec"
+    },
+    {
+      "path": "test/snapshots/0.9.1/projection-fixtures/resource-templates-list-scoped-empty.json",
+      "sha256": "dba8490d1d344fb511066e9f957f611ccea14281c9c84fff2322ae4b3a446d3a"
+    },
+    {
+      "path": "test/snapshots/0.9.1/projection-fixtures/resource-templates-list-undeclared.json",
+      "sha256": "cfa4ce2f693d2c47e5f9cd6db6100c12efaf425c653c0b9d45fdce72a4ba4543"
+    },
+    {
+      "path": "test/snapshots/0.9.1/projection-fixtures/resource-templates-selection-omitted.json",
+      "sha256": "5f0921c3f70b5136ea644878c097c3a5ce7cd246018073753522eadd561be848"
+    },
+    {
+      "path": "test/snapshots/0.9.1/projection-fixtures/resource-title-meta-last-modified-2025-06-18.json",
+      "sha256": "2848d4eca89c643325b1cb3b0ae6fde0accc9e0fab4a1047c48499958f1ada78"
+    },
+    {
+      "path": "test/snapshots/0.9.1/projection-fixtures/resources-list-2026-07-28.json",
+      "sha256": "48f7adf4d8eae49c20c55d081f969776e558b8fa73498a5c8c00af401fe3026b"
+    },
+    {
+      "path": "test/snapshots/0.9.1/projection-fixtures/resources-list-empty.json",
+      "sha256": "939d3c7cd2214e9cb87af10d79c8e0ea7eb5f14ec18fd506009f9e47a1bedf1d"
+    },
+    {
+      "path": "test/snapshots/0.9.1/projection-fixtures/resources-list-invalid-source.json",
+      "sha256": "3a20e324cce4e5906410b945b1657a45d033a473afc27bcc1d878273a1eab869"
+    },
+    {
+      "path": "test/snapshots/0.9.1/projection-fixtures/resources-list-scoped-empty.json",
+      "sha256": "5ab0adfa46f6a70f4ced172dd9bf1165347375146c0f738f8a98f91eafec2495"
+    },
+    {
+      "path": "test/snapshots/0.9.1/projection-fixtures/resources-list-undeclared.json",
+      "sha256": "19a6f905e0aa66d8bfcc1907be78fc3ea294249d9a4db74f8f5e0e1dfc37fc56"
+    },
+    {
+      "path": "test/snapshots/0.9.1/projection-fixtures/resources-selection-omitted.json",
+      "sha256": "ba7c1fd4febb33ee28e7205ffdc3e5d2528516f187669cb894ceafc6de21e36b"
+    },
+    {
+      "path": "test/snapshots/0.9.1/projection-fixtures/schema/projection-case.schema.json",
+      "sha256": "7ffba57e3574a69e642dacdfc4c45c41636004a9d2efc75fd4259c4bc61de8b3"
+    },
+    {
+      "path": "test/snapshots/0.9.1/projection-fixtures/tool-annotations-2025-03-26.json",
+      "sha256": "2ae4ddd9390b4bc8db2fbad4a784a46e630c29770587c5e416460a7c633ef8aa"
+    },
+    {
+      "path": "test/snapshots/0.9.1/projection-fixtures/tool-boolean-property-schema-2026-07-28.json",
+      "sha256": "0cc918a17462719c7fda86e54ddf273ef6d56c3313d22efad60534cd4ab0d72a"
+    },
+    {
+      "path": "test/snapshots/0.9.1/projection-fixtures/tool-client-requirements-omitted.json",
+      "sha256": "aa7560e940613f389dbc834a0c54a25dfeccf47b79c5da05db0521d6f21aab33"
+    },
+    {
+      "path": "test/snapshots/0.9.1/projection-fixtures/tool-component-input-array-output-2026-07-28.json",
+      "sha256": "49c7a93c17d7d1322f2625d1267cfa33895b040055bb0d72f002716540ccb156"
+    },
+    {
+      "path": "test/snapshots/0.9.1/projection-fixtures/tool-components-examples-omitted-2026-07-28.json",
+      "sha256": "c9194bbd3e7237f4fb0fcafce9ab2cd9244e91a4d3c7d19136ae8d49bd5dfafe"
+    },
+    {
+      "path": "test/snapshots/0.9.1/projection-fixtures/tool-description-fields-omitted-2024-11-05.json",
+      "sha256": "b2e11c1efcfad59c628f18b87dfe37c64b98ae95436a65f3927cd5ef7934536f"
+    },
+    {
+      "path": "test/snapshots/0.9.1/projection-fixtures/tool-execution-2025-11-25.json",
+      "sha256": "30f54f0360fc54fe01ae15b2289fae0c1c5796348ddff8e0618f0626ee899522"
+    },
+    {
+      "path": "test/snapshots/0.9.1/projection-fixtures/tool-icons-execution-component-2025-11-25.json",
+      "sha256": "2bdd256e4300cc099fff519d946c90a012b14929f22ec07084761bc995a7adb1"
+    },
+    {
+      "path": "test/snapshots/0.9.1/projection-fixtures/tool-interaction-examples-elicitations-omitted.json",
+      "sha256": "8e38a6a657e4669074fd59870cec42421f812e6d7ee425e28418abe4412f3ca4"
+    },
+    {
+      "path": "test/snapshots/0.9.1/projection-fixtures/tool-not-applicable-2024-11-05.json",
+      "sha256": "cc29a9f5451603513ff8b68a2713f154079cca0306cda1cafe1b20cd046d5d07"
+    },
+    {
+      "path": "test/snapshots/0.9.1/projection-fixtures/tool-postcondition-failed-2025-11-25.json",
+      "sha256": "591c5cb1c76992c2cac88ce1a936b1471377a90e956820e7caa394c664aec710"
+    },
+    {
+      "path": "test/snapshots/0.9.1/projection-fixtures/tool-protocol-version-not-declared.json",
+      "sha256": "b84bec923660bfe08251fd445a168231246d02c725e07a9f722bcad36c48434f"
+    },
+    {
+      "path": "test/snapshots/0.9.1/projection-fixtures/tool-ref-root-postcondition-failed-2025-11-25.json",
+      "sha256": "9d134a11247ff302bc9d38cd4fceebb2e5791d03aefd2c933e65e53359b5c470"
+    },
+    {
+      "path": "test/snapshots/0.9.1/projection-fixtures/tool-ref-root-postcondition-failed-2026-07-28.json",
+      "sha256": "5e31e9e270f4a6f8a5be209689748a04b71e815a4e4e5b8ac2e9c0818f9a5a53"
+    },
+    {
+      "path": "test/snapshots/0.9.1/projection-fixtures/tool-same-declaration-2026-07-28.json",
+      "sha256": "13d13568fcb1fac22a01deac3b2a21c0e96f506c9c530258026800247314de0a"
+    },
+    {
+      "path": "test/snapshots/0.9.1/projection-fixtures/tool-security-omitted.json",
+      "sha256": "9ac9932699177047eee548aee9ad48342f40632d505c0ee188a1cd98d432946d"
+    },
+    {
+      "path": "test/snapshots/0.9.1/projection-fixtures/tool-source-invalid.json",
+      "sha256": "d5299b7b36ec82da2b99d38ed436e0b1069b3e55a4a9d8e11d770c74cb1e3579"
+    },
+    {
+      "path": "test/snapshots/0.9.1/projection-fixtures/tool-title-output-schema-meta-2025-06-18.json",
+      "sha256": "c6f5858104e33830a80a1e53a878e752602ee59aeacfd29f096eb28d1644b55a"
+    },
+    {
+      "path": "test/snapshots/0.9.1/projection-fixtures/tool-without-execution-2026-07-28.json",
+      "sha256": "ea64cd04896bc7818dba8f02dfd2469937332ed76eebe0b0bdcfaf8b790b336a"
+    },
+    {
+      "path": "test/snapshots/0.9.1/projection-fixtures/tool-x-mcp-header-opaque-2025-11-25.json",
+      "sha256": "bb8397838f888743847c9aa8d4e00bcc7ba325c9494cc5dfb1bb18f515b93dbd"
+    },
+    {
+      "path": "test/snapshots/0.9.1/projection-fixtures/tools-list-2024-11-05.json",
+      "sha256": "3155b380b32293bd00ceb4f68d77092f06447c1d6d503e03b832c5a0b94539c7"
+    },
+    {
+      "path": "test/snapshots/0.9.1/projection-fixtures/tools-list-2025-11-25.json",
+      "sha256": "a0305c53caf8fa5b55633fc1fac5fd8d74de42f7f0b7c4e70962c64e74a5382b"
+    },
+    {
+      "path": "test/snapshots/0.9.1/projection-fixtures/tools-list-empty.json",
+      "sha256": "b88c5a6a70e65ed97f92f92f9c9bd8b1e237864e59a878d5fa8306addbea4958"
+    },
+    {
+      "path": "test/snapshots/0.9.1/projection-fixtures/tools-list-postcondition-failed-2025-11-25.json",
+      "sha256": "2c4ae28048b1304c0520bd1ac2410be7cd570d6f3351fd01f17d53cd726bb71a"
+    },
+    {
+      "path": "test/snapshots/0.9.1/projection-fixtures/tools-list-scoped-empty.json",
+      "sha256": "3a2bec0ec8f9d4b5781fc4287e8426031a89c27716af9daf07dc93ea0fecc03d"
+    },
+    {
+      "path": "test/snapshots/0.9.1/projection-fixtures/tools-list-undeclared.json",
+      "sha256": "c279c39334325de2ffb16d14c477a109919d66a0458b7f63e324fbe0aa8288ed"
+    },
+    {
+      "path": "test/snapshots/0.9.1/projection-fixtures/tools-list-version-not-declared.json",
+      "sha256": "5c3485274ad780d355d0090117924b9720cf005eb79c5bbd6f37cb3226df62da"
+    },
+    {
+      "path": "test/snapshots/0.9.1/projection-fixtures/tools-selection-omitted.json",
+      "sha256": "d6ddbfd23ac6087fcaf5d4d7bf06c5026a611623c0c163288c01e0657aa62282"
+    },
+    {
+      "path": "test/snapshots/0.9.1/view-fixtures/expected/elicitations-disjoint-variants-merged.json",
+      "sha256": "9ad9aeb3dc21bf0a9088dbbc31ca20073a41ed9cfd40b545ddefc4bac5b20f9e"
+    },
+    {
+      "path": "test/snapshots/0.9.1/view-fixtures/expected/elicitations-filtered-empty-view.json",
+      "sha256": "5e392a90493b0fa8fc563c4a7a9187f99ca5cda55b68f93c95c3496f857b285b"
+    },
+    {
+      "path": "test/snapshots/0.9.1/view-fixtures/expected/empty-primitive-attributes-merged.json",
+      "sha256": "099a56d2f020b1bdaeed59040c147e6f94fb416d8e1ad7375c18b6ec5026f18d"
+    },
+    {
+      "path": "test/snapshots/0.9.1/view-fixtures/expected/empty-primitive-attributes-view.json",
+      "sha256": "9c010fffda0f555f087303abe6f95c26f52e5296817b7bc733d887520c50445f"
+    },
+    {
+      "path": "test/snapshots/0.9.1/view-fixtures/expected/merge-component-name-collision.json",
+      "sha256": "7b2a103c0e518b58f61323ef9e1ec7b37720a7489ab22abe7dca3c823a1fc946"
+    },
+    {
+      "path": "test/snapshots/0.9.1/view-fixtures/expected/merge-object-extensions-variants.json",
+      "sha256": "25b77f09602f59a23f8172411e9547eec8141c8a876b7d8da3ff74a4972ab830"
+    },
+    {
+      "path": "test/snapshots/0.9.1/view-fixtures/expected/merge-protocol-scoped-primitives.json",
+      "sha256": "667ef813db5790738c3fdaeae7c221cc06a98080490ac2721068a5716a15f593"
+    },
+    {
+      "path": "test/snapshots/0.9.1/view-fixtures/expected/merge-security-forms.json",
+      "sha256": "5be36fa5cb8aa7327ab0435a6eac77c38e819468a14f04454d32a82c829d57ad"
+    },
+    {
+      "path": "test/snapshots/0.9.1/view-fixtures/expected/primitive-lists-empty-2026.json",
+      "sha256": "1380cbf984d7a822f3c429c3f43c64838e2bab24a9898264cac00a2e12a7996c"
+    },
+    {
+      "path": "test/snapshots/0.9.1/view-fixtures/expected/tools-empty.json",
+      "sha256": "17214a09e39dd4e574a33b1f3300e5d21f64b8dcad81179a51ee71377be12314"
+    },
+    {
+      "path": "test/snapshots/0.9.1/view-fixtures/expected/tools-omitted.json",
+      "sha256": "d01a410b361a0ade413cf2ea261add5bcdf3cf9e98ef23b2b21dce7a3a358ec1"
+    },
+    {
+      "path": "test/snapshots/0.9.1/view-fixtures/expected/tools-scoped.json",
+      "sha256": "f9df61e7e711ed7596f58d4c0ad7e0d5e901970799136086923b6045f85afb31"
+    },
+    {
+      "path": "test/snapshots/0.9.1/view-fixtures/expected/view-client-requirements-2026-07-28.json",
+      "sha256": "ef2b9119afef3d338ba499f5e8749d8bbb7ab0f9af1c5d9cf6ae1ac84cd8feb7"
+    },
+    {
+      "path": "test/snapshots/0.9.1/view-fixtures/expected/view-completion-examples-2026-07-28.json",
+      "sha256": "4ecb15dac2337a11cc3ae4837aaa2f464dee1f4b70d3e0d7576217f8583ce05c"
+    },
+    {
+      "path": "test/snapshots/0.9.1/view-fixtures/expected/view-component-pruning-2026-07-28.json",
+      "sha256": "b2e4b260621c0d1d58823b2bbc815a1ef9c8e907e96518bde5a2926ad7413d3d"
+    },
+    {
+      "path": "test/snapshots/0.9.1/view-fixtures/expected/view-prompt-examples-2026-07-28.json",
+      "sha256": "91f5cc8df746b84873f8df31a05487a022e73f1dabb4ec941b91d6fae365f3a9"
+    },
+    {
+      "path": "test/snapshots/0.9.1/view-fixtures/expected/view-protocol-scoped-primitives-2025-11-25.json",
+      "sha256": "7c3ef3a67c8693772febff6e67ad92379c12417d546a1dc9e2bfd1013cdb11c6"
+    },
+    {
+      "path": "test/snapshots/0.9.1/view-fixtures/expected/view-protocol-scoped-primitives-2026-07-28.json",
+      "sha256": "0448532f1806e82f3e7490ea93e48d1bc2d9450cf27c64e18494910d9b924958"
+    },
+    {
+      "path": "test/snapshots/0.9.1/view-fixtures/expected/view-resource-examples-2026-07-28.json",
+      "sha256": "d34b16966415ee93b897fb944b7aa7fa372f50949bd3d89ba616b60a0ae1b05f"
+    },
+    {
+      "path": "test/snapshots/0.9.1/view-fixtures/expected/view-security-forms-2025-11-25.json",
+      "sha256": "1d0d4a8d4f3a81376c526b1df0017463739293aedb882ba05f7cb113448ea720"
+    },
+    {
+      "path": "test/snapshots/0.9.1/view-fixtures/expected/view-security-forms-2026-07-28.json",
+      "sha256": "212f85dee44f90183c48f34afe8be96443604e77c9f2d5342506df6ec6fc0414"
+    },
+    {
+      "path": "test/snapshots/0.9.1/view-fixtures/expected/view-specification-extensions-2025-11-25.json",
+      "sha256": "42bdc27b6241feb13b82629030e567e7fa80dab6ef2aeb86bc481b1585b15914"
+    },
+    {
+      "path": "test/snapshots/0.9.1/view-fixtures/expected/view-tool-interaction-examples-2025-11-25.json",
+      "sha256": "c1b45d03345ad6b8a3b7b14cb015ff7dd8a531335471d79a009e713ff8b7234c"
+    },
+    {
+      "path": "test/snapshots/0.9.1/view-fixtures/expected/view-tool-schema-keywords-2025-11-25.json",
+      "sha256": "922b26f56439e4717c754b3f396ee63f169cff059c8c7e5c5aff7d15d21bf1ea"
+    },
+    {
+      "path": "test/snapshots/0.9.1/view-fixtures/inputs/component-a-2025-11-25.json",
+      "sha256": "484e077de443a840ecadc0bc627a4dd571ea67d99a0c3edac316db6f70fab2e6"
+    },
+    {
+      "path": "test/snapshots/0.9.1/view-fixtures/inputs/component-b-2026-07-28.json",
+      "sha256": "bcb1cdb67d5447de1c6c0167dbd7a4ee174fdbebb73a04f014b158262a2ab929"
+    },
+    {
+      "path": "test/snapshots/0.9.1/view-fixtures/inputs/component-extension-other-2026-07-28.json",
+      "sha256": "004deb7efdafdab06bb434ba2e0298c0babdba5ae0b806f02e8f6da057a837bc"
+    },
+    {
+      "path": "test/snapshots/0.9.1/view-fixtures/inputs/component-pruning.json",
+      "sha256": "21d9313121f6cc280686cb794931c19e3da164087e2a629f6096041ff93def7b"
+    },
+    {
+      "path": "test/snapshots/0.9.1/view-fixtures/inputs/description-other-2026-07-28.json",
+      "sha256": "86ec7e897cb3a1d0c027f73fda3a3e96619f08bbb2dddbaa65e98a47476bbfc5"
+    },
+    {
+      "path": "test/snapshots/0.9.1/view-fixtures/inputs/elicitations-empty-2025-11-25.json",
+      "sha256": "53b759e34b4d2d4959581ce408d81bf5a50b788983d9aeade20a7712d6919a55"
+    },
+    {
+      "path": "test/snapshots/0.9.1/view-fixtures/inputs/elicitations-empty-2026-07-28.json",
+      "sha256": "c2279f76ee7448e39be25557cb29646f2b870e99fefd2b93daf33fb4e887609e"
+    },
+    {
+      "path": "test/snapshots/0.9.1/view-fixtures/inputs/elicitations-omitted-2025-11-25.json",
+      "sha256": "8cebd3a02b5b0634b3823b2e01a6bb38456d2f2fa2043f4c33b0ebfd40f40120"
+    },
+    {
+      "path": "test/snapshots/0.9.1/view-fixtures/inputs/elicitations-scoped.json",
+      "sha256": "a9dbb4f5fed1b3a0d7b3893d4d818ee884a09c5599c56b1e514ac7c61e749d57"
+    },
+    {
+      "path": "test/snapshots/0.9.1/view-fixtures/inputs/empty-other-primitive-attributes.json",
+      "sha256": "3af3faee78434ce2a6bdc7ee336efc159fc905f01b2bb5feaac6599a85114412"
+    },
+    {
+      "path": "test/snapshots/0.9.1/view-fixtures/inputs/empty-primitive-attributes.json",
+      "sha256": "9c010fffda0f555f087303abe6f95c26f52e5296817b7bc733d887520c50445f"
+    },
+    {
+      "path": "test/snapshots/0.9.1/view-fixtures/inputs/extension-2025-11-25.json",
+      "sha256": "39f6cf1056a9dd772bda327da05b3cb6929b8a2a6a07e02bc4ad7a98f2db9def"
+    },
+    {
+      "path": "test/snapshots/0.9.1/view-fixtures/inputs/extension-2026-07-28.json",
+      "sha256": "5bd5f20cb6ede6221543e0d686192d79e323a1646e3be6b31dc4c7bde0ba5de3"
+    },
+    {
+      "path": "test/snapshots/0.9.1/view-fixtures/inputs/extension-other-2026-07-28.json",
+      "sha256": "707a8bdb918144553ba9ecaa1cd110eeaf23aed4bb977e4fb7c564f669dc70ab"
+    },
+    {
+      "path": "test/snapshots/0.9.1/view-fixtures/inputs/info-other-2026-07-28.json",
+      "sha256": "4db6fd21200e213c2cb07c0bfe4fed7a7dd414b968e1dfd48996f011f3cda544"
+    },
+    {
+      "path": "test/snapshots/0.9.1/view-fixtures/inputs/omitted-primitive-attributes.json",
+      "sha256": "38e3e0bbf4519cf1ad45e2199ad213750658e1d43bbb8d6d8123de2b394f071a"
+    },
+    {
+      "path": "test/snapshots/0.9.1/view-fixtures/inputs/primitive-lists-unknown-2025.json",
+      "sha256": "069cb6d773aec17ea9bb7a88e569d81529a603db0537964bc4989db8d1be6322"
+    },
+    {
+      "path": "test/snapshots/0.9.1/view-fixtures/inputs/security-forms.json",
+      "sha256": "f49d7968576e02610fdf6ff5ebbec69ae99fa7ebec96c55ccefebcf0f7be6e23"
+    },
+    {
+      "path": "test/snapshots/0.9.1/view-fixtures/inputs/tags-a-2025-11-25.json",
+      "sha256": "3f655e26030571810fb0d1f8fb5b3728e0f061bcb01eb4b1f7d39257d040820a"
+    },
+    {
+      "path": "test/snapshots/0.9.1/view-fixtures/inputs/tags-b-2026-07-28.json",
+      "sha256": "f2a7848941cec057b9f09fa6f40ed172701153d23ab3ce3a14e40e012fcb4260"
+    },
+    {
+      "path": "test/snapshots/0.9.1/view-fixtures/inputs/tools-empty-2025.json",
+      "sha256": "01ff6f90d51780d64dd81206b6c9ade78e3eacdfe9992d6ab3266baad48734c8"
+    },
+    {
+      "path": "test/snapshots/0.9.1/view-fixtures/inputs/tools-empty-2026.json",
+      "sha256": "1cc34da960ba2eb17833e29f922f0ececf7cd4431432d5a80311026a7323cc22"
+    },
+    {
+      "path": "test/snapshots/0.9.1/view-fixtures/inputs/tools-omitted-2026.json",
+      "sha256": "87b3a5f048638cdaebec37cfd6564c462b9b6272eb1d36a0a9ebf8c5e7aa7249"
+    },
+    {
+      "path": "test/snapshots/0.9.1/view-fixtures/inputs/tools-populated-2026.json",
+      "sha256": "baa6a08071602d0b040a31283adebae282d9c0d85bc21ffc4cc307c6ca7e2440"
+    },
+    {
+      "path": "test/snapshots/0.9.1/view-fixtures/inputs/tools-variant-2026.json",
+      "sha256": "5b2fae8b6d71c6bcba1bcaa5e79ddf46fde21d42da076af8371a2c539698e058"
+    },
+    {
+      "path": "test/snapshots/0.9.1/view-fixtures/merge-component-extension-conflict.json",
+      "sha256": "e09fe2d83a65bc5afa9758a0d51e08cc866bab3a37807885ed84238e14e4f9f5"
+    },
+    {
+      "path": "test/snapshots/0.9.1/view-fixtures/merge-component-name-collision.json",
+      "sha256": "69ba46d762d23f4af5afc7908f598f2886f4bb2222d83b3891ca82d4dfeb34ff"
+    },
+    {
+      "path": "test/snapshots/0.9.1/view-fixtures/merge-elicitations-disjoint-variants.json",
+      "sha256": "bee08ddf9f58efed73b85e624b0107a29fc7f90333749a5b171824a690ded6b7"
+    },
+    {
+      "path": "test/snapshots/0.9.1/view-fixtures/merge-elicitations-same-version-conflict.json",
+      "sha256": "a273d066ea4c4172b2a38c5f7969d24b61f702313f37903dc57d0b4f52b64135"
+    },
+    {
+      "path": "test/snapshots/0.9.1/view-fixtures/merge-empty-primitive-attributes.json",
+      "sha256": "a25a729c458c4bf9136df9a7f71d01122b2beb740d84bd808f63026262eacf47"
+    },
+    {
+      "path": "test/snapshots/0.9.1/view-fixtures/merge-invalid-input.json",
+      "sha256": "8741342aba0b2b7fb601991369d0a0917997c199ca8e99d1ccd2c3bca3cfaeef"
+    },
+    {
+      "path": "test/snapshots/0.9.1/view-fixtures/merge-object-extension-conflict.json",
+      "sha256": "fa7cf3e84e88afae2f1e31d6bbaba1657cddfe46de0c14732f0b20c9a13b1de2"
+    },
+    {
+      "path": "test/snapshots/0.9.1/view-fixtures/merge-object-extensions-variants.json",
+      "sha256": "3e47592120c7a773975b97f2cbdb2e6e509e3ad1c87dd49ab98fed758d244c87"
+    },
+    {
+      "path": "test/snapshots/0.9.1/view-fixtures/merge-primitive-list-presence-conflict.json",
+      "sha256": "1e8e71090b720816e7fbe28e0530ebb92e4e66c68e16aed9f37b39cbacb0c88c"
+    },
+    {
+      "path": "test/snapshots/0.9.1/view-fixtures/merge-protocol-scoped-primitives.json",
+      "sha256": "a80813449307aee69e6818863f651acc8a43f1a7e4f066c14d8d0a10928619d1"
+    },
+    {
+      "path": "test/snapshots/0.9.1/view-fixtures/merge-same-protocol-version-conflict.json",
+      "sha256": "b541af4acf8c217e13de4aa67fa9a0f934fd1669000e5046473285d95db932ca"
+    },
+    {
+      "path": "test/snapshots/0.9.1/view-fixtures/merge-security-forms.json",
+      "sha256": "7b9997dca37645393d2d9384cac74b6277f7229bd10a7e3b57b491fd7f1e5eec"
+    },
+    {
+      "path": "test/snapshots/0.9.1/view-fixtures/merge-tag-catalog-conflict.json",
+      "sha256": "b1a208fe9b53e835b3d9ba5e5931286e1db3dc73d073a99c65457c7b191d253b"
+    },
+    {
+      "path": "test/snapshots/0.9.1/view-fixtures/merge-tools-both-empty.json",
+      "sha256": "aa868d4069b69a595c2696939bb1ccfc13e3e77abaa27d6813488d707f69b6d5"
+    },
+    {
+      "path": "test/snapshots/0.9.1/view-fixtures/merge-tools-both-omitted.json",
+      "sha256": "b0311ae97910ba8a5f30da9e47e1596cf32ddd004ad871372b177b5784f0a374"
+    },
+    {
+      "path": "test/snapshots/0.9.1/view-fixtures/merge-tools-empty-populated.json",
+      "sha256": "78a587d965e154101d36690382ed6bef82f099f811d8d59cd87b044eeb990cf7"
+    },
+    {
+      "path": "test/snapshots/0.9.1/view-fixtures/merge-tools-omitted-populated.json",
+      "sha256": "40fe07ba8040ccd44ca4e68c5e7d92f621106353efd2f985051b5cf44f2273da"
+    },
+    {
+      "path": "test/snapshots/0.9.1/view-fixtures/merge-tools-same-version-empty-populated.json",
+      "sha256": "0654524bb55f0d4d437551c317c4f92d794ac8f17dc068a39001d980a37ddab1"
+    },
+    {
+      "path": "test/snapshots/0.9.1/view-fixtures/merge-tools-same-version-variants.json",
+      "sha256": "e459852f7bc16f0f24957c327ac31280a4e2e0a0853602b2a137e7ad3518b64a"
+    },
+    {
+      "path": "test/snapshots/0.9.1/view-fixtures/merge-unscoped-conflict.json",
+      "sha256": "1d84681ac5910c6d29596588e544effe4a061f16be41a37f65e6d6ed0f588249"
+    },
+    {
+      "path": "test/snapshots/0.9.1/view-fixtures/schema/view-case.schema.json",
+      "sha256": "c86e9411a27df4058e16149db527d147586039811d7808e47eb670af5bde6a2a"
+    },
+    {
+      "path": "test/snapshots/0.9.1/view-fixtures/view-client-requirements-2026-07-28.json",
+      "sha256": "19f1b58c73b0e2b8dba56bae0f5835437e2fc7d13f9950ef8e2e406c3e9b50a6"
+    },
+    {
+      "path": "test/snapshots/0.9.1/view-fixtures/view-completion-examples-2026-07-28.json",
+      "sha256": "58b6cd1c556666bff0c8807536b804d46ec21ec66685474fa98036e3bce4727b"
+    },
+    {
+      "path": "test/snapshots/0.9.1/view-fixtures/view-component-pruning-2026-07-28.json",
+      "sha256": "030dc3fee8be2da4c1acce80b97c8e50fb22f3d5c62e7feea91003cd765ef632"
+    },
+    {
+      "path": "test/snapshots/0.9.1/view-fixtures/view-elicitations-filtered-empty.json",
+      "sha256": "6fa731c5c95fd2f4a8ff1a3008450051defacf73c470c2fd394634b347c36372"
+    },
+    {
+      "path": "test/snapshots/0.9.1/view-fixtures/view-empty-primitive-attributes.json",
+      "sha256": "68c41b3bc12991fffe6aa81449801cd10ed2361543bf7d94683cc107f5039309"
+    },
+    {
+      "path": "test/snapshots/0.9.1/view-fixtures/view-primitive-lists-filtered-empty.json",
+      "sha256": "04854ceb3261893ac7b6402c7b35928822caa147b2ca2ed308ca4212de116bc4"
+    },
+    {
+      "path": "test/snapshots/0.9.1/view-fixtures/view-prompt-examples-2026-07-28.json",
+      "sha256": "a54f639f1c89e142d84c9e5f97fdfcd62c4f61d1535b83234505c812bd2e5c3b"
+    },
+    {
+      "path": "test/snapshots/0.9.1/view-fixtures/view-protocol-scoped-primitives-2025-11-25.json",
+      "sha256": "0ea1bc19adfeca2935e5fb7a6e6e3e91fbe616cc8143b0078e23475903593fc3"
+    },
+    {
+      "path": "test/snapshots/0.9.1/view-fixtures/view-protocol-scoped-primitives-2026-07-28.json",
+      "sha256": "918663b76a7e6e294e946ba508457e1f0f80839104ad74c26d2ca59329cc9c4e"
+    },
+    {
+      "path": "test/snapshots/0.9.1/view-fixtures/view-protocol-version-not-declared.json",
+      "sha256": "c22f496d12a2dfdee2311726610e837ef209df841ed561330c1e2fda63a374e7"
+    },
+    {
+      "path": "test/snapshots/0.9.1/view-fixtures/view-resource-examples-2026-07-28.json",
+      "sha256": "1dd88a59739d70a8dbaef19a0576c1070fad16f6489dd44c7b3005c1f50f320c"
+    },
+    {
+      "path": "test/snapshots/0.9.1/view-fixtures/view-security-forms-2025-11-25.json",
+      "sha256": "aabb7ed670f24a8fcdb8aba46f6777e31d7a92f174bc0ec84158b729c3679008"
+    },
+    {
+      "path": "test/snapshots/0.9.1/view-fixtures/view-security-forms-2026-07-28.json",
+      "sha256": "193b0fc12b714efd69307f9c8ebdd30b5c17a6201d70f5aad383ded7a0a65963"
+    },
+    {
+      "path": "test/snapshots/0.9.1/view-fixtures/view-source-invalid.json",
+      "sha256": "388ae2f5abd64795f631cfb1e99c9b7555c53d7a93b265fde22956d75195b779"
+    },
+    {
+      "path": "test/snapshots/0.9.1/view-fixtures/view-specification-extensions-2025-11-25.json",
+      "sha256": "aac4b217315fd721e754dc336bedb7ff13a47e075df915c0b44cc05081c12436"
+    },
+    {
+      "path": "test/snapshots/0.9.1/view-fixtures/view-tool-interaction-examples-2025-11-25.json",
+      "sha256": "300647e77719c4f7b1881d9e25b4b6c1e70302ea4f5007850b2c1f8fa4d4c906"
+    },
+    {
+      "path": "test/snapshots/0.9.1/view-fixtures/view-tool-schema-keywords-2025-11-25.json",
       "sha256": "a99301bc540eb0b14210a73a0abfb10a474d49072a9299cfda7e88a987087026"
     }
   ]
