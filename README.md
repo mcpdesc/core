@@ -39,7 +39,7 @@ import { projectEffectiveProtocolView } from '@mcpdesc/core';
 import { validateMcpDescription } from '@mcpdesc/validator';
 
 const parsed = parseMcpDescriptionSource(`
-mcpdesc: 0.9.0
+mcpdesc: 0.9.1
 info:
   name: weather
   version: 1.0.0
