@@ -86,11 +86,18 @@ validation without creating a second source of normative specification text.
 
 ## Validation
 
-Run:
+Before preparing or publishing a release, run both test suites:
 
 ```bash
+npm run test
 npm run check
 ```
+
+`npm run test` is the aggregate package test suite, including core, validator,
+and compare tests. `npm run check` is the full repository gate and includes
+those tests plus formatting, typechecking, builds, browser checks, package
+contents, README examples, and installed-consumer checks. Do not prepare or
+publish a release with failing test output; fix stale fixtures or tests first.
 
 Validator changes must preserve the default, browser, and standalone entry
 points, the Node.js support policy, deterministic diagnostics, offline behavior,
