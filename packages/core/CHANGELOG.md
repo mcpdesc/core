@@ -11,6 +11,12 @@ All notable changes to `@mcpdesc/core` are documented in this file.
 - Clarified contextual completeness for conversion, filtered selections, and
   merging observations.
 
+## [0.14.0] - 2026-12-25
+
+- Adopted stable MCP Description `0.9.1` across selector-sensitive operations.
+- Pinned `@mcpdesc/validator` to `0.15.0`.
+- Preserved `0.9.1-rc.2` as a deprecated exact-pin selector.
+
 ## [0.14.0-rc.3] - 2026-12-20
 
 Prepared for `next`; publication is pending.

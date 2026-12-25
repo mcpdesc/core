@@ -8,6 +8,11 @@
 - Clarified that differences between observations may reflect their contexts or
   capture times rather than server drift.
 
+## 0.2.0 (2026-12-25)
+
+- Adopted stable MCP Description `0.9.1` as the default selector.
+- Pinned `@mcpdesc/core` to `0.14.0`.
+
 ## 0.2.0-rc.3 (2026-12-20)
 
 Prepared for `next`; publication is pending.
